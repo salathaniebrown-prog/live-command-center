@@ -1,0 +1,30 @@
+{
+    "system_branding": "NEXUS-BROWN COMMAND CENTER PX20",
+    "global_simulation_scale": 25000000,
+    "behavioral_profiles": {
+        "NAVIGATING_GRID": {
+            "priority": "HIGH",
+            "compute_cost_per_million": 1.2,
+            "sub_tasks": ["path_generation", "spatial_mapping", "collision_avoidance"],
+            "target_vectors": {"velocity_max": 4.5, "coordination_sync": true}
+        },
+        "PROCESSING_MATRIX": {
+            "priority": "CRITICAL",
+            "compute_cost_per_million": 2.8,
+            "sub_tasks": ["data_harvesting", "packet_encryption", "local_cache_flush"],
+            "target_vectors": {"throughput_target_gbps": 12.5, "error_tolerance": 0.0}
+        },
+        "SYNCHRONIZING_CORE": {
+            "priority": "MAXIMUM",
+            "compute_cost_per_million": 3.5,
+            "sub_tasks": ["ollama_context_sync", "disk_snapshot_commit", "network_handshake"],
+            "target_vectors": {"handshake_timeout_ms": 500, "allow_packet_drop": false}
+        },
+        "NOMINAL_IDLE": {
+            "priority": "LOW",
+            "compute_cost_per_million": 0.1,
+            "sub_tasks": ["thermal_cool_down", "battery_recharge_loop"],
+            "target_vectors": {"power_state": "LOW_CURRENT", "fan_speed_pct": 30.0}
+        }
+    }
+}

@@ -1,0 +1,106 @@
+{"timestamp": "2026-11-28T17:06:02.227948+00:00", "policy_version": 2, "ram_pct": 92.9, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL", "COMPRESSED_LOG:telemetry_spine.jsonl", "RESPAWNED_DAEMON:telemetry_spine", "RESPAWNED_DAEMON:ws_streamer"]}
+{"timestamp": "2026-11-28T17:06:12.394730+00:00", "policy_version": 3, "ram_pct": 91.6, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:17.432355+00:00", "policy_version": 4, "ram_pct": 90.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:22.491245+00:00", "policy_version": 5, "ram_pct": 84.9, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_NOMINAL_3S", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:25.552569+00:00", "policy_version": 6, "ram_pct": 85.9, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:30.618261+00:00", "policy_version": 7, "ram_pct": 88.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:35.710656+00:00", "policy_version": 8, "ram_pct": 89.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:40.752399+00:00", "policy_version": 9, "ram_pct": 88.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:45.780244+00:00", "policy_version": 10, "ram_pct": 87.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:50.838079+00:00", "policy_version": 11, "ram_pct": 88.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:06:55.868733+00:00", "policy_version": 12, "ram_pct": 89.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:00.914124+00:00", "policy_version": 13, "ram_pct": 89.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:05.938766+00:00", "policy_version": 14, "ram_pct": 87.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:10.977788+00:00", "policy_version": 15, "ram_pct": 86.5, "disk_pct": 99.0, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:16.035309+00:00", "policy_version": 16, "ram_pct": 86.3, "disk_pct": 99.0, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:21.058082+00:00", "policy_version": 17, "ram_pct": 84.2, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_NOMINAL_3S", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:24.111641+00:00", "policy_version": 18, "ram_pct": 85.6, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:29.135675+00:00", "policy_version": 19, "ram_pct": 83.6, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_NOMINAL_3S", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:32.157160+00:00", "policy_version": 20, "ram_pct": 88.1, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:37.221606+00:00", "policy_version": 21, "ram_pct": 89.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:42.287825+00:00", "policy_version": 22, "ram_pct": 87.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:47.359285+00:00", "policy_version": 24, "ram_pct": 88.7, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:52.403935+00:00", "policy_version": 25, "ram_pct": 87.7, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:07:57.450157+00:00", "policy_version": 26, "ram_pct": 87.7, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:02.484546+00:00", "policy_version": 27, "ram_pct": 88.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:07.529175+00:00", "policy_version": 28, "ram_pct": 85.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:12.572312+00:00", "policy_version": 29, "ram_pct": 82.7, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_NOMINAL_3S", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:17.008820+00:00", "policy_version": 30, "ram_pct": 88.3, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:22.157176+00:00", "policy_version": 31, "ram_pct": 90.6, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:27.293277+00:00", "policy_version": 32, "ram_pct": 90.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:32.337584+00:00", "policy_version": 33, "ram_pct": 90.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:37.432446+00:00", "policy_version": 34, "ram_pct": 91.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:42.584434+00:00", "policy_version": 35, "ram_pct": 92.1, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:50.749036+00:00", "policy_version": 36, "ram_pct": 92.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:08:58.884355+00:00", "policy_version": 37, "ram_pct": 92.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:06.964365+00:00", "policy_version": 38, "ram_pct": 93.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:15.017137+00:00", "policy_version": 39, "ram_pct": 92.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:23.262647+00:00", "policy_version": 40, "ram_pct": 93.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:31.371351+00:00", "policy_version": 41, "ram_pct": 90.5, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:36.504364+00:00", "policy_version": 42, "ram_pct": 90.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:41.598758+00:00", "policy_version": 43, "ram_pct": 93.0, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:49.740565+00:00", "policy_version": 44, "ram_pct": 93.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:09:57.833303+00:00", "policy_version": 45, "ram_pct": 92.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:05.861845+00:00", "policy_version": 46, "ram_pct": 91.4, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:10.888135+00:00", "policy_version": 47, "ram_pct": 91.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:16.139457+00:00", "policy_version": 48, "ram_pct": 92.6, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:24.213360+00:00", "policy_version": 49, "ram_pct": 91.8, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:29.277323+00:00", "policy_version": 50, "ram_pct": 91.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:34.300813+00:00", "policy_version": 51, "ram_pct": 92.2, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:42.327197+00:00", "policy_version": 52, "ram_pct": 91.0, "disk_pct": 98.9, "mutations": ["MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN", "RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:47.361493+00:00", "policy_version": 53, "ram_pct": 88.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:52.445720+00:00", "policy_version": 54, "ram_pct": 88.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:10:57.467648+00:00", "policy_version": 55, "ram_pct": 88.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:02.566677+00:00", "policy_version": 56, "ram_pct": 86.6, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:07.806468+00:00", "policy_version": 57, "ram_pct": 86.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:12.851135+00:00", "policy_version": 58, "ram_pct": 86.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:17.910882+00:00", "policy_version": 59, "ram_pct": 85.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:22.975144+00:00", "policy_version": 60, "ram_pct": 90.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:28.118499+00:00", "policy_version": 61, "ram_pct": 85.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:33.221997+00:00", "policy_version": 62, "ram_pct": 88.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:38.321740+00:00", "policy_version": 63, "ram_pct": 89.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:43.368681+00:00", "policy_version": 64, "ram_pct": 88.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:48.436406+00:00", "policy_version": 65, "ram_pct": 87.7, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:53.529043+00:00", "policy_version": 66, "ram_pct": 89.2, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:11:58.628059+00:00", "policy_version": 67, "ram_pct": 87.5, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:03.657871+00:00", "policy_version": 68, "ram_pct": 87.4, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:08.689105+00:00", "policy_version": 69, "ram_pct": 87.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:13.715281+00:00", "policy_version": 70, "ram_pct": 88.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:18.745641+00:00", "policy_version": 71, "ram_pct": 88.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:23.817114+00:00", "policy_version": 72, "ram_pct": 86.9, "disk_pct": 99.0, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:29.043751+00:00", "policy_version": 73, "ram_pct": 87.3, "disk_pct": 99.0, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:34.108054+00:00", "policy_version": 74, "ram_pct": 88.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:39.212053+00:00", "policy_version": 75, "ram_pct": 89.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:44.249872+00:00", "policy_version": 76, "ram_pct": 88.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine", "RESPAWNED_DAEMON:starlink_bridge"]}
+{"timestamp": "2026-11-28T17:12:49.284665+00:00", "policy_version": 77, "ram_pct": 88.2, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:54.315954+00:00", "policy_version": 78, "ram_pct": 88.3, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:12:59.344786+00:00", "policy_version": 79, "ram_pct": 87.5, "disk_pct": 98.8, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:04.387176+00:00", "policy_version": 80, "ram_pct": 88.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:09.423659+00:00", "policy_version": 81, "ram_pct": 88.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:14.499848+00:00", "policy_version": 82, "ram_pct": 89.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:19.564292+00:00", "policy_version": 83, "ram_pct": 88.6, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:24.674990+00:00", "policy_version": 84, "ram_pct": 89.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:29.709186+00:00", "policy_version": 85, "ram_pct": 88.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:34.741623+00:00", "policy_version": 86, "ram_pct": 89.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:39.787900+00:00", "policy_version": 87, "ram_pct": 90.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:44.860552+00:00", "policy_version": 88, "ram_pct": 90.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:49.924865+00:00", "policy_version": 89, "ram_pct": 90.3, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:54.947388+00:00", "policy_version": 90, "ram_pct": 91.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:13:59.985786+00:00", "policy_version": 91, "ram_pct": 90.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine", "RESPAWNED_DAEMON:starlink_bridge"]}
+{"timestamp": "2026-11-28T17:14:05.050811+00:00", "policy_version": 92, "ram_pct": 89.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:10.093540+00:00", "policy_version": 93, "ram_pct": 87.7, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:15.133635+00:00", "policy_version": 94, "ram_pct": 88.5, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:20.164967+00:00", "policy_version": 95, "ram_pct": 88.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine", "RESPAWNED_DAEMON:starlink_bridge"]}
+{"timestamp": "2026-11-28T17:14:25.211635+00:00", "policy_version": 96, "ram_pct": 88.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:30.233150+00:00", "policy_version": 97, "ram_pct": 89.4, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine", "RESPAWNED_DAEMON:starlink_bridge"]}
+{"timestamp": "2026-11-28T17:14:35.275145+00:00", "policy_version": 98, "ram_pct": 89.1, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:40.314574+00:00", "policy_version": 100, "ram_pct": 87.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:45.347259+00:00", "policy_version": 102, "ram_pct": 89.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:50.378379+00:00", "policy_version": 103, "ram_pct": 88.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:14:55.418864+00:00", "policy_version": 104, "ram_pct": 89.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:00.452759+00:00", "policy_version": 105, "ram_pct": 88.8, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:05.491299+00:00", "policy_version": 106, "ram_pct": 88.2, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:10.519577+00:00", "policy_version": 107, "ram_pct": 89.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:15.564119+00:00", "policy_version": 108, "ram_pct": 89.0, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:20.593980+00:00", "policy_version": 109, "ram_pct": 89.9, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
+{"timestamp": "2026-11-28T17:15:25.625226+00:00", "policy_version": 110, "ram_pct": 89.6, "disk_pct": 98.9, "mutations": ["RESPAWNED_DAEMON:telemetry_spine"]}
