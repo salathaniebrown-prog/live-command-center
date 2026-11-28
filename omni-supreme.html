@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALSTRA SOVEREIGN COMMAND DASHBOARD</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter and JetBrains Mono fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060911',
+            slatepanel: '#0c1220',
+            slatecard: '#11192d',
+            slateborder: '#1e2c47',
+            cyanpulse: '#22d3ee',
+            emeraldpulse: '#10b981',
+            amberpulse: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #060911;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    /* Subtle grid background for command center depth */
+    .command-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* Custom scrollbar for terminal/ledger blocks */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23324d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #33486e;
+    }
+  </style>
+</head>
+<body class="command-grid min-h-screen text-slate-100 antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+  <!-- Toast / Status Banner Container (No alert() or confirm()) -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden max-w-md rounded-xl border border-cyan-400/40 bg-slate-900/95 px-4 py-3 text-xs font-mono text-cyan-200 shadow-2xl backdrop-blur">
+    <div class="flex items-center justify-between gap-3">
+      <span id="toast-message">Command copied.</span>
+      <button type="button" onclick="hideToast()" class="rounded-md px-2 py-1 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-3 py-4 sm:px-6 lg:px-8 space-y-5">
+    <!-- 1. HEADER & SOVEREIGN STATUS BAR -->
+    <header class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-6 shadow-xl backdrop-blur">
+      <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              SOVEREIGN MESH ONLINE
+            </span>
+            <span class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] text-cyan-300">
+              SWAP_TRACKING: DISABLED_FOREVER
+            </span>
+            <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-[11px] text-amber-300">
+              ARCHIVED: alstra_core_20261125_164047.db
+            </span>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            ALSTRA SOVEREIGN COMMAND CENTER — UNIFIED TELEMETRY &amp; LEDGER DECK
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-300">
+            <span>Authority: <strong class="font-semibold text-white">Salathaniel S A Brown Sr.</strong></span>
+            <span class="text-slate-600">•</span>
+            <span>Co-Beneficiary: <strong class="font-semibold text-cyan-300">Alysia B Saunders</strong></span>
+            <span class="text-slate-600">•</span>
+            <span class="font-mono text-xs text-slate-400">GEMINI_ENTERPRISE_SELF_HEALING_TELEMETRY_V2_NOSWAP</span>
+          </div>
+        </div>
+
+        <!-- Cluster Mesh Pills -->
+        <div class="flex flex-col items-start xl:items-end gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Active Cluster Mesh</span>
+          <div class="flex flex-wrap gap-1.5" id="mesh-pills">
+            <span class="rounded-lg border border-cyan-500/30 bg-slate-950/90 px-2.5 py-1 font-mono text-xs font-medium text-cyan-300">NODE-01</span>
+            <span class="rounded-lg border border-cyan-500/30 bg-slate-950/90 px-2.5 py-1 font-mono text-xs font-medium text-cyan-300">NODE-02</span>
+            <span class="rounded-lg border border-cyan-500/30 bg-slate-950/90 px-2.5 py-1 font-mono text-xs font-medium text-cyan-300">NODE-03</span>
+            <span class="rounded-lg border border-cyan-500/30 bg-slate-950/90 px-2.5 py-1 font-mono text-xs font-medium text-cyan-300">NODE-04</span>
+            <span class="rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">GPU-003</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Control Toolbar -->
+      <div class="mt-5 pt-4 border-t border-slate-800/90 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Filter / Search -->
+        <div class="relative w-full lg:w-80">
+          <input
+            id="global-search"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Filter ledgers, tables, actions, snapshots..."
+            class="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3.5 py-2.5 text-xs sm:text-sm font-mono text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="runSelfHealingCycle()"
+            class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2.5 font-mono text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 active:scale-[0.99] transition"
+          >
+            ▶ Run Self-Healing Cycle
+          </button>
+          <button
+            type="button"
+            onclick="exportTelemetryJson()"
+            class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3.5 py-2.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 active:scale-[0.99] transition"
+          >
+            ⬇ Export JSON Snapshot
+          </button>
+          <button
+            type="button"
+            onclick="copySqlSnippet()"
+            class="rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-200 hover:bg-slate-800 active:scale-[0.99] transition"
+          >
+            ⎘ Copy SQL Query
+          </button>
+          <button
+            type="button"
+            onclick="copyArchiveCommand()"
+            class="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2.5 font-mono text-xs font-semibold text-amber-200 hover:bg-amber-500/20 active:scale-[0.99] transition"
+          >
+            📦 Archive Snapshot Cmd
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. TOP KPI STRIP (PHYSICAL RAM ONLY — ZERO SWAP METRICS) -->
+    <section aria-label="Core System KPIs" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <!-- KPI 1: Self-Healing Health Score -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Self-Healing Health Score</span>
+          <span id="kpi-health-badge" class="rounded-md border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300">
+            SELF_HEALED
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-health-score" class="font-mono text-3xl font-extrabold text-amber-300">55</span>
+          <span class="font-mono text-sm text-slate-400">/ 100</span>
+        </div>
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="kpi-health-bar" class="h-full rounded-full bg-amber-400 transition-all duration-500" style="width: 55%"></div>
+        </div>
+        <p id="kpi-health-sub" class="mt-2.5 font-mono text-[11px] text-slate-400">
+          Last cycle: HEALED_MEMORY_GC_COLLECT + WARN_DISK_CAPACITY_HIGH
+        </p>
+      </article>
+
+      <!-- KPI 2: Physical Memory Usage % (NO SWAP BAR OR SWAP FIGURE) -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Physical RAM Usage</span>
+          <span class="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
+            PHYSICAL ONLY
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-ram-pct" class="font-mono text-3xl font-extrabold text-cyan-300">88.1%</span>
+          <span id="kpi-ram-avail" class="font-mono text-xs text-slate-400">406.43 MiB avail</span>
+        </div>
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="kpi-ram-bar" class="h-full rounded-full bg-cyan-400 transition-all duration-500" style="width: 88.1%"></div>
+        </div>
+        <p id="kpi-ram-total" class="mt-2.5 font-mono text-[11px] text-slate-400">
+          3416.25 MiB total • /proc/meminfo • Zero swap telemetry
+        </p>
+      </article>
+
+      <!-- KPI 3: Disk Capacity -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Disk Capacity</span>
+          <span id="kpi-disk-badge" class="rounded-md border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300">
+            RECLAIM READY
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-disk-pct" class="font-mono text-3xl font-extrabold text-amber-300">94.9%</span>
+          <span id="kpi-disk-free" class="font-mono text-xs text-slate-400">2.44 GB free</span>
+        </div>
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="kpi-disk-bar" class="h-full rounded-full bg-amber-400 transition-all duration-500" style="width: 94.9%"></div>
+        </div>
+        <p id="kpi-disk-total" class="mt-2.5 font-mono text-[11px] text-slate-400">
+          47.88 GB total • Purge pip/tmp &amp; old .bak to reclaim headroom
+        </p>
+      </article>
+
+      <!-- KPI 4: SQLite WAL & Archive Status -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-400">SQLite WAL &amp; Archive</span>
+          <span class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+            INTEGRITY: OK
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-wal-status" class="font-mono text-2xl font-extrabold text-emerald-300">WAL READY</span>
+          <span id="kpi-wal-kb" class="font-mono text-xs text-slate-400">0.0 KB WAL</span>
+        </div>
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div class="h-full w-full rounded-full bg-emerald-400"></div>
+        </div>
+        <p class="mt-2.5 truncate font-mono text-[11px] text-slate-400" title="~/alstra_archive/alstra_core_20261125_164047.db">
+          Archive: alstra_core_20261125_164047.db (~/alstra_archive)
+        </p>
+      </article>
+    </section>
+
+    <!-- 3. MULTI-PILLAR SUBSYSTEM CARDS & INTERACTIVE TABS -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col gap-4 border-b border-slate-800 pb-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Sovereign Subsystem Pillars</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Switch between subsystem modules or inspect all five unified Alstra pillars.</p>
+        </div>
+
+        <!-- Interactive Pillar Tabs -->
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Subsystem Pillars">
+          <button type="button" data-tab="all" onclick="setActiveTab('all')" class="pillar-tab rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3 py-2 font-mono text-xs font-semibold text-cyan-200 transition">
+            All Pillars (5)
+          </button>
+          <button type="button" data-tab="p1" onclick="setActiveTab('p1')" class="pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition">
+            1. Telemetry
+          </button>
+          <button type="button" data-tab="p2" onclick="setActiveTab('p2')" class="pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition">
+            2. JETI / Nexus
+          </button>
+          <button type="button" data-tab="p3" onclick="setActiveTab('p3')" class="pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition">
+            3. Trinity &amp; Quant
+          </button>
+          <button type="button" data-tab="p4" onclick="setActiveTab('p4')" class="pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition">
+            4. Codex Bridge
+          </button>
+          <button type="button" data-tab="p5" onclick="setActiveTab('p5')" class="pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition">
+            5. Vault &amp; Ledgers
+          </button>
+        </div>
+      </div>
+
+      <!-- Pillar Cards Grid -->
+      <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+        <!-- PILLAR 1: Self-Healing Telemetry Engine -->
+        <div id="card-p1" data-pillar="p1" class="pillar-card rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400">PILLAR 01 • alstra_self_healing_telemetry.py</span>
+                <h3 class="text-base font-bold text-white">Self-Healing Telemetry Engine</h3>
+              </div>
+              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">ACTIVE</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/90 p-2.5">
+                <div class="text-[10px] text-slate-400">LOAD AVG (1m)</div>
+                <div id="p1-load" class="mt-0.5 font-semibold text-white">0.45</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/90 p-2.5">
+                <div class="text-[10px] text-slate-400">SQLITE PRAGMA</div>
+                <div class="mt-0.5 font-semibold text-emerald-300">integrity_check=ok</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/90 p-2.5">
+                <div class="text-[10px] text-slate-400">WAL CHECKPOINT</div>
+                <div class="mt-0.5 font-semibold text-cyan-300">TRUNCATE READY</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/90 p-2.5">
+                <div class="text-[10px] text-slate-400">SWAP PROFILE</div>
+                <div class="mt-0.5 font-semibold text-amber-300">DISABLED_FOREVER</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Healing Action Matrix</div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-emerald-300">HEALED_MEMORY_GC_COLLECT</span>
+                <span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-amber-300">WARN_DISK_CAPACITY_HIGH</span>
+                <span class="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-1 text-cyan-300">HEALED_WAL_TRUNCATE_CHECKPOINT</span>
+                <span class="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-slate-300">HEALED_STALE_ARTIFACTS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-400">
+            Ledger: <span class="text-slate-200">self_healing_telemetry_ledger</span> • Ed25519 nonce-bound commits
+          </div>
+        </div>
+
+        <!-- PILLAR 2: JETI Co-Pilot & Omega / Apex Nexus -->
+        <div id="card-p2" data-pillar="p2" class="pillar-card rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400">PILLAR 02 • JETI GENESIS / OMEGA / APEX NEXUS</span>
+                <h3 class="text-base font-bold text-white">JETI Co-Pilot &amp; Nexus Stack</h3>
+              </div>
+              <span class="rounded-md border border-cyan-400/40 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">LOCKED</span>
+            </div>
+
+            <ul class="space-y-2 text-xs font-mono">
+              <li class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-2">
+                <span class="text-slate-400">Jeti Genesis &amp; Omega</span>
+                <span class="text-emerald-300">VIRTUAL_SUPERCOMPUTER_AGENT</span>
+              </li>
+              <li class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-2">
+                <span class="text-slate-400">Artifact-to-Image</span>
+                <span class="text-cyan-300">ENHANCED_BLUE_LIGHTNING_JETI_HOLOGRAPHIC_RENDER</span>
+              </li>
+              <li class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-2">
+                <span class="text-slate-400">Writing &amp; Formula</span>
+                <span class="text-slate-200">DEEP_REASONING • AXIOM_V5</span>
+              </li>
+              <li class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-2">
+                <span class="text-slate-400">Data Labeling</span>
+                <span class="text-emerald-300">VECTOR_TAGGING_PIPELINE_OPTIMIZED</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-400">
+            Ledgers: <span class="text-slate-200">live_jeti_ledger (67)</span> • <span class="text-slate-200">enterprise_jeti_ledger (61)</span> • <span class="text-slate-200">apex_nexus_omega_ledger (3)</span>
+          </div>
+        </div>
+
+        <!-- PILLAR 3: Master Trinity & Quant / Hardware Mesh -->
+        <div id="card-p3" data-pillar="p3" class="pillar-card rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400">PILLAR 03 • alstra_master_trinity.py</span>
+                <h3 class="text-base font-bold text-white">Master Trinity &amp; Quant Mesh</h3>
+              </div>
+              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">SYNCED</span>
+            </div>
+
+            <!-- Hardware Telemetry Readouts -->
+            <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+              <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+                <div class="text-slate-400">I2C BUS</div>
+                <div class="mt-0.5 font-semibold text-cyan-300">28.4°C / 45.2%</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+                <div class="text-slate-400">SPI BUS</div>
+                <div class="mt-0.5 font-semibold text-emerald-300">2.51V / 11.8µs</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+                <div class="text-slate-400">UART</div>
+                <div class="mt-0.5 font-semibold text-slate-100">100%_LOCKED</div>
+              </div>
+            </div>
+
+            <!-- Interactive Arbitrage Threshold Slider -->
+            <div class="rounded-xl border border-slate-800/90 bg-slate-900/80 p-3 space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-slate-300">Min Spread Filter:</span>
+                <span id="spread-threshold-val" class="font-bold text-cyan-300">7.0 bps</span>
+              </div>
+              <input
+                id="spread-slider"
+                type="range"
+                min="1"
+                max="30"
+                step="0.5"
+                value="7.0"
+                oninput="updateQuantScanner(this.value)"
+                class="w-full accent-cyan-400 cursor-pointer"
+              />
+              <div id="quant-pairs-list" class="space-y-1.5 pt-1 font-mono text-[11px]"></div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-400">
+            Viable loops: <span id="viable-loops-count" class="text-emerald-300 font-semibold">2 / 3 pairs</span>
+          </div>
+        </div>
+
+        <!-- PILLAR 4: Codex Universal Runtime Bridge -->
+        <div id="card-p4" data-pillar="p4" class="pillar-card rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400">PILLAR 04 • alstra_codex_universal_bridge.py</span>
+                <h3 class="text-base font-bold text-white">Codex Universal Runtime Bridge</h3>
+              </div>
+              <span class="rounded-md border border-cyan-400/40 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">CONTAINER_READY</span>
+            </div>
+
+            <div class="font-mono text-[11px] text-slate-400">
+              Target: <span class="text-cyan-300">ghcr.io/openai/codex-universal:latest</span>
+            </div>
+
+            <!-- 7-Runtime Matrix -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-[11px]">
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Python</span><span class="text-emerald-300 font-semibold">3.12</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Node</span><span class="text-emerald-300 font-semibold">20</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Rust</span><span class="text-cyan-300 font-semibold">1.87.0</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Go</span><span class="text-cyan-300 font-semibold">1.23.8</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Swift</span><span class="text-amber-300 font-semibold">6.2</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between">
+                <span class="text-slate-400">Ruby</span><span class="text-slate-200 font-semibold">3.4.4</span>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 flex justify-between col-span-2 sm:col-span-1">
+                <span class="text-slate-400">PHP</span><span class="text-slate-200 font-semibold">8.4</span>
+              </div>
+            </div>
+
+            <pre id="docker-run-cmd" class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900 p-2.5 font-mono text-[10px] leading-relaxed text-slate-300">docker run --rm -it \
+  -e CODEX_ENV_PYTHON_VERSION=3.12 \
+  -e CODEX_ENV_NODE_VERSION=20 \
+  -e CODEX_ENV_RUST_VERSION=1.87.0 \
+  -e CODEX_ENV_GO_VERSION=1.23.8 \
+  -e CODEX_ENV_SWIFT_VERSION=6.2 \
+  -e CODEX_ENV_RUBY_VERSION=3.4.4 \
+  -e CODEX_ENV_PHP_VERSION=8.4 \
+  -v $(pwd):/workspace/$(basename $(pwd)) -w /workspace/$(basename $(pwd)) \
+  ghcr.io/openai/codex-universal:latest</pre>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyElementText('docker-run-cmd', 'Docker codex-universal command copied.')"
+            class="w-full rounded-xl border border-cyan-400/40 bg-cyan-500/10 py-2 font-mono text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 transition"
+          >
+            ⎘ Copy docker run Command
+          </button>
+        </div>
+
+        <!-- PILLAR 5: Vault Snapshots, Ledgers & Archives -->
+        <div id="card-p5" data-pillar="p5" class="pillar-card rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 flex flex-col justify-between space-y-4 lg:col-span-2 xl:col-span-2">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400">PILLAR 05 • alstra_core.db + ~/astra_vault + ~/alstra_archive</span>
+                <h3 class="text-base font-bold text-white">Vault Snapshots, Ledgers &amp; Archives</h3>
+              </div>
+              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                1,028+ LEDGER ROWS
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+              <!-- Ledger Table Counts -->
+              <div class="md:col-span-7 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70">
+                <div class="border-b border-slate-800 px-3 py-2 font-mono text-[11px] font-semibold text-slate-300">
+                  alstra_core.db Ledger Tables
+                </div>
+                <div class="max-h-52 overflow-y-auto">
+                  <table class="w-full text-left font-mono text-xs">
+                    <thead class="sticky top-0 bg-slate-950 text-[10px] uppercase text-slate-400">
+                      <tr>
+                        <th class="px-3 py-2">Table Name</th>
+                        <th class="px-3 py-2 text-right">Rows</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledger-counts-tbody" class="divide-y divide-slate-800/70"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Vault & Archive Paths -->
+              <div class="md:col-span-5 space-y-2.5 font-mono text-xs">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5">
+                  <div class="text-[11px] font-semibold text-amber-300">Local Archive Snapshot</div>
+                  <div class="break-all text-[11px] text-slate-200">~/alstra_archive/alstra_core_20261125_164047.db</div>
+                  <div class="text-[10px] text-slate-400">Clean SQLite backup outside temp/bak churn</div>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5">
+                  <div class="text-[11px] font-semibold text-cyan-300">Snapshot Vault (snap_20261120_2121)</div>
+                  <ul class="space-y-1 text-[11px] text-slate-300">
+                    <li>• astra_enterprise_core.db</li>
+                    <li>• astra_agentic_mesh.db</li>
+                    <li>• astra_saga_ledger.db</li>
+                    <li>• astra_orbital_ledger.db</li>
+                    <li>• astra_spine_health.db</li>
+                    <li>• astra_brain_memory.db-wal</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-400">
+            Zero swap metrics persisted • Local sovereign storage under ~/alstra-core &amp; ~/alstra_archive
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE LEDGER & TELEMETRY FEED + COPYABLE TERMUX BASH COMMANDS -->
+    <section class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      <!-- Live Ledger & Telemetry Feed -->
+      <div class="xl:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">Live Telemetry &amp; Ledger Feed</h2>
+            <p class="text-xs text-slate-400">Self-healing ledger entries with <code class="text-cyan-300">swap_tracking: DISABLED_FOREVER</code> and physical RAM metrics only.</p>
+          </div>
+          <span id="feed-count-badge" class="rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-xs text-slate-300">
+            2 entries
+          </span>
+        </div>
+
+        <div id="telemetry-feed-list" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Copyable Termux Bash Commands Panel -->
+      <div class="xl:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-6 shadow-xl space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Copyable Termux Bash Commands</h2>
+          <p class="text-xs text-slate-400">Single-block commands for <code class="text-cyan-300">~/alstra-core</code> and <code class="text-amber-300">~/alstra_archive</code>.</p>
+        </div>
+
+        <!-- Bash Block 1: Run No-Swap Self-Healing Telemetry -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-emerald-300">1. Run No-Swap Self-Healing Engine</span>
+            <button
+              type="button"
+              onclick="copyElementText('bash-cmd-1', 'No-Swap Telemetry run command copied.')"
+              class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-cyan-200 hover:border-cyan-400 transition"
+            >
+              ⎘ Copy
+            </button>
+          </div>
+          <pre id="bash-cmd-1" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-300">cd ~/alstra-core && chmod +x alstra_self_healing_telemetry.py && python3 alstra_self_healing_telemetry.py</pre>
+        </div>
+
+        <!-- Bash Block 2: Clean Temp/Cache & Archive Snapshot -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-amber-300">2. Reclaim Space &amp; Archive Snapshot</span>
+            <button
+              type="button"
+              onclick="copyElementText('bash-cmd-2', 'Space reclaim & archive command copied.')"
+              class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-cyan-200 hover:border-cyan-400 transition"
+            >
+              ⎘ Copy
+            </button>
+          </div>
+          <pre id="bash-cmd-2" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-300">pip cache purge 2>/dev/null || true; rm -rf ~/.cache/pip /data/data/com.termux/files/usr/tmp/* ~/alstra-core/alstra_core.db.bak.* && mkdir -p ~/alstra_archive && cd ~/alstra-core && python3 -c 'import sqlite3,time; p=f"/data/data/com.termux/files/home/alstra_archive/alstra_core_{time.strftime(\"%Y%m%d_%H%M%S\")}.db"; s=sqlite3.connect("alstra_core.db"); d=sqlite3.connect(p); s.backup(d); d.close(); s.close(); print("ARCHIVED:", p)'</pre>
+        </div>
+
+        <!-- Bash Block 3: Inspect All alstra_core.db Ledgers -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-cyan-300">3. Audit Ledger Counts &amp; Integrity</span>
+            <button
+              type="button"
+              onclick="copyElementText('bash-cmd-3', 'Ledger audit heredoc copied.')"
+              class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-cyan-200 hover:border-cyan-400 transition"
+            >
+              ⎘ Copy
+            </button>
+          </div>
+          <pre id="bash-cmd-3" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-300">cd ~/alstra-core && python3 - << 'EOF'
+import sqlite3
+conn = sqlite3.connect("alstra_core.db")
+cur = conn.cursor()
+print("integrity:", cur.execute("PRAGMA integrity_check;").fetchone()[0])
+for (t,) in cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"):
+    print(f"{t}: {cur.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]}")
+conn.close()
+EOF</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & BASELINE TELEMETRY (PHYSICAL RAM ONLY — ZERO SWAP FIELDS)
+    // =========================================================================
+    const state = {
+      searchQuery: "",
+      activeTab: "all",
+      spreadThreshold: 7.0,
+      latestTelemetry: {
+        authority: "Salathaniel S A Brown Sr.",
+        co_beneficiary: "Alysia B Saunders",
+        tier: "GEMINI_ENTERPRISE_SELF_HEALING_TELEMETRY_V2_NOSWAP",
+        pid: 30247,
+        swap_tracking: "DISABLED_FOREVER",
+        memory: {
+          mem_total_mib: 3416.25,
+          mem_available_mib: 406.43,
+          mem_used_pct: 88.1,
+        },
+        system: {
+          load_1m: 0.45,
+          disk_total_gb: 47.88,
+          disk_free_gb: 2.44,
+          disk_used_pct: 94.9,
+        },
+        sqlite_wal: {
+          integrity: "ok",
+          wal_busy: 0,
+          wal_log_frames: 0,
+          wal_checkpointed_frames: 0,
+          wal_size_kb: 0.0,
+        },
+        archive: {
+          path: "~/alstra_archive/alstra_core_20261125_164047.db",
+          vault_snapshot: "~/astra_vault/snap_20261120_2121/",
+        },
+        node_mesh: ["NODE-01", "NODE-02", "NODE-03", "NODE-04", "GPU-003"],
+      },
+      healthScore: 55,
+      latestActions: [
+        "HEALED_MEMORY_GC_COLLECT(freed_objs=0,mem_pct=88.1)",
+        "WARN_DISK_CAPACITY_HIGH(disk_pct=94.9)",
+      ],
+      ledgerTables: [
+        { name: "master_orchestrator_ledger", rows: 835 },
+        { name: "live_jeti_ledger", rows: 67 },
+        { name: "enterprise_jeti_ledger", rows: 61 },
+        { name: "apex_nexus_ledger", rows: 4 },
+        { name: "edge_sync_ledger", rows: 4 },
+        { name: "verified_mesh_commands", rows: 4 },
+        { name: "apex_nexus_omega_ledger", rows: 3 },
+        { name: "artifact_automation_ledger", rows: 3 },
+        { name: "system_ledger", rows: 3 },
+        { name: "verified_states", rows: 2 },
+        { name: "self_healing_telemetry_ledger", rows: 2 },
+        { name: "asset_delivery_ledger", rows: 0 },
+        { name: "asset_transit_history", rows: 0 },
+        { name: "asset_transit_rollups", rows: 0 },
+      ],
+      quantPairs: [
+        { pair: "ETH/USDC", dex: 3412.50, cex: 3415.20, spreadBps: 7.9 },
+        { pair: "BTC/USDC", dex: 91250.00, cex: 91310.00, spreadBps: 6.5 },
+        { pair: "SOL/USDC", dex: 182.40, cex: 182.85, spreadBps: 24.6 },
+      ],
+      feedEntries: [
+        {
+          id: 2,
+          timestamp: "2026-11-25T21:37:40Z",
+          health_score: 55,
+          status: "HEALTHY_SELF_HEALED",
+          swap_tracking: "DISABLED_FOREVER",
+          mem_used_pct: 88.1,
+          mem_available_mib: 406.43,
+          disk_used_pct: 94.9,
+          disk_free_gb: 2.44,
+          nonce: 1764106660118,
+          actions: [
+            "HEALED_MEMORY_GC_COLLECT(freed_objs=0,mem_pct=88.1)",
+            "WARN_DISK_CAPACITY_HIGH(disk_pct=94.9)",
+          ],
+        },
+        {
+          id: 1,
+          timestamp: "2026-11-25T21:33:44Z",
+          health_score: 55,
+          status: "HEALTHY_SELF_HEALED",
+          swap_tracking: "DISABLED_FOREVER",
+          mem_used_pct: 88.7,
+          mem_available_mib: 387.29,
+          disk_used_pct: 94.7,
+          disk_free_gb: 2.52,
+          nonce: 1764106424902,
+          actions: [
+            "HEALED_MEMORY_GC_COLLECT(freed_objs=0,mem_pct=88.7)",
+            "WARN_DISK_CAPACITY_HIGH(disk_pct=94.7)",
+          ],
+        },
+      ],
+    };
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const textEl = document.getElementById("toast-message");
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3400);
+    }
+
+    function hideToast() {
+      document.getElementById("toast-banner").classList.add("hidden");
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "fixed";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(successMsg || "Copied to clipboard.");
+      } catch (err) {
+        showToast("Copy failed: " + err.message);
+      }
+    }
+
+    function copyElementText(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyTextToClipboard(el.textContent.trim(), successMsg);
+    }
+
+    // =========================================================================
+    // KPI & UI RENDERING
+    // =========================================================================
+    function renderKpis() {
+      const mem = state.latestTelemetry.memory;
+      const sys = state.latestTelemetry.system;
+      const wal = state.latestTelemetry.sqlite_wal;
+      const score = state.healthScore;
+
+      document.getElementById("kpi-health-score").textContent = String(score);
+      document.getElementById("kpi-health-bar").style.width = `${Math.max(0, Math.min(100, score))}%`;
+      document.getElementById("kpi-health-sub").textContent =
+        "Last cycle: " + state.latestActions.join(" + ");
+
+      const healthBadge = document.getElementById("kpi-health-badge");
+      if (score >= 80) {
+        healthBadge.textContent = "NOMINAL";
+        healthBadge.className = "rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300";
+      } else {
+        healthBadge.textContent = "SELF_HEALED";
+        healthBadge.className = "rounded-md border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300";
+      }
+
+      document.getElementById("kpi-ram-pct").textContent = `${mem.mem_used_pct.toFixed(1)}%`;
+      document.getElementById("kpi-ram-avail").textContent = `${mem.mem_available_mib.toFixed(2)} MiB avail`;
+      document.getElementById("kpi-ram-bar").style.width = `${Math.max(0, Math.min(100, mem.mem_used_pct))}%`;
+      document.getElementById("kpi-ram-total").textContent =
+        `${mem.mem_total_mib.toFixed(2)} MiB total • /proc/meminfo • Zero swap telemetry`;
+
+      document.getElementById("kpi-disk-pct").textContent = `${sys.disk_used_pct.toFixed(1)}%`;
+      document.getElementById("kpi-disk-free").textContent = `${sys.disk_free_gb.toFixed(2)} GB free`;
+      document.getElementById("kpi-disk-bar").style.width = `${Math.max(0, Math.min(100, sys.disk_used_pct))}%`;
+      document.getElementById("kpi-disk-total").textContent =
+        `${sys.disk_total_gb.toFixed(2)} GB total • Purge pip/tmp & old .bak to reclaim headroom`;
+
+      document.getElementById("kpi-wal-kb").textContent = `${wal.wal_size_kb.toFixed(1)} KB WAL`;
+      document.getElementById("p1-load").textContent = sys.load_1m.toFixed(2);
+    }
+
+    function renderLedgerCounts() {
+      const tbody = document.getElementById("ledger-counts-tbody");
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.ledgerTables.filter(
+        (item) => !q || item.name.toLowerCase().includes(q) || String(item.rows).includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" class="px-3 py-4 text-center text-slate-500">No matching ledger tables.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((item) => {
+          const rowColor = item.rows > 0 ? "text-emerald-300 font-semibold" : "text-slate-500";
+          return `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="px-3 py-2 text-slate-200">${escapeHtml(item.name)}</td>
+              <td class="px-3 py-2 text-right ${rowColor}">${item.rows.toLocaleString()}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function updateQuantScanner(thresholdVal) {
+      const threshold = parseFloat(thresholdVal);
+      state.spreadThreshold = threshold;
+      document.getElementById("spread-threshold-val").textContent = `${threshold.toFixed(1)} bps`;
+
+      const container = document.getElementById("quant-pairs-list");
+      let viableCount = 0;
+
+      container.innerHTML = state.quantPairs
+        .map((p) => {
+          const isViable = p.spreadBps >= threshold;
+          if (isViable) viableCount += 1;
+          return `
+            <div class="flex items-center justify-between rounded-lg border ${
+              isViable ? "border-emerald-500/30 bg-emerald-950/25 text-emerald-200" : "border-slate-800 bg-slate-950/70 text-slate-400"
+            } px-2.5 py-1.5">
+              <span class="font-semibold">${p.pair}</span>
+              <span>DEX $${p.dex.toLocaleString()} / CEX $${p.cex.toLocaleString()}</span>
+              <span class="font-bold ${isViable ? "text-emerald-300" : "text-slate-500"}">${p.spreadBps.toFixed(1)} bps</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("viable-loops-count").textContent =
+        `${viableCount} / ${state.quantPairs.length} pairs`;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById("telemetry-feed-list");
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.feedEntries.filter((entry) => {
+        if (!q) return true;
+        const blob = JSON.stringify(entry).toLowerCase();
+        return blob.includes(q);
+      });
+
+      document.getElementById("feed-count-badge").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-6 text-center font-mono text-xs text-slate-400">
+            No ledger entries match filter "${escapeHtml(state.searchQuery)}".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((entry) => {
+          const actionBadges = entry.actions
+            .map(
+              (act) =>
+                `<span class="rounded-md border border-slate-700/80 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-cyan-200">${escapeHtml(act)}</span>`
+            )
+            .join(" ");
+
+          return `
+            <article class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="rounded bg-cyan-500/15 px-2 py-0.5 font-bold text-cyan-300">#${entry.id}</span>
+                  <span class="text-slate-300">${escapeHtml(entry.timestamp)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="rounded border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                    SCORE ${entry.health_score}/100
+                  </span>
+                  <span class="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300">
+                    ${escapeHtml(entry.status)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px] text-slate-300">
+                <div>RAM: <span class="text-cyan-300 font-semibold">${entry.mem_used_pct.toFixed(1)}%</span> (${entry.mem_available_mib.toFixed(1)} MiB free)</div>
+                <div>DISK: <span class="text-amber-300 font-semibold">${entry.disk_used_pct.toFixed(1)}%</span> (${entry.disk_free_gb.toFixed(2)} GB free)</div>
+                <div>SWAP: <span class="text-emerald-300 font-semibold">${entry.swap_tracking}</span></div>
+                <div class="truncate">NONCE: <span class="text-slate-400">${entry.nonce}</span></div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${actionBadges}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // INTERACTIVE ACTIONS (SIMULATED SELF-HEALING CYCLE, TABS, SEARCH, EXPORT)
+    // =========================================================================
+    function runSelfHealingCycle() {
+      try {
+        const mem = state.latestTelemetry.memory;
+        const sys = state.latestTelemetry.system;
+
+        // Deterministic bounded step around baseline telemetry (no swap metrics)
+        const nextMemPct = Number(
+          Math.max(76.0, Math.min(91.5, mem.mem_used_pct + (Math.random() * 1.4 - 0.8))).toFixed(1)
+        );
+        const nextAvailMib = Number(
+          Math.max(280.0, mem.mem_total_mib * (1 - nextMemPct / 100)).toFixed(2)
+        );
+        const nextDiskPct = Number(
+          Math.max(91.0, Math.min(96.0, sys.disk_used_pct + (Math.random() * 0.4 - 0.2))).toFixed(1)
+        );
+        const nextDiskFree = Number(
+          Math.max(1.8, sys.disk_total_gb * (1 - nextDiskPct / 100)).toFixed(2)
+        );
+        const nextLoad = Number(
+          Math.max(0.1, Math.min(2.4, sys.load_1m + (Math.random() * 0.4 - 0.18))).toFixed(2)
+        );
+
+        mem.mem_used_pct = nextMemPct;
+        mem.mem_available_mib = nextAvailMib;
+        sys.disk_used_pct = nextDiskPct;
+        sys.disk_free_gb = nextDiskFree;
+        sys.load_1m = nextLoad;
+        state.latestTelemetry.pid += 1;
+
+        const actions = [];
+        let penalties = 0;
+
+        if (nextMemPct >= 85.0) {
+          penalties += 20;
+          actions.push(`HEALED_MEMORY_GC_COLLECT(freed_objs=12,mem_pct=${nextMemPct})`);
+        } else {
+          actions.push(`NOMINAL_MEM_PASS(mem_pct=${nextMemPct})`);
+        }
+
+        if (nextDiskPct >= 90.0) {
+          penalties += 25;
+          actions.push(`WARN_DISK_CAPACITY_HIGH(disk_pct=${nextDiskPct})`);
+        }
+
+        actions.push("HEALED_WAL_TRUNCATE_CHECKPOINT(prev_kb=0.0)");
+
+        const score = Math.max(0, 100 - penalties);
+        state.healthScore = score;
+        state.latestActions = actions;
+
+        const nextId = state.feedEntries.length > 0 ? Math.max(...state.feedEntries.map((e) => e.id)) + 1 : 1;
+        const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+        const nonce = Date.now();
+
+        state.feedEntries.unshift({
+          id: nextId,
+          timestamp: nowIso,
+          health_score: score,
+          status: "HEALTHY_SELF_HEALED",
+          swap_tracking: "DISABLED_FOREVER",
+          mem_used_pct: nextMemPct,
+          mem_available_mib: nextAvailMib,
+          disk_used_pct: nextDiskPct,
+          disk_free_gb: nextDiskFree,
+          nonce,
+          actions,
+        });
+
+        const telemetryTable = state.ledgerTables.find((t) => t.name === "self_healing_telemetry_ledger");
+        if (telemetryTable) {
+          telemetryTable.rows += 1;
+        }
+
+        renderKpis();
+        renderLedgerCounts();
+        renderFeed();
+        showToast(`Cycle #${nextId} committed • Score ${score}/100 • RAM ${nextMemPct}% (No Swap)`);
+      } catch (err) {
+        showToast("Cycle simulation error: " + err.message);
+      }
+    }
+
+    function setActiveTab(tabKey) {
+      state.activeTab = tabKey;
+      document.querySelectorAll(".pillar-tab").forEach((btn) => {
+        const active = btn.getAttribute("data-tab") === tabKey;
+        btn.className = active
+          ? "pillar-tab rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3 py-2 font-mono text-xs font-semibold text-cyan-200 transition"
+          : "pillar-tab rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-500 transition";
+      });
+
+      document.querySelectorAll(".pillar-card").forEach((card) => {
+        const cardPillar = card.getAttribute("data-pillar");
+        if (tabKey === "all" || cardPillar === tabKey) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || "";
+      renderLedgerCounts();
+      renderFeed();
+
+      const q = state.searchQuery.trim().toLowerCase();
+      document.querySelectorAll(".pillar-card").forEach((card) => {
+        if (state.activeTab !== "all" && card.getAttribute("data-pillar") !== state.activeTab) {
+          return;
+        }
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle("hidden", !match);
+      });
+    }
+
+    function exportTelemetryJson() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        health_score: state.healthScore,
+        healing_actions: state.latestActions,
+        telemetry: state.latestTelemetry,
+        ledger_tables: state.ledgerTables,
+        recent_entries: state.feedEntries.slice(0, 10),
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      copyTextToClipboard(jsonStr, "Full Alstra telemetry & ledger JSON copied to clipboard.");
+    }
+
+    function copySqlSnippet() {
+      const sql =
+        "SELECT id, timestamp, health_score, status, telemetry_snapshot, healing_actions FROM self_healing_telemetry_ledger ORDER BY id DESC LIMIT 10;";
+      copyTextToClipboard(sql, "SQLite ledger query copied to clipboard.");
+    }
+
+    function copyArchiveCommand() {
+      const cmd =
+        'mkdir -p ~/alstra_archive && cd ~/alstra-core && python3 -c \'import sqlite3,time; p=f"/data/data/com.termux/files/home/alstra_archive/alstra_core_{time.strftime("%Y%m%d_%H%M%S")}.db"; s=sqlite3.connect("alstra_core.db"); d=sqlite3.connect(p); s.backup(d); d.close(); s.close(); print("ARCHIVED:", p)\'';
+      copyTextToClipboard(cmd, "Archive snapshot command copied to clipboard.");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderKpis();
+      renderLedgerCounts();
+      updateQuantScanner(state.spreadThreshold);
+      renderFeed();
+    });
+  </script>
+<!-- ASTRA_STARLINK_WATCHDOG_HUD -->
+<section id="astra-starlink-hud" style="max-width:1100px;margin:18px auto 32px;padding:18px;background:#0a1222;border:1px solid rgba(0,240,255,0.28);border-radius:14px;color:#e2e8f0;font-family:'JetBrains Mono',ui-monospace,monospace;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(0,240,255,0.16);padding-bottom:12px;margin-bottom:14px;">
+    <div>
+      <div style="font-size:11px;letter-spacing:0.18em;color:#38bdf8;font-weight:700;">STARLINK ORBITAL &amp; OPTICAL ISL SPINE // WATCHDOG MUTATOR</div>
+      <div id="sl-sub" style="font-size:11px;color:#94a3b8;margin-top:3px;">Ground: GSO-NC-ALPHA-01 (Greensboro, NC) • Syncing with :8088...</div>
+    </div>
+    <span id="sl-badge" style="font-size:10px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-weight:700;">CONNECTING :8088</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:14px;">
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;color:#64748b;">PRIMARY LOCK</div>
+      <div id="sl-sat" style="font-size:14px;font-weight:700;color:#00f0ff;margin-top:3px;">—</div>
+      <div id="sl-shell" style="font-size:10px;color:#94a3b8;margin-top:2px;">NORAD —</div>
+    </div>
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;color:#64748b;">AZIMUTH / ELEVATION</div>
+      <div id="sl-azel" style="font-size:14px;font-weight:700;color:#34d399;margin-top:3px;">—</div>
+      <div id="sl-slant" style="font-size:10px;color:#94a3b8;margin-top:2px;">Slant: — km</div>
+    </div>
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;color:#64748b;">OPTICAL LASER ISL</div>
+      <div id="sl-isl" style="font-size:14px;font-weight:700;color:#c084fc;margin-top:3px;">— Gbps</div>
+      <div id="sl-vis" style="font-size:10px;color:#94a3b8;margin-top:2px;">Visible &gt;25°: —</div>
+    </div>
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;color:#64748b;">RF LINK / RTT</div>
+      <div id="sl-rf" style="font-size:14px;font-weight:700;color:#fbbf24;margin-top:3px;">— Mbps</div>
+      <div id="sl-rtt" style="font-size:10px;color:#94a3b8;margin-top:2px;">RTT: — ms • SNR —</div>
+    </div>
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;color:#64748b;">WATCHDOG GENOME</div>
+      <div id="sl-pol" style="font-size:14px;font-weight:700;color:#38bdf8;margin-top:3px;">Policy v—</div>
+      <div id="sl-ram" style="font-size:10px;color:#94a3b8;margin-top:2px;">RAM: —% (NOSWAP)</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;letter-spacing:0.12em;color:#38bdf8;margin-bottom:6px;font-weight:700;">SQLITE WAL PASS HISTORY (/api/starlink/history)</div>
+      <pre id="sl-hist" style="margin:0;font-size:10px;line-height:1.45;color:#cbd5e1;max-height:155px;overflow:auto;white-space:pre-wrap;">Awaiting SQLite frames...</pre>
+    </div>
+    <div style="background:#050a14;border:1px solid #1e293b;border-radius:10px;padding:11px;">
+      <div style="font-size:10px;letter-spacing:0.12em;color:#34d399;margin-bottom:6px;font-weight:700;">SELF-MUTATING WATCHDOG EVENTS</div>
+      <pre id="sl-mut" style="margin:0;font-size:10px;line-height:1.45;color:#a7f3d0;max-height:155px;overflow:auto;white-space:pre-wrap;">Awaiting watchdog policy events...</pre>
+    </div>
+  </div>
+</section>
+<script>
+(function() {
+  const SPINE = "http://127.0.0.1:8088";
+  async function pollSpine() {
+    try {
+      const [tRes, hRes] = await Promise.all([
+        fetch(SPINE + "/api/telemetry", { cache: "no-store" }),
+        fetch(SPINE + "/api/starlink/history?limit=8", { cache: "no-store" })
+      ]);
+      const t = await tRes.json();
+      const h = await hRes.json();
+      const sl = (t.live_streams && t.live_streams.starlink_context) || {};
+      const sat = sl.primary_satellite || {};
+      const rf = sl.rf_link || {};
+      const isl = sl.optical_laser_isl || {};
+      const pol = t.mutator_policy || {};
+      const ram = t.ram || {};
+
+      document.getElementById("sl-badge").textContent = "LIVE • :8088 SYNCED";
+      document.getElementById("sl-sub").textContent =
+        "Catalog: " + (sl.catalog_source || "GP_SYNC") + " • PoP: " + (rf.pop_gateway || "ATL-1") + " • Ingests: " + ((t.live_streams && t.live_streams.ingest_count) || 0);
+      document.getElementById("sl-sat").textContent = sat.object_name || "STARLINK-SYNC";
+      document.getElementById("sl-shell").textContent = "NORAD " + (sat.norad_id || "—") + " • " + (sat.shell_id || "");
+      document.getElementById("sl-azel").textContent = (sat.azimuth_deg ?? "—") + "° / " + (sat.elevation_deg ?? "—") + "°";
+      document.getElementById("sl-slant").textContent = "Slant: " + (sat.slant_range_km ?? "—") + " km • Dop " + (sat.doppler_khz ?? "—") + " kHz";
+      document.getElementById("sl-isl").textContent = (isl.aggregate_capacity_gbps ?? "—") + " Gbps (" + (isl.active_beams ?? 0) + " beams)";
+      document.getElementById("sl-vis").textContent = "Visible >25°: " + (sl.visible_satellites_above_25deg ?? "—") + " sats";
+      document.getElementById("sl-rf").textContent = (rf.downlink_mbps ?? "—") + " / " + (rf.uplink_mbps ?? "—") + " Mbps";
+      document.getElementById("sl-rtt").textContent = "RTT: " + (rf.rtt_latency_ms ?? "—") + " ms • SNR " + (rf.snr_db ?? "—") + " dB";
+      document.getElementById("sl-pol").textContent = "Policy v" + (pol.version ?? 1) + " (" + (pol.poll_interval_sec ?? 3) + "s)";
+      document.getElementById("sl-ram").textContent = "RAM: " + (ram.used_pct ?? "—") + "% (" + (ram.avail_mib ?? "—") + " MiB free)";
+
+      if (h.frames && h.frames.length) {
+        const sum = h.summary || {};
+        const header = "Frames=" + (sum.total_frames || h.count) + " | AvgDL=" + (sum.avg_downlink_mbps || "—") + "Mbps | AvgRTT=" + (sum.avg_rtt_ms || "—") + "ms\n";
+        const lines = h.frames.map(f =>
+          f.ts.slice(11, 19) + "Z | " + f.object_name + " | El=" + f.elevation_deg + "° | DL=" + f.downlink_mbps + "Mbps | ISL=" + f.isl_throughput_gbps + "G"
+        ).join("\n");
+        document.getElementById("sl-hist").textContent = header + lines;
+      }
+
+      const muts = t.recent_mutations || [];
+      document.getElementById("sl-mut").textContent = muts.length
+        ? muts.map(m => (m.timestamp || "").slice(11, 19) + "Z [v" + m.policy_version + "] " + (m.mutations || []).join(", ")).join("\n")
+        : "Nominal — zero emergency mutations triggered yet. Policy v" + (pol.version ?? 1) + " guarding /proc.";
+    } catch (e) {
+      document.getElementById("sl-badge").textContent = "OFFLINE (:8088)";
+    }
+  }
+  pollSpine();
+  setInterval(pollSpine, 2500);
+})();
+</script>
+</body></html>
+</html>

@@ -1,0 +1,243 @@
+{
+  "version": 110,
+  "poll_interval_sec": 5.0,
+  "ram_warn_pct": 85.0,
+  "ram_critical_pct": 92.0,
+  "disk_warn_pct": 90.0,
+  "max_jsonl_bytes": 2097152,
+  "managed_daemons": {
+    "telemetry_spine": "python3 telemetry_spine_v2.py",
+    "ws_streamer": "python3 websocket_telemetry_streamer.py",
+    "starlink_bridge": "python3 starlink_satellite_engine.py"
+  },
+  "mutation_history": [
+    {
+      "timestamp": "2026-11-28T17:13:24.674990+00:00",
+      "policy_version": 84,
+      "ram_pct": 89.5,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:29.709186+00:00",
+      "policy_version": 85,
+      "ram_pct": 88.4,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:34.741623+00:00",
+      "policy_version": 86,
+      "ram_pct": 89.2,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:39.787900+00:00",
+      "policy_version": 87,
+      "ram_pct": 90.8,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:44.860552+00:00",
+      "policy_version": 88,
+      "ram_pct": 90.9,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:49.924865+00:00",
+      "policy_version": 89,
+      "ram_pct": 90.3,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:54.947388+00:00",
+      "policy_version": 90,
+      "ram_pct": 91.0,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:13:59.985786+00:00",
+      "policy_version": 91,
+      "ram_pct": 90.0,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine",
+        "RESPAWNED_DAEMON:starlink_bridge"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:05.050811+00:00",
+      "policy_version": 92,
+      "ram_pct": 89.9,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:10.093540+00:00",
+      "policy_version": 93,
+      "ram_pct": 87.7,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:15.133635+00:00",
+      "policy_version": 94,
+      "ram_pct": 88.5,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:20.164967+00:00",
+      "policy_version": 95,
+      "ram_pct": 88.8,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine",
+        "RESPAWNED_DAEMON:starlink_bridge"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:25.211635+00:00",
+      "policy_version": 96,
+      "ram_pct": 88.0,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:30.233150+00:00",
+      "policy_version": 97,
+      "ram_pct": 89.4,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine",
+        "RESPAWNED_DAEMON:starlink_bridge"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:35.275145+00:00",
+      "policy_version": 98,
+      "ram_pct": 89.1,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:40.314574+00:00",
+      "policy_version": 100,
+      "ram_pct": 87.8,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:45.347259+00:00",
+      "policy_version": 102,
+      "ram_pct": 89.2,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:50.378379+00:00",
+      "policy_version": 103,
+      "ram_pct": 88.2,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:14:55.418864+00:00",
+      "policy_version": 104,
+      "ram_pct": 89.0,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:00.452759+00:00",
+      "policy_version": 105,
+      "ram_pct": 88.8,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:05.491299+00:00",
+      "policy_version": 106,
+      "ram_pct": 88.2,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:10.519577+00:00",
+      "policy_version": 107,
+      "ram_pct": 89.9,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:15.564119+00:00",
+      "policy_version": 108,
+      "ram_pct": 89.0,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:20.593980+00:00",
+      "policy_version": 109,
+      "ram_pct": 89.9,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-11-28T17:15:25.625226+00:00",
+      "policy_version": 110,
+      "ram_pct": 89.6,
+      "disk_pct": 98.9,
+      "mutations": [
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    }
+  ]
+}

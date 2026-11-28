@@ -3194,6 +3194,54 @@ class UnifiedHandler(BaseHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
+        if self.path.split("?", 1)[0] in ("/api/telemetry/chronicle", "/api/telemetry/iot-process"): # ASTRA_CHRONICLE_IOT_CLEAN_V7
+            import json, os, socket, sqlite3, subprocess, time, urllib.request
+            req_path = self.path.split("?", 1)[0]
+            hdir = os.path.expanduser("~")
+            free_mib = 0.0
+            if os.path.exists("/proc/meminfo"):
+                with open("/proc/meminfo", "r", encoding="utf-8", errors="replace") as mff:
+                    for mline in mff:
+                        if mline.startswith("MemAvailable:"):
+                            mp = mline.split()
+                            if len(mp) >= 2 and mp[1].isdigit():
+                                free_mib = round(int(mp[1]) / 1024.0, 1)
+                            break
+            ports = (8088, 8090, 8095, 8096, 8097, 8098, 8099, 8100, 8101, 8102, 8108, 8109, 8110, 8111, 8115, 8117, 8119, 8121)
+            online = []
+            for prt in ports:
+                try:
+                    with socket.create_connection(("127.0.0.1", prt), timeout=0.15):
+                        online.append(prt)
+                except OSError:
+                    pass
+            proc_cnt = 0
+            try:
+                proc_cnt = len(subprocess.check_output(["ps", "-eo", "pid"], text=True, errors="replace").splitlines()) - 1
+            except Exception:
+                pass
+            sat_adv = {"source": "satellite_telemetry", "mode": "advisory_opinion", "authoritative": False}
+            iot_snap = {"edge_node": "termux-android", "ram_floor_mib": 520.0, "ram_floor_ok": free_mib >= 520.0, "free_ram_mib": free_mib, "process_count": proc_cnt}
+            db_path = os.path.join(hdir, "astra_telemetry.db")
+            recent = []
+            try:
+                c = sqlite3.connect(db_path)
+                c.execute("PRAGMA journal_mode=WAL;")
+                c.execute("CREATE TABLE IF NOT EXISTS telemetry_chronicles (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, free_ram_mib REAL, online_count INTEGER, payload TEXT)")
+                pay = json.dumps({"free_ram_mib": free_mib, "online_ports": online, "satellite_telemetry": sat_adv, "iot_edge": iot_snap})
+                c.execute("INSERT INTO telemetry_chronicles (ts, free_ram_mib, online_count, payload) VALUES (?, ?, ?, ?)", (time.time(), free_mib, len(online), pay))
+                c.commit()
+                recent = [{"id": r[0], "ts": r[1], "free_ram_mib": r[2], "online_count": r[3]} for r in c.execute("SELECT id, ts, free_ram_mib, online_count FROM telemetry_chronicles ORDER BY id DESC LIMIT 3").fetchall()]
+                c.close()
+            except Exception as dbe:
+                recent = [{"db_error": str(dbe)}]
+            body_bytes = json.dumps({"status": "CHRONICLE_OK", "route": req_path, "free_ram_mib": free_mib, "online_ports": online, "online_count": len(online), "satellite_telemetry": sat_adv, "iot_edge": iot_snap, "recent_chronicles": recent}, indent=2).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body_bytes)))
+            self.end_headers()
+            self.wfile.write(body_bytes)
+            return
 
         if self.path.split("?", 1)[0] in ("/api/telemetry/chronicle", "/api/telemetry/iot-process"): # ASTRA_IOT_PROCESS_TELEMETRY_V1
             import json, os, socket, sqlite3, subprocess, time, urllib.request
@@ -4488,6 +4536,56 @@ def _astra_boot_12_port_mesh():
         def do_OPTIONS(self):
             self._json({"ok": True})
         def do_GET(self):
+            if self.path.split("?", 1)[0] == "/api/telemetry/chronicle": # ASTRA_MAIN_DO_GET_CHRONICLE_V6
+                import json, os, socket, sqlite3, time, urllib.request
+                home_dir = os.path.expanduser("~")
+                avail_mib = 0.0
+                meminfo = os.path.join(os.sep, "proc", "meminfo")
+                if os.path.exists(meminfo):
+                    with open(meminfo, "r", encoding="utf-8", errors="replace") as mf:
+                        for ln in mf:
+                            if ln.startswith("MemAvailable:"):
+                                toks = ln.split()
+                                if len(toks) > 1 and toks.pop(1).isdigit():
+                                    avail_mib = round(int(ln.split().pop(1)) / 1024.0, 1)
+                                break
+                ports = (8088, 8090, 8095, 8096, 8097, 8098, 8099, 8100, 8101, 8102, 8108, 8109, 8110, 8111, 8115, 8117, 8119, 8121)
+                online = []
+                for p in ports:
+                    try:
+                        with socket.create_connection(("127.0.0.1", p), timeout=0.2):
+                            online.append(p)
+                    except OSError:
+                        pass
+                ta_status = {"status": "UNREACHABLE"}
+                try:
+                    with urllib.request.urlopen("http://127.0.0.1:8110/api/telemetry/status", timeout=1.5) as r:
+                        ta_status = json.loads(r.read().decode("utf-8", errors="replace"))
+                except Exception as exc:
+                    ta_status = {"status": "ADVISORY_STANDBY", "detail": str(exc)}
+                sat_opinion = {"source": "satellite_telemetry", "mode": "advisory_opinion", "authoritative": False, "note": "Treat satellite pass/telemetry data as directional opinion rather than ground truth."}
+                db_fp = os.path.join(home_dir, "astra_telemetry.db")
+                recent_events = []
+                try:
+                    conn = sqlite3.connect(db_fp)
+                    conn.execute("PRAGMA journal_mode=WAL;")
+                    conn.execute("CREATE TABLE IF NOT EXISTS telemetry_chronicles (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, free_ram_mib REAL, online_count INTEGER, payload TEXT)")
+                    snap = {"free_ram_mib": avail_mib, "online_ports": online, "assistant": ta_status, "satellite_telemetry": sat_opinion}
+                    conn.execute("INSERT INTO telemetry_chronicles (ts, free_ram_mib, online_count, payload) VALUES (?, ?, ?, ?)", (time.time(), avail_mib, len(online), json.dumps(snap)))
+                    conn.commit()
+                    cur = conn.execute("SELECT id, ts, free_ram_mib, online_count FROM telemetry_chronicles ORDER BY id DESC LIMIT 5")
+                    recent_events = [{"id": row[0], "ts": row[1], "free_ram_mib": row[2], "online_count": row[3]} for row in cur.fetchall()]
+                    conn.close()
+                except Exception as db_exc:
+                    recent_events = [{"db_error": str(db_exc)}]
+                out_payload = {"status": "CHRONICLE_OK", "free_ram_mib": avail_mib, "online_ports": online, "online_count": len(online), "assistant": ta_status, "satellite_telemetry": sat_opinion, "recent_chronicles": recent_events}
+                raw_out = json.dumps(out_payload, indent=2).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw_out)))
+                self.end_headers()
+                self.wfile.write(raw_out)
+                return
             if self.path.split("?", 1)[0] == "/api/telemetry/chronicle": # ASTRA_MAIN_DO_GET_CHRONICLE_V6
                 import json, os, socket, sqlite3, time, urllib.request
                 home_dir = os.path.expanduser("~")

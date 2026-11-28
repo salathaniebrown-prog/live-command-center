@@ -1,0 +1,8 @@
+{
+    "total_agents": 25000000,
+    "status": "RUNNING",
+    "active_vectors": {
+        "primary_behavior_state": "PROCESSING_MATRIX",
+        "allocated_bandwidth_pct": 88.7
+    }
+}
