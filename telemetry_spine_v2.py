@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 import os
+import sqlite3
 from collections import deque
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,6 +11,7 @@ BASE_DIR = os.path.expanduser("~/live-command-center")
 POLICY_FILE = os.path.join(BASE_DIR, "mutator_policy.json")
 MUTATIONS_LOG = os.path.join(BASE_DIR, "watchdog_mutations.jsonl")
 SPINE_LOG = os.path.join(BASE_DIR, "telemetry_spine.jsonl")
+STARLINK_DB = os.path.join(BASE_DIR, "starlink_satellite_spine.db")
 PORT = 8088
 
 LATEST_STATE = {
@@ -46,6 +48,42 @@ def tail_jsonl(path, limit=50):
         return [{"error": str(e)}]
     return list(records)[::-1]
 
+def query_starlink_history(limit=50, norad_filter=None):
+    if not os.path.exists(STARLINK_DB):
+        return {"ok": True, "count": 0, "summary": {}, "frames": []}
+    n = max(1, min(int(limit), 500))
+    uri = f"file:{STARLINK_DB}?mode=ro"
+    try:
+        conn = sqlite3.connect(uri, uri=True, timeout=2.0)
+        conn.row_factory = sqlite3.Row
+        cur = conn.cursor()
+
+        if norad_filter:
+            cur.execute(
+                "SELECT * FROM satellite_frames WHERE norad_id = ? ORDER BY id DESC LIMIT ?",
+                (str(norad_filter), n)
+            )
+        else:
+            cur.execute("SELECT * FROM satellite_frames ORDER BY id DESC LIMIT ?", (n,))
+        rows = [dict(r) for r in cur.fetchall()]
+
+        cur.execute("""
+            SELECT
+                COUNT(*) AS total_frames,
+                ROUND(AVG(downlink_mbps), 1) AS avg_downlink_mbps,
+                ROUND(AVG(uplink_mbps), 1) AS avg_uplink_mbps,
+                ROUND(AVG(rtt_ms), 2) AS avg_rtt_ms,
+                ROUND(AVG(elevation_deg), 2) AS avg_elevation_deg,
+                ROUND(MAX(isl_throughput_gbps), 1) AS peak_isl_gbps
+            FROM satellite_frames
+        """)
+        summary_row = cur.fetchone()
+        summary = dict(summary_row) if summary_row else {}
+        conn.close()
+        return {"ok": True, "count": len(rows), "summary": summary, "frames": rows}
+    except Exception as e:
+        return {"ok": False, "error": str(e), "frames": []}
+
 def read_meminfo_summary():
     info = {}
     try:
@@ -63,7 +101,6 @@ def read_meminfo_summary():
 
 class TelemetrySpineHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
-        # Suppress noisy per-request stdout spam to preserve RAM/disk
         return
 
     def _send_json(self, code, payload):
@@ -110,6 +147,15 @@ class TelemetrySpineHandler(BaseHTTPRequestHandler):
                 "timestamp": datetime.now(timezone.utc).isoformat()
             })
 
+        if path == "/api/starlink/history":
+            limit = qs.get("limit", ["50"])[0]
+            norad = qs.get("norad_id", [None])[0]
+            data = query_starlink_history(limit=limit, norad_filter=norad)
+            return self._send_json(200 if data.get("ok") else 500, {
+                **data,
+                "timestamp": datetime.now(timezone.utc).isoformat()
+            })
+
         if path == "/api/watchdog/policy":
             policy = read_json_file(POLICY_FILE, {})
             return self._send_json(200, {
@@ -143,7 +189,6 @@ class TelemetrySpineHandler(BaseHTTPRequestHandler):
         except Exception as e:
             return self._send_json(400, {"ok": False, "error": f"Invalid JSON: {e}"})
 
-        # Hot-mutate mutator_policy.json thresholds live via API
         if path == "/api/watchdog/policy":
             policy = read_json_file(POLICY_FILE, {})
             allowed_keys = {"poll_interval_sec", "ram_warn_pct", "ram_critical_pct", "disk_warn_pct", "max_jsonl_bytes"}
@@ -160,7 +205,6 @@ class TelemetrySpineHandler(BaseHTTPRequestHandler):
                 os.replace(tmp, POLICY_FILE)
             return self._send_json(200, {"ok": True, "updated": updated, "policy": policy})
 
-        # Ingest live telemetry packets from watchdog_mutator.py & starlink_spine_bridge.py
         if path in ("/api/telemetry", "/api/telemetry/spine", "/api/logs"):
             domain = body.get("domain", "general")
             LATEST_STATE["ingest_count"] += 1
@@ -185,5 +229,5 @@ class TelemetrySpineHandler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(BASE_DIR)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), TelemetrySpineHandler)
-    print(f"[TELEMETRY-SPINE-V2] Listening on 0.0.0.0:{PORT} | Wired: mutator_policy.json + watchdog_mutations.jsonl")
+    print(f"[TELEMETRY-SPINE-V2] Listening on 0.0.0.0:{PORT} | Wired: /api/starlink/history + Watchdog Policy")
     server.serve_forever()

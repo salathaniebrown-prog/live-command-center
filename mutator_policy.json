@@ -1,5 +1,5 @@
 {
-  "version": 110,
+  "version": 127,
   "poll_interval_sec": 5.0,
   "ram_warn_pct": 85.0,
   "ram_critical_pct": 92.0,
@@ -11,162 +11,6 @@
     "starlink_bridge": "python3 starlink_satellite_engine.py"
   },
   "mutation_history": [
-    {
-      "timestamp": "2026-11-28T17:13:24.674990+00:00",
-      "policy_version": 84,
-      "ram_pct": 89.5,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:29.709186+00:00",
-      "policy_version": 85,
-      "ram_pct": 88.4,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:34.741623+00:00",
-      "policy_version": 86,
-      "ram_pct": 89.2,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:39.787900+00:00",
-      "policy_version": 87,
-      "ram_pct": 90.8,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:44.860552+00:00",
-      "policy_version": 88,
-      "ram_pct": 90.9,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:49.924865+00:00",
-      "policy_version": 89,
-      "ram_pct": 90.3,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:54.947388+00:00",
-      "policy_version": 90,
-      "ram_pct": 91.0,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:13:59.985786+00:00",
-      "policy_version": 91,
-      "ram_pct": 90.0,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine",
-        "RESPAWNED_DAEMON:starlink_bridge"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:05.050811+00:00",
-      "policy_version": 92,
-      "ram_pct": 89.9,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:10.093540+00:00",
-      "policy_version": 93,
-      "ram_pct": 87.7,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:15.133635+00:00",
-      "policy_version": 94,
-      "ram_pct": 88.5,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:20.164967+00:00",
-      "policy_version": 95,
-      "ram_pct": 88.8,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine",
-        "RESPAWNED_DAEMON:starlink_bridge"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:25.211635+00:00",
-      "policy_version": 96,
-      "ram_pct": 88.0,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:30.233150+00:00",
-      "policy_version": 97,
-      "ram_pct": 89.4,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine",
-        "RESPAWNED_DAEMON:starlink_bridge"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:35.275145+00:00",
-      "policy_version": 98,
-      "ram_pct": 89.1,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:40.314574+00:00",
-      "policy_version": 100,
-      "ram_pct": 87.8,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
-    {
-      "timestamp": "2026-11-28T17:14:45.347259+00:00",
-      "policy_version": 102,
-      "ram_pct": 89.2,
-      "disk_pct": 98.9,
-      "mutations": [
-        "RESPAWNED_DAEMON:telemetry_spine"
-      ]
-    },
     {
       "timestamp": "2026-11-28T17:14:50.378379+00:00",
       "policy_version": 103,
@@ -237,6 +81,359 @@
       "disk_pct": 98.9,
       "mutations": [
         "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T18:26:08.539837+00:00",
+      "policy_version": 111,
+      "ram_pct": 78.8,
+      "disk_pct": 94.9,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S",
+        "PURGED_BAK:pc_ui.html.bak",
+        "PURGED_BAK:alstra_unified_8090_gateway.py.vision.bak",
+        "PURGED_BAK:astra_ai_memory_healer.py.ui.bak",
+        "PURGED_BAK:astra_fountain_bbr_bridge_8136.py.ui.bak",
+        "PURGED_BAK:patch_stack.py.ui.bak",
+        "PURGED_BAK:telemetry_spine_v2.py.ui.bak",
+        "PURGED_BAK:self_ram_controller.py.ui.bak",
+        "PURGED_BAK:compute_nodes_online.py.ui.bak",
+        "PURGED_BAK:ecosystem_router.py.ui.bak",
+        "PURGED_BAK:gateway_shm_hook.py.ui.bak",
+        "PURGED_BAK:recover_8090_routes.py.ui.bak",
+        "PURGED_BAK:reverse_telemetry_8156.py.ui.bak",
+        "PURGED_BAK:starlink_spine_bridge.py.ui.bak",
+        "PURGED_BAK:board_subsystems_mux.py.ui.bak",
+        "PURGED_BAK:astra_8132_step_spine.py.ui.bak",
+        "PURGED_BAK:alstra_unified_8090_gateway.py.omni.bak",
+        "PURGED_BAK:astra_4agent_sandbox.py.omni.bak",
+        "PURGED_BAK:astra_circuit_breaker_8134.py.omni.bak",
+        "PURGED_BAK:astra_generator_evaluator_loop.py.omni.bak",
+        "PURGED_BAK:astra_spatial_3d_server_8151.py.omni.bak",
+        "PURGED_BAK:astra_telemetry_hud.py.omni.bak",
+        "PURGED_BAK:astra_jet_hud.py.omni.bak",
+        "PURGED_BAK:astra_unified_deck.py.omni.bak",
+        "PURGED_BAK:ram_watchdog_telemetry.py.omni.bak",
+        "PURGED_BAK:self_ram_controller.py.omni.bak",
+        "PURGED_BAK:causal_dag_spine.py.omni.bak",
+        "PURGED_BAK:pc_server.py.vision.bak",
+        "PURGED_BAK:astra_alstra_dual_persona_8159.py.ui.bak",
+        "PURGED_BAK:astra_circuit_breaker_8134.py.ui.bak",
+        "PURGED_BAK:astra_elite_cinema_autopilot.py.ui.bak",
+        "PURGED_BAK:astra_generator_evaluator_loop.py.ui.bak",
+        "PURGED_BAK:astra_governance_engine.py.ui.bak",
+        "PURGED_BAK:dashboard_server.py.ui.bak",
+        "PURGED_BAK:avatar_car_hub.py.ui.bak",
+        "PURGED_BAK:telemetry_sentinel.py.ui.bak",
+        "PURGED_BAK:infra_sre_engine.py.ui.bak",
+        "PURGED_BAK:gw_8090_addon.py.ui.bak",
+        "PURGED_BAK:self_ram_telemetry.py.ui.bak",
+        "PURGED_BAK:car_port_bridge.py.ui.bak",
+        "PURGED_BAK:unified_profile_builder.py.ui.bak",
+        "PURGED_BAK:starlink_satellite_engine.py.ui.bak",
+        "PURGED_BAK:wire_scripts.py.ui.bak",
+        "PURGED_BAK:predictive_kernel_8154.py.ui.bak",
+        "PURGED_BAK:astra_elite_cinema_autopilot.py.omni.bak",
+        "PURGED_BAK:astra_forensic_showcase.py.omni.bak",
+        "PURGED_BAK:astra_gnmi_openconfig_8138.py.omni.bak",
+        "PURGED_BAK:astra_grafana_v2_native_3000.py.omni.bak",
+        "PURGED_BAK:astra_visual_e2e.py.omni.bak",
+        "PURGED_BAK:dashboard_server.py.omni.bak",
+        "PURGED_BAK:elite_avatar_ev_brain.py.omni.bak",
+        "PURGED_BAK:car_core.py.omni.bak",
+        "PURGED_BAK:evtol_sat_crypto_spine.py.omni.bak",
+        "PURGED_BAK:ram_reclaimer_daemon.py.omni.bak",
+        "PURGED_BAK:telemetry_sentinel.py.omni.bak",
+        "PURGED_BAK:astra_alstra_jet_bridge.py.omni.bak",
+        "PURGED_BAK:tdd_error_gate.py.omni.bak",
+        "PURGED_BAK:unified_profile_builder.py.omni.bak",
+        "PURGED_BAK:starlink_satellite_engine.py.omni.bak",
+        "PURGED_BAK:predictive_kernel_8154.py.omni.bak",
+        "PURGED_BAK:astra_8132_step_spine.py.omni.bak",
+        "PURGED_BAK:watchdog_mutator.py.omni.bak",
+        "PURGED_BAK:dashboard_server.py.vision.bak",
+        "PURGED_BAK:agentic_mesh_8119.py.ui.bak",
+        "PURGED_BAK:alstra_unified_8090_gateway.py.ui.bak",
+        "PURGED_BAK:astra_4agent_sandbox.py.ui.bak",
+        "PURGED_BAK:astra_e2e_validator.py.ui.bak",
+        "PURGED_BAK:astra_gnmi_openconfig_8138.py.ui.bak",
+        "PURGED_BAK:astra_spatial_3d_server_8151.py.ui.bak",
+        "PURGED_BAK:astra_tdd_guardrails.py.ui.bak",
+        "PURGED_BAK:hdc_shm_bus.py.ui.bak",
+        "PURGED_BAK:causal_shadow.py.ui.bak",
+        "PURGED_BAK:semantic_router.py.ui.bak",
+        "PURGED_BAK:model_guard_autopilot.py.ui.bak",
+        "PURGED_BAK:salathanie_mesh_studio.py.ui.bak",
+        "PURGED_BAK:car_core.py.ui.bak",
+        "PURGED_BAK:evtol_sat_crypto_spine.py.ui.bak",
+        "PURGED_BAK:astra_single_loop_supervisor.py.ui.bak",
+        "PURGED_BAK:execute_telemetry.py.ui.bak",
+        "PURGED_BAK:server.py.ui.bak",
+        "PURGED_BAK:universal_pilot.py.ui.bak",
+        "PURGED_BAK:astra_jet_hud.py.ui.bak",
+        "PURGED_BAK:astra_unified_deck.py.ui.bak",
+        "PURGED_BAK:pc_core.py.ui.bak",
+        "PURGED_BAK:higgsfield_studio.py.ui.bak",
+        "PURGED_BAK:telemetry_spine_v2.py.omni.bak",
+        "PURGED_BAK:server.py.omni.bak",
+        "PURGED_BAK:car_port_bridge.py.omni.bak",
+        "PURGED_BAK:wire_scripts.py.omni.bak",
+        "PURGED_BAK:restored_legacy_routes.py.omni.bak",
+        "PURGED_BAK:reverse_telemetry_8156.py.omni.bak",
+        "PURGED_BAK:starlink_spine_bridge.py.omni.bak",
+        "PURGED_BAK:board_subsystems_mux.py.omni.bak",
+        "PURGED_BAK:dashboard_server.py.bak",
+        "PURGED_BAK:alstra_autopilot.py.vision.bak",
+        "PURGED_BAK:pc_core.py.vision.bak",
+        "PURGED_BAK:pc_ui.html.grid.bak",
+        "PURGED_BAK:pc_ui.html.nx.bak",
+        "PURGED_BAK:astra_forensic_showcase.py.ui.bak",
+        "PURGED_BAK:astra_grafana_v2_native_3000.py.ui.bak",
+        "PURGED_BAK:astra_spectral_phaselock_8135.py.ui.bak",
+        "PURGED_BAK:astra_telemetry_hud.py.ui.bak",
+        "PURGED_BAK:astra_visual_e2e.py.ui.bak",
+        "PURGED_BAK:generate_chat_handoff.py.ui.bak",
+        "PURGED_BAK:elite_avatar_ev_brain.py.ui.bak",
+        "PURGED_BAK:ram_reclaimer_daemon.py.ui.bak",
+        "PURGED_BAK:astra_alstra_jet_bridge.py.ui.bak",
+        "PURGED_BAK:ram_watchdog_telemetry.py.ui.bak",
+        "PURGED_BAK:tdd_error_gate.py.ui.bak",
+        "PURGED_BAK:restored_legacy_routes.py.ui.bak",
+        "PURGED_BAK:causal_dag_spine.py.ui.bak",
+        "PURGED_BAK:agent_switcher.py.ui.bak",
+        "PURGED_BAK:watchdog_mutator.py.ui.bak",
+        "PURGED_BAK:agentic_mesh_8119.py.omni.bak",
+        "PURGED_BAK:astra_ai_memory_healer.py.omni.bak",
+        "PURGED_BAK:astra_alstra_dual_persona_8159.py.omni.bak",
+        "PURGED_BAK:astra_e2e_validator.py.omni.bak",
+        "PURGED_BAK:astra_fountain_bbr_bridge_8136.py.omni.bak",
+        "PURGED_BAK:astra_governance_engine.py.omni.bak",
+        "PURGED_BAK:astra_spectral_phaselock_8135.py.omni.bak",
+        "PURGED_BAK:astra_tdd_guardrails.py.omni.bak",
+        "PURGED_BAK:generate_chat_handoff.py.omni.bak",
+        "PURGED_BAK:patch_stack.py.omni.bak",
+        "PURGED_BAK:hdc_shm_bus.py.omni.bak",
+        "PURGED_BAK:causal_shadow.py.omni.bak",
+        "PURGED_BAK:semantic_router.py.omni.bak",
+        "PURGED_BAK:model_guard_autopilot.py.omni.bak",
+        "PURGED_BAK:salathanie_mesh_studio.py.omni.bak",
+        "PURGED_BAK:avatar_car_hub.py.omni.bak",
+        "PURGED_BAK:astra_single_loop_supervisor.py.omni.bak",
+        "PURGED_BAK:execute_telemetry.py.omni.bak",
+        "PURGED_BAK:universal_pilot.py.omni.bak",
+        "PURGED_BAK:infra_sre_engine.py.omni.bak",
+        "PURGED_BAK:gw_8090_addon.py.omni.bak",
+        "PURGED_BAK:self_ram_telemetry.py.omni.bak",
+        "PURGED_BAK:compute_nodes_online.py.omni.bak",
+        "PURGED_BAK:pc_core.py.omni.bak",
+        "PURGED_BAK:ecosystem_router.py.omni.bak",
+        "PURGED_BAK:gateway_shm_hook.py.omni.bak",
+        "PURGED_BAK:higgsfield_studio.py.omni.bak",
+        "PURGED_BAK:recover_8090_routes.py.omni.bak",
+        "PURGED_BAK:agent_switcher.py.omni.bak",
+        "RESPAWNED_DAEMON:ws_streamer"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T19:33:15.247344+00:00",
+      "policy_version": 112,
+      "ram_pct": 85.0,
+      "disk_pct": 94.7,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN",
+        "PURGED_BAK:astra_ai_memory_healer.py.ui.bak",
+        "PURGED_BAK:patch_stack.py.ui.bak",
+        "PURGED_BAK:self_ram_controller.py.ui.bak",
+        "PURGED_BAK:compute_nodes_online.py.ui.bak",
+        "PURGED_BAK:watchdog_cluster.py.ui.bak",
+        "PURGED_BAK:ecosystem_router.py.ui.bak",
+        "PURGED_BAK:gateway_shm_hook.py.ui.bak",
+        "PURGED_BAK:starlink_spine_bridge.py.ui.bak",
+        "PURGED_BAK:twin_flight_node.py.tf.bak",
+        "PURGED_BAK:mux_4node_bridge.py.mux.bak",
+        "PURGED_BAK:infra_sre_engine.py.ui.bak",
+        "PURGED_BAK:astra_generator_evaluator_loop.py.ui.bak",
+        "PURGED_BAK:gw_8090_addon.py.ui.bak",
+        "PURGED_BAK:self_ram_telemetry.py.ui.bak",
+        "PURGED_BAK:unified_profile_builder.py.ui.bak",
+        "PURGED_BAK:starlink_satellite_engine.py.ui.bak",
+        "PURGED_BAK:wire_scripts.py.ui.bak",
+        "PURGED_BAK:watchdog_cluster.py.omni.bak",
+        "PURGED_BAK:tdd_error_gate.py.tf.bak",
+        "PURGED_BAK:auth_guard.py.tf.bak",
+        "PURGED_BAK:astra_4agent_sandbox.py.ui.bak",
+        "PURGED_BAK:astra_e2e_validator.py.ui.bak",
+        "PURGED_BAK:astra_tdd_guardrails.py.ui.bak",
+        "PURGED_BAK:hdc_shm_bus.py.ui.bak",
+        "PURGED_BAK:causal_shadow.py.ui.bak",
+        "PURGED_BAK:semantic_router.py.ui.bak",
+        "PURGED_BAK:model_guard_autopilot.py.ui.bak",
+        "PURGED_BAK:salathanie_mesh_studio.py.ui.bak",
+        "PURGED_BAK:car_core.py.ui.bak",
+        "PURGED_BAK:evtol_sat_crypto_spine.py.ui.bak",
+        "PURGED_BAK:execute_telemetry.py.ui.bak",
+        "PURGED_BAK:server.py.ui.bak",
+        "PURGED_BAK:pc_core.py.ui.bak",
+        "PURGED_BAK:higgsfield_studio.py.ui.bak",
+        "PURGED_BAK:hud_8088_server.py.ui.bak",
+        "PURGED_BAK:hud_8088_server.py.omni.bak",
+        "PURGED_BAK:cf_ingress_proxy_8170.py.omni.bak",
+        "PURGED_BAK:elite_avatar_ev_brain.py.tf.bak",
+        "PURGED_BAK:memory_pressure_shield.py.tf.bak",
+        "PURGED_BAK:mux_4node_bridge.py.tf.bak",
+        "PURGED_BAK:astra_forensic_showcase.py.ui.bak",
+        "PURGED_BAK:astra_visual_e2e.py.ui.bak",
+        "PURGED_BAK:generate_chat_handoff.py.ui.bak",
+        "PURGED_BAK:ram_reclaimer_daemon.py.ui.bak",
+        "PURGED_BAK:astra_alstra_jet_bridge.py.ui.bak",
+        "PURGED_BAK:ram_watchdog_telemetry.py.ui.bak",
+        "PURGED_BAK:tdd_error_gate.py.ui.bak",
+        "PURGED_BAK:restored_legacy_routes.py.ui.bak",
+        "PURGED_BAK:cf_ingress_proxy_8170.py.ui.bak",
+        "PURGED_BAK:causal_dag_spine.py.ui.bak",
+        "PURGED_BAK:watchdog_mutator.py.ui.bak",
+        "RESPAWNED_DAEMON:telemetry_spine",
+        "RESPAWNED_DAEMON:ws_streamer"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T19:33:21.932893+00:00",
+      "policy_version": 113,
+      "ram_pct": 82.8,
+      "disk_pct": 94.8,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S",
+        "RESPAWNED_DAEMON:telemetry_spine"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:26:53.218898+00:00",
+      "policy_version": 114,
+      "ram_pct": 82.7,
+      "disk_pct": 95.5,
+      "mutations": [
+        "PURGED_BAK:master_system_merge.py.tf.bak",
+        "PURGED_BAK:mux_4node_bridge.py.mux.bak",
+        "PURGED_BAK:cf_ingress_proxy_8170.py.tf.bak",
+        "PURGED_BAK:port_selector.py.mirror.bak",
+        "PURGED_BAK:port_selector.py.tf.bak"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:27:09.294133+00:00",
+      "policy_version": 115,
+      "ram_pct": 85.2,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:27:24.865963+00:00",
+      "policy_version": 116,
+      "ram_pct": 84.5,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:27:28.015746+00:00",
+      "policy_version": 117,
+      "ram_pct": 85.1,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:27:33.189105+00:00",
+      "policy_version": 118,
+      "ram_pct": 84.5,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:27:36.331142+00:00",
+      "policy_version": 119,
+      "ram_pct": 85.7,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:28:23.215939+00:00",
+      "policy_version": 120,
+      "ram_pct": 83.6,
+      "disk_pct": 95.5,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:28:38.657715+00:00",
+      "policy_version": 121,
+      "ram_pct": 85.8,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:04.140623+00:00",
+      "policy_version": 122,
+      "ram_pct": 84.9,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:13.382407+00:00",
+      "policy_version": 123,
+      "ram_pct": 86.7,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:18.442492+00:00",
+      "policy_version": 124,
+      "ram_pct": 82.0,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_NOMINAL_3S"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:21.531343+00:00",
+      "policy_version": 125,
+      "ram_pct": 85.7,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:28.822145+00:00",
+      "policy_version": 126,
+      "ram_pct": 94.5,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_THROTTLE_8S_RAM_CRITICAL"
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T20:29:50.322732+00:00",
+      "policy_version": 127,
+      "ram_pct": 90.2,
+      "disk_pct": 95.6,
+      "mutations": [
+        "MUTATE_CADENCE_ADAPTIVE_5S_RAM_WARN"
       ]
     }
   ]

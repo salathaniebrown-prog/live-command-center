@@ -1,0 +1,449 @@
+{
+  "exported_at": "2026-12-02 13:08:20",
+  "metrics": {
+    "load": 9.45,
+    "mem_pct": 86.2,
+    "online_nodes": 4,
+    "total_nodes": 6
+  },
+  "forensic_model_audit": {
+    "worker_count": 19,
+    "total_worker_ram_mb": 105.0,
+    "workers": [
+      {
+        "pid": 3554,
+        "cpu_pct": 0.0,
+        "rss_mb": 1.4,
+        "uptime_sec": 75627,
+        "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv alstra_self_healer"
+      },
+      {
+        "pid": 3576,
+        "cpu_pct": 0.0,
+        "rss_mb": 1.5,
+        "uptime_sec": 75627,
+        "cmd": "svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/alstra_self_h"
+      },
+      {
+        "pid": 6316,
+        "cpu_pct": 1.1,
+        "rss_mb": 4.3,
+        "uptime_sec": 75578,
+        "cmd": "/data/data/com.termux/files/home/astra_watchdog.sh /data/data/com.termux/files/usr/bin/bash /data/data/com.ter"
+      },
+      {
+        "pid": 10633,
+        "cpu_pct": 0.4,
+        "rss_mb": 9.2,
+        "uptime_sec": 70209,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/live-command-center/pc_se"
+      },
+      {
+        "pid": 13293,
+        "cpu_pct": 3.3,
+        "rss_mb": 4.8,
+        "uptime_sec": 74856,
+        "cmd": "python /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/astra-enterprise-core/all_p"
+      },
+      {
+        "pid": 20571,
+        "cpu_pct": 0.0,
+        "rss_mb": 2.8,
+        "uptime_sec": 75335,
+        "cmd": "python /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/eagle-eyes-world-data-edge/"
+      },
+      {
+        "pid": 29913,
+        "cpu_pct": 1.0,
+        "rss_mb": 9.0,
+        "uptime_sec": 66,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/alstra-langgraph/alstra-s"
+      },
+      {
+        "pid": 30018,
+        "cpu_pct": 0.3,
+        "rss_mb": 6.7,
+        "uptime_sec": 64,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/astra_context_telemetry_m"
+      },
+      {
+        "pid": 30021,
+        "cpu_pct": 0.3,
+        "rss_mb": 6.1,
+        "uptime_sec": 64,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/astra_websocket_telemetry"
+      },
+      {
+        "pid": 30040,
+        "cpu_pct": 0.0,
+        "rss_mb": 5.7,
+        "uptime_sec": 63,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/alstra-langgraph/alstra-s"
+      },
+      {
+        "pid": 30059,
+        "cpu_pct": 0.9,
+        "rss_mb": 8.0,
+        "uptime_sec": 63,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/astra_fountain_bbr_bridge"
+      },
+      {
+        "pid": 30073,
+        "cpu_pct": 0.7,
+        "rss_mb": 6.0,
+        "uptime_sec": 62,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/alstra_autopilot.py"
+      }
+    ],
+    "silicon": {
+      "peak_temp_c": 66.9,
+      "peak_zone": "cpu-1-2",
+      "gpu_clk": "N/A",
+      "gpu_busy": "N/A",
+      "cpu_max_mhz": "2208MHz"
+    },
+    "integrity_sha256": {
+      "pc_core.py": "d3822f7844cbc933",
+      "pc_server.py": "6775f0f9b86ce814",
+      "command_center_pc.json": "29e006d2426b048b"
+    }
+  },
+  "nodes": [
+    {
+      "id": "p-8088",
+      "name": "ALSTRA CORE",
+      "host": "127.0.0.1",
+      "port": 8088,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    },
+    {
+      "id": "p-8090",
+      "name": "ASTRA NEXUS",
+      "host": "127.0.0.1",
+      "port": 8090,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 2.8
+    },
+    {
+      "id": "p-8152",
+      "name": "PC HUD",
+      "host": "127.0.0.1",
+      "port": 8152,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 2.3
+    },
+    {
+      "id": "p-8220",
+      "name": "MESH ALPHA",
+      "host": "127.0.0.1",
+      "port": 8220,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 5.6
+    },
+    {
+      "id": "p-8240",
+      "name": "MESH BETA",
+      "host": "127.0.0.1",
+      "port": 8240,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 3.0
+    },
+    {
+      "id": "p-8766",
+      "name": "EAGLE EYES",
+      "host": "127.0.0.1",
+      "port": 8766,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    }
+  ],
+  "telemetry_history": [
+    {
+      "t": "13:07:01",
+      "load": 11.72,
+      "mem": 85.7,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:04",
+      "load": 11.72,
+      "mem": 85.2,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:07",
+      "load": 11.82,
+      "mem": 85.9,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:10",
+      "load": 11.82,
+      "mem": 84.8,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:13",
+      "load": 13.04,
+      "mem": 84.7,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:14",
+      "load": 13.04,
+      "mem": 84.3,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:15",
+      "load": 13.04,
+      "mem": 84.6,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:15",
+      "load": 13.04,
+      "mem": 83.8,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:16",
+      "load": 13.67,
+      "mem": 84.0,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:17",
+      "load": 13.67,
+      "mem": 83.8,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:18",
+      "load": 13.67,
+      "mem": 84.3,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:19",
+      "load": 13.67,
+      "mem": 85.0,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:20",
+      "load": 13.67,
+      "mem": 85.2,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:20",
+      "load": 13.67,
+      "mem": 84.7,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:21",
+      "load": 13.67,
+      "mem": 85.0,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:22",
+      "load": 14.42,
+      "mem": 85.4,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:26",
+      "load": 13.67,
+      "mem": 84.7,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:29",
+      "load": 13.67,
+      "mem": 84.4,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:31",
+      "load": 12.81,
+      "mem": 85.0,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:35",
+      "load": 12.81,
+      "mem": 85.5,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:36",
+      "load": 12.35,
+      "mem": 83.4,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:37",
+      "load": 12.35,
+      "mem": 84.1,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:40",
+      "load": 12.35,
+      "mem": 83.7,
+      "nodes": 5
+    },
+    {
+      "t": "13:07:44",
+      "load": 12.24,
+      "mem": 84.3,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:46",
+      "load": 11.58,
+      "mem": 84.8,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:49",
+      "load": 11.58,
+      "mem": 85.3,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:53",
+      "load": 11.53,
+      "mem": 85.3,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:55",
+      "load": 11.53,
+      "mem": 86.3,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:58",
+      "load": 11.09,
+      "mem": 84.5,
+      "nodes": 4
+    },
+    {
+      "t": "13:07:58",
+      "load": 11.09,
+      "mem": 84.5,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:01",
+      "load": 10.84,
+      "mem": 85.5,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:04",
+      "load": 10.84,
+      "mem": 83.8,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:07",
+      "load": 10.53,
+      "mem": 86.1,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:10",
+      "load": 10.53,
+      "mem": 85.7,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:13",
+      "load": 9.93,
+      "mem": 86.6,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:14",
+      "load": 9.93,
+      "mem": 86.9,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:16",
+      "load": 9.45,
+      "mem": 85.9,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:19",
+      "load": 9.45,
+      "mem": 86.4,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:20",
+      "load": 9.45,
+      "mem": 85.7,
+      "nodes": 4
+    },
+    {
+      "t": "13:08:20",
+      "load": 9.45,
+      "mem": 86.2,
+      "nodes": 4
+    }
+  ],
+  "thresholds": {
+    "max_load": 4.0,
+    "max_mem": 85.0,
+    "min_nodes": 1,
+    "notify": true,
+    "auto_heal": true
+  },
+  "recent_events": [
+    "[13:08:20] ALERT: HIGH LOAD: 9.45 | HIGH RAM: 85.7%",
+    "[13:08:19] ALERT: HIGH LOAD: 9.45 | HIGH RAM: 86.4%",
+    "[13:08:16] ALERT: HIGH LOAD: 9.45 | HIGH RAM: 85.9%",
+    "[13:08:14] ALERT: HIGH LOAD: 9.93 | HIGH RAM: 86.9%",
+    "[13:08:13] ALERT: HIGH LOAD: 9.93 | HIGH RAM: 86.6%",
+    "[13:08:10] ALERT: HIGH LOAD: 10.53 | HIGH RAM: 85.7%",
+    "[13:08:07] ALERT: HIGH LOAD: 10.53 | HIGH RAM: 86.1%",
+    "[13:08:04] ALERT: HIGH LOAD: 10.84",
+    "[13:08:01] ALERT: HIGH LOAD: 10.84 | HIGH RAM: 85.5%",
+    "[13:07:58] ALERT: HIGH LOAD: 11.09",
+    "[13:07:55] ALERT: HIGH LOAD: 11.53 | HIGH RAM: 86.3%",
+    "[13:07:53] ALERT: HIGH LOAD: 11.53 | HIGH RAM: 85.3%",
+    "[13:07:49] ALERT: HIGH LOAD: 11.58 | HIGH RAM: 85.3%",
+    "[13:07:46] ALERT: HIGH LOAD: 11.58",
+    "[13:07:44] ALERT: HIGH LOAD: 12.24",
+    "[13:07:36] ALERT: HIGH LOAD: 12.35",
+    "[13:07:35] ALERT: HIGH LOAD: 12.81 | HIGH RAM: 85.5%",
+    "[13:07:31] ALERT: HIGH LOAD: 12.81",
+    "[13:07:26] ALERT: HIGH LOAD: 13.67",
+    "[13:07:23] ALERT: HIGH LOAD: 14.42 | HIGH RAM: 85.4%",
+    "[13:07:21] Launch HTTPS Tunnel (CF/TS) -> PASS",
+    "[13:07:20] ALERT: HIGH LOAD: 13.67",
+    "[13:07:20] Start Alstra/Astra (8948 scripts) -> PASS",
+    "[13:07:20] ALERT: HIGH LOAD: 13.67 | HIGH RAM: 85.2%",
+    "[13:07:19] Start Mesh/Bridge (724 scripts) -> PASS"
+  ]
+}

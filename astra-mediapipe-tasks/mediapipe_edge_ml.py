@@ -1,3 +1,6 @@
+import sys, os
+sys.path.insert(0, os.path.expanduser('~/live-command-center'))
+from vision_nexus_bridge import push_vision_frame, vision_auto_upgrade
 import json, time, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 

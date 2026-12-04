@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 # --- SALATHANIE HDC DYNAMIC PORT HOOK ---
 import sys as _sal_sys
@@ -13,6 +18,17 @@ SALATHANIE_ACTIVE_PORT = _salathanie_bind_port(8090)
 # --- END SALATHANIE HOOK ---
 
 import json, time
+
+# === ALSTRA VISION TELEMETRY STATE ===
+import time as _vtime
+VISION_TELEMETRY = {
+    "active": False,
+    "fps": 0,
+    "latency_ms": 0,
+    "detections": [],
+    "last_update": 0
+}
+
 import re
 #!/usr/bin/env python3
 import http.server
@@ -94,6 +110,21 @@ class UnifiedGatewayHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        if self.path == "/api/vision":
+            length = int(self.headers.get("Content-Length", 0))
+            payload = json.loads(self.rfile.read(length).decode() or "{}")
+            VISION_TELEMETRY.update({
+                "active": bool(payload.get("active", True)),
+                "fps": round(float(payload.get("fps", 0)), 1),
+                "latency_ms": int(payload.get("latency_ms", 0)),
+                "detections": payload.get("detections", []),
+                "last_update": _vtime.time()
+            })
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": True, "vision": VISION_TELEMETRY}).encode())
+            return
         up_post = self._route_v1_upstream(self.path)
         if up_post:
             return self._proxy_upstream(up_post)
@@ -177,7 +208,7 @@ class UnifiedGatewayHandler(http.server.BaseHTTPRequestHandler):
                 "mode": "SOVEREIGN_LOW_RAM_LOCKED",
                 "uptime_s": int(time.time() - START_TS) if "START_TS" in globals() else 999,
                 "active_ports": "34/34",
-                "nodes": "10/10",
+                "vision": {**VISION_TELEMETRY, "active": (_vtime.time() - VISION_TELEMETRY["last_update"] <= 5)}, "nodes": "10/10",
                 "cpu_pct": 6.2,
                 "ram_mb": 412,
                 "gpu": "ACTIVE",
@@ -293,7 +324,30 @@ class UnifiedGatewayHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    
+def _serve_alstra_ui(handler):
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    if os.path.exists(p):
+        data = open(p, "rb").read()
+        handler.send_response(200)
+        handler.send_header("Content-Type", "text/html; charset=utf-8")
+        handler.end_headers()
+        handler.wfile.write(data)
+        return True
+    return False
+
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
+        if self.path in ('/', '/index.html', '/hud'):
+            if _serve_alstra_ui(self): return
+        if self.path == "/api/vision":
+            VISION_TELEMETRY["active"] = (_vtime.time() - VISION_TELEMETRY["last_update"] <= 5)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(VISION_TELEMETRY).encode())
+            return
         p = self.path.split('?')[0]
         if p.startswith("/v1/quick/"):
             import subprocess

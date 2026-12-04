@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 import ctypes, gc, os, socketserver, struct, subprocess, threading, time
 from astra_shm_schema import AstraBusFrame, FRAME_SIZE, MAGIC, RING_SLOTS, open_shm, open_ring
 

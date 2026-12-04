@@ -1,3 +1,13 @@
+
+import os as _os_mux
+def _mux_hud():
+    f = _os_mux.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(f, "rb").read() if _os_mux.path.exists(f) else b"<h1>HUD</h1>"
+
+import os as _os
+def _hud_8152_html():
+    p = _os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if _os.path.exists(p) else b"<h1>pc_ui.html missing</h1>"
 #!/usr/bin/env python3
 """
 Zero-Extra-Process 4-Node Multiplexer for Manifest 13/13 Parity.
@@ -59,6 +69,20 @@ class JetHud8095Handler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_mux_hud()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_mux_hud()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_mux_hud()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
         path = (self.path or "/").split("?", 1)[0]
         if path == "/health":
             _send_json(self, {"ok": True, "service": "jet-hud-3d", "port": 8095, "ts": time.time()})
@@ -102,6 +126,12 @@ class GameSystem8150Handler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
         state = dict(_GAME_STATE)
         state["ts"] = time.time()
         _send_json(self, state)
@@ -127,6 +157,12 @@ class TwinFlight8152Handler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
         st, _, raw = _local_get(8159, "/api/telemetry/spine", timeout=0.8)
         spine = {}
         if st == 200:
@@ -155,6 +191,12 @@ class EliteAvatarBrain8156Handler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
         st_m, _, raw_m = _local_get(8125, "/v1/neuro/merkle", timeout=0.8)
         merkle = {}
         if st_m == 200:

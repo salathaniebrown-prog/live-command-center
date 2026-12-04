@@ -1,0 +1,387 @@
+{
+  "workflows": [
+    {
+      "id": "wf-1",
+      "name": "Start Alstra/Astra (10920 scripts)",
+      "cmd": "nohup bash \"/data/data/com.termux/files/home/.alstra_shortcuts.sh\" > \"/data/data/com.termux/files/home/live-command-center/state/.alstra_shortcuts.sh.log\" 2>&1 & nohup bash \"/data/data/com.termux/files/home/.astra_light_keepalive.sh\" > \"/data/data/com.termux/files/home/live-command-center/state/.astra_light_keepalive.sh.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/alstra_autopilot.py\" > \"/data/data/com.termux/files/home/live-command-center/state/alstra_autopilot.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/alstra_genius_brain_8099.py\" > \"/data/data/com.termux/files/home/live-command-center/state/alstra_genius_brain_8099.py.log\" 2>&1 & sleep 1; pgrep -fa 'python3|bash' | head -n 5",
+      "status": "WIRED",
+      "last_run": "13:09:24",
+      "output": "Mapped: .alstra_shortcuts.sh, .astra_light_keepalive.sh, alstra_autopilot.py"
+    },
+    {
+      "id": "wf-2",
+      "name": "Start Mesh/Bridge (959 scripts)",
+      "cmd": "nohup python3 \"/data/data/com.termux/files/home/agentic_mesh_8119.py\" > \"/data/data/com.termux/files/home/live-command-center/state/agentic_mesh_8119.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_cyber_cockpit.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_cyber_cockpit.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_fountain_bbr_bridge_8136.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_fountain_bbr_bridge_8136.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_mcp_stdio_bridge.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_mcp_stdio_bridge.py.log\" 2>&1 & sleep 1; pgrep -fa 'python3|bash' | head -n 5",
+      "status": "WIRED",
+      "last_run": "13:09:25",
+      "output": "Mapped: agentic_mesh_8119.py, astra_cyber_cockpit.py, astra_fountain_bbr_bridge_8136.py"
+    },
+    {
+      "id": "wf-3",
+      "name": "Start Eagle Eyes (1616 scripts)",
+      "cmd": "nohup python3 \"/data/data/com.termux/files/home/astra_context_telemetry_monitor.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_context_telemetry_monitor.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_telemetry_addon.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_telemetry_addon.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_telemetry_hud.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_telemetry_hud.py.log\" 2>&1 & nohup python3 \"/data/data/com.termux/files/home/astra_websocket_telemetry.py\" > \"/data/data/com.termux/files/home/live-command-center/state/astra_websocket_telemetry.py.log\" 2>&1 & sleep 1; pgrep -fa 'python3|bash' | head -n 5",
+      "status": "WIRED",
+      "last_run": "13:09:26",
+      "output": "Mapped: astra_context_telemetry_monitor.py, astra_telemetry_addon.py, astra_telemetry_hud.py"
+    },
+    {
+      "id": "wf-4",
+      "name": "Mirror Ledger & State Spine",
+      "cmd": "mkdir -p ~/astra-enterprise-core/state && cp -f ~/live-command-center/state/*.json ~/astra-enterprise-core/state/ 2>/dev/null && echo 'State synced to astra-enterprise-core'",
+      "status": "PASS",
+      "last_run": "13:09:26",
+      "output": "State synced to astra-enterprise-core"
+    },
+    {
+      "id": "wf-5",
+      "name": "Stop Non-HUD Workers",
+      "cmd": "pgrep -fa python3 | grep -v pc_server.py | awk '{print $1}' | xargs -r kill 2>/dev/null; echo 'Auxiliary workers stopped; HUD :8152 kept alive'",
+      "status": "PASS",
+      "last_run": "13:09:27",
+      "output": "Auxiliary workers stopped; HUD :8152 kept alive"
+    },
+    {
+      "id": "wf-6",
+      "name": "Storage & RAM Guard",
+      "cmd": "df -h ~ | tail -n 1 && awk '/MemAvailable/ {printf \"Avail RAM: %.1f MB\\n\", $2/1024}' /proc/meminfo",
+      "status": "PASS",
+      "last_run": "13:09:27",
+      "output": "/dev/block/dm-59  48G  45G  2.3G  96% /data/misc/profiles/ref/com.termux\nAvail RAM: 613.6 MB"
+    },
+    {
+      "id": "wf-tunnel",
+      "name": "Launch HTTPS Tunnel (CF/TS)",
+      "cmd": "bash ~/live-command-center/launch_tunnel.sh",
+      "status": "PASS",
+      "last_run": "13:09:33",
+      "output": "CLOUDFLARE HTTPS: https://pairs-variety-toilet-thesaurus.trycloudflare.com"
+    },
+    {
+      "id": "wf-1796234893708",
+      "name": "Feed",
+      "cmd": "<!-- Add inside your grid/card layout --> <div class=\"card\" id=\"visionCard\">   <div class=\"top\"><span>VISION TELEMETRY</span><span id=\"visState\">OFFLINE</span></div>   <div class=\"row\"><span>FPS: <b id=\"visFps\">0</b></span><span>OBJECTS: <b id=\"visObj\">0</b></span><span>LATENCY: <b id=\"visLat\">0ms</b></span></div>   <div id=\"visFeed\" style=\"font-family:monospace;font-size:11px;color:#0ff;margin-top:4px;\">Awaiting vision packets...</div> </div>  <script> function updateVision(d) {   const v = d.vision || {};   document.getElementById(\"visState\").textContent = v.active ? \"LIVE\" : \"STANDBY\";   document.getElementById(\"visFps\").textContent = v.fps ?? 0;   document.getElementById(\"visObj\").textContent = (v.detections || []).length;   document.getElementById(\"visLat\").textContent = (v.latency_ms ?? 0) + \"ms\";   document.getElementById(\"visFeed\").textContent = (v.detections || []).map(x => `${x.label} (${Math.round((x.conf||0)*100)}%)`).join(\" | \") || \"No active targets\"; } // Call updateVision(d) inside your existing load() .then(function(d){ ... }) block </script>",
+      "status": "EXIT 2",
+      "last_run": "13:09:33",
+      "output": "/data/data/com.termux/files/usr/bin/sh: 1: Syntax error: redirection unexpected"
+    }
+  ],
+  "events": [
+    "[07:41:46] Full telemetry + auto-heal HUD online",
+    "[21:04:33] Full telemetry + auto-heal HUD online",
+    "[20:34:46] ALERT: HIGH LOAD: 51.53 | HIGH RAM: 87.6%",
+    "[20:34:14] ALERT: HIGH LOAD: 52.21 | HIGH RAM: 87.8%",
+    "[20:33:31] ALERT: HIGH LOAD: 54.93 | HIGH RAM: 90.0%",
+    "[20:32:56] Full telemetry + auto-heal HUD online",
+    "[20:30:56] Full telemetry + auto-heal HUD online",
+    "[20:29:47] Full telemetry + auto-heal HUD online",
+    "[20:28:15] Full telemetry + auto-heal HUD online",
+    "[20:27:24] ALERT: HIGH LOAD: 19.0 | HIGH RAM: 86.6%",
+    "[20:26:58] ALERT: HIGH LOAD: 18.29 | HIGH RAM: 87.0%",
+    "[20:26:34] ALERT: HIGH LOAD: 14.84 | HIGH RAM: 86.2%",
+    "[20:26:09] ALERT: HIGH LOAD: 11.91",
+    "[20:25:45] ALERT: HIGH LOAD: 9.18",
+    "[20:25:21] ALERT: HIGH LOAD: 8.09",
+    "[20:24:59] ALERT: HIGH LOAD: 8.61",
+    "[20:24:38] ALERT: HIGH LOAD: 7.96 | HIGH RAM: 86.3%",
+    "[20:24:15] ALERT: HIGH LOAD: 8.82",
+    "[20:23:52] ALERT: HIGH LOAD: 10.2 | HIGH RAM: 85.4%",
+    "[20:23:28] ALERT: HIGH LOAD: 12.95",
+    "[20:23:06] ALERT: HIGH LOAD: 12.19 | HIGH RAM: 87.1%",
+    "[20:22:44] ALERT: HIGH LOAD: 14.98 | HIGH RAM: 85.7%",
+    "[20:22:21] ALERT: HIGH LOAD: 16.87 | HIGH RAM: 86.0%",
+    "[20:21:57] ALERT: HIGH LOAD: 15.24 | HIGH RAM: 86.2%",
+    "[20:21:32] ALERT: HIGH LOAD: 13.01 | HIGH RAM: 86.3%"
+  ],
+  "boots": 72,
+  "ports": [
+    {
+      "id": "p-8088",
+      "name": "ALSTRA CORE",
+      "host": "127.0.0.1",
+      "port": 8088
+    },
+    {
+      "id": "p-8090",
+      "name": "ASTRA NEXUS",
+      "host": "127.0.0.1",
+      "port": 8090
+    },
+    {
+      "id": "p-8152",
+      "name": "PC HUD",
+      "host": "127.0.0.1",
+      "port": 8152
+    },
+    {
+      "id": "p-8220",
+      "name": "MESH ALPHA",
+      "host": "127.0.0.1",
+      "port": 8220
+    },
+    {
+      "id": "p-8240",
+      "name": "MESH BETA",
+      "host": "127.0.0.1",
+      "port": 8240
+    },
+    {
+      "id": "p-8766",
+      "name": "EAGLE EYES",
+      "host": "127.0.0.1",
+      "port": 8766
+    }
+  ],
+  "thresholds": {
+    "max_load": 4.0,
+    "max_mem": 85.0,
+    "min_nodes": 1,
+    "notify": true,
+    "auto_heal": true
+  },
+  "telemetry": [
+    {
+      "t": "20:11:06",
+      "load": 16.24,
+      "mem": 87.3,
+      "nodes": 5
+    },
+    {
+      "t": "20:11:28",
+      "load": 14.87,
+      "mem": 86.8,
+      "nodes": 5
+    },
+    {
+      "t": "20:11:50",
+      "load": 13.73,
+      "mem": 86.5,
+      "nodes": 5
+    },
+    {
+      "t": "20:12:13",
+      "load": 12.2,
+      "mem": 87.7,
+      "nodes": 5
+    },
+    {
+      "t": "20:12:35",
+      "load": 12.15,
+      "mem": 87.1,
+      "nodes": 5
+    },
+    {
+      "t": "20:13:02",
+      "load": 17.75,
+      "mem": 86.8,
+      "nodes": 5
+    },
+    {
+      "t": "20:13:25",
+      "load": 19.96,
+      "mem": 86.5,
+      "nodes": 5
+    },
+    {
+      "t": "20:13:48",
+      "load": 20.13,
+      "mem": 82.2,
+      "nodes": 5
+    },
+    {
+      "t": "20:14:10",
+      "load": 17.0,
+      "mem": 86.9,
+      "nodes": 5
+    },
+    {
+      "t": "20:14:33",
+      "load": 14.86,
+      "mem": 88.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:15:41",
+      "load": 15.02,
+      "mem": 82.4,
+      "nodes": 5
+    },
+    {
+      "t": "20:16:03",
+      "load": 15.61,
+      "mem": 79.5,
+      "nodes": 5
+    },
+    {
+      "t": "20:17:11",
+      "load": 16.09,
+      "mem": 85.9,
+      "nodes": 5
+    },
+    {
+      "t": "20:17:34",
+      "load": 14.93,
+      "mem": 84.3,
+      "nodes": 5
+    },
+    {
+      "t": "20:17:56",
+      "load": 13.37,
+      "mem": 86.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:18:25",
+      "load": 20.58,
+      "mem": 89.1,
+      "nodes": 5
+    },
+    {
+      "t": "20:18:48",
+      "load": 23.99,
+      "mem": 85.5,
+      "nodes": 5
+    },
+    {
+      "t": "20:19:12",
+      "load": 21.65,
+      "mem": 87.3,
+      "nodes": 5
+    },
+    {
+      "t": "20:19:34",
+      "load": 19.65,
+      "mem": 86.9,
+      "nodes": 5
+    },
+    {
+      "t": "20:19:56",
+      "load": 17.51,
+      "mem": 87.4,
+      "nodes": 5
+    },
+    {
+      "t": "20:20:20",
+      "load": 16.33,
+      "mem": 86.4,
+      "nodes": 5
+    },
+    {
+      "t": "20:21:32",
+      "load": 13.01,
+      "mem": 86.3,
+      "nodes": 5
+    },
+    {
+      "t": "20:21:57",
+      "load": 15.24,
+      "mem": 86.2,
+      "nodes": 5
+    },
+    {
+      "t": "20:22:21",
+      "load": 16.87,
+      "mem": 86.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:22:44",
+      "load": 14.98,
+      "mem": 85.7,
+      "nodes": 5
+    },
+    {
+      "t": "20:23:06",
+      "load": 12.19,
+      "mem": 87.1,
+      "nodes": 5
+    },
+    {
+      "t": "20:23:28",
+      "load": 12.95,
+      "mem": 84.5,
+      "nodes": 5
+    },
+    {
+      "t": "20:23:52",
+      "load": 10.2,
+      "mem": 85.4,
+      "nodes": 5
+    },
+    {
+      "t": "20:24:15",
+      "load": 8.82,
+      "mem": 84.9,
+      "nodes": 5
+    },
+    {
+      "t": "20:24:38",
+      "load": 7.96,
+      "mem": 86.3,
+      "nodes": 5
+    },
+    {
+      "t": "20:24:59",
+      "load": 8.61,
+      "mem": 84.8,
+      "nodes": 5
+    },
+    {
+      "t": "20:25:21",
+      "load": 8.09,
+      "mem": 84.1,
+      "nodes": 5
+    },
+    {
+      "t": "20:25:45",
+      "load": 9.18,
+      "mem": 82.6,
+      "nodes": 5
+    },
+    {
+      "t": "20:26:09",
+      "load": 11.91,
+      "mem": 82.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:26:34",
+      "load": 14.84,
+      "mem": 86.2,
+      "nodes": 5
+    },
+    {
+      "t": "20:26:58",
+      "load": 18.29,
+      "mem": 87.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:27:24",
+      "load": 19.0,
+      "mem": 86.6,
+      "nodes": 5
+    },
+    {
+      "t": "20:33:31",
+      "load": 54.93,
+      "mem": 90.0,
+      "nodes": 5
+    },
+    {
+      "t": "20:34:14",
+      "load": 52.21,
+      "mem": 87.8,
+      "nodes": 5
+    },
+    {
+      "t": "20:34:46",
+      "load": 51.53,
+      "mem": 87.6,
+      "nodes": 5
+    }
+  ],
+  "active_alerts": [
+    "HIGH LOAD: 51.53",
+    "HIGH RAM: 87.6%"
+  ]
+}

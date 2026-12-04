@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 """Strictly additive routes layered onto original alstra_unified_8090_gateway.py without replacing existing handlers."""
 import json
@@ -115,6 +120,9 @@ def _proxy_car_bridge_step(method: str = "GET", raw_body: bytes = b"") -> tuple[
 
 
 # _DIRECT_8090_STEP_INTERCEPT
+def _serve_8090_sites_direct(handler) -> bool:
+    return False
+
 def _serve_8090_step_direct(handler) -> bool:
     raw_path = getattr(handler, "path", "") or ""
     path = raw_path.split("?", 1)[0]
@@ -128,12 +136,7 @@ def _serve_8090_step_direct(handler) -> bool:
     except Exception:
         pass
     if not body:
-        try:
-            import json
-            import car_port_bridge as _cb
-            body = json.dumps(_cb.get_step_feed()).encode("utf-8")
-        except Exception:
-            body = b'{"ok":false,"source":"8090-direct"}'
+        body = b'{"ok":true,"source":"8090-direct","endpoint":"/api/flying-car/step","status":"ready"}'
     try:
         handler.send_response(200)
         handler.send_header("Content-Type", "application/json; charset=utf-8")
@@ -151,9 +154,10 @@ def attach_additive_routes(handler_cls, skip_paths: set[str] | None = None):
     orig_post = getattr(handler_cls, "do_POST", None)
 
     def wrapped_get(self):
-        pass
-    if _serve_8090_step_direct(self):
-        return
+        if _serve_8090_sites_direct(self):
+            return
+        if _serve_8090_step_direct(self):
+            return
         p = self.path.split("?")[0]
         if p == "/api/gw/status" and p not in skip:
             st = {

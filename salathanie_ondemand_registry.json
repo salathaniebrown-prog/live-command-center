@@ -22,6 +22,7 @@
         "command_center_full.html",
         "dashboard.html",
         "dual_stream_module.html",
+        "hud.html",
         "index.html",
         "nexus_hud.html"
       ],
@@ -34,6 +35,7 @@
         "astra_agentic_mesh.db",
         "astra_ai_memory.db",
         "astra_brain_memory.db",
+        "astra_chat_memory.db",
         "astra_chronicles_vectors.db",
         "astra_cinema_mcp.db",
         "astra_dealership_ledger.db",
@@ -215,6 +217,14 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco---home---astra-spine",
+          "folder": "__home__",
+          "file": "astra_spine.py",
+          "script": "/data/data/com.termux/files/home/astra_spine.py",
+          "cwd": "/data/data/com.termux/files/home",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco---home---astra-supercomputer-",
           "folder": "__home__",
           "file": "astra_supercomputer_mesh.py",
@@ -227,14 +237,6 @@
           "folder": "__home__",
           "file": "astra_svc_8180.py",
           "script": "/data/data/com.termux/files/home/astra_svc_8180.py",
-          "cwd": "/data/data/com.termux/files/home",
-          "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco---home---astra-telemetry-hud",
-          "folder": "__home__",
-          "file": "astra_telemetry_hud.py",
-          "script": "/data/data/com.termux/files/home/astra_telemetry_hud.py",
           "cwd": "/data/data/com.termux/files/home",
           "max_memory_restart": "64M"
         },
@@ -259,6 +261,14 @@
           "folder": "__home__",
           "file": "astra_webhook_listener.py",
           "script": "/data/data/com.termux/files/home/astra_webhook_listener.py",
+          "cwd": "/data/data/com.termux/files/home",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco---home---astra-websocket-tele",
+          "folder": "__home__",
+          "file": "astra_websocket_telemetry.py",
+          "script": "/data/data/com.termux/files/home/astra_websocket_telemetry.py",
           "cwd": "/data/data/com.termux/files/home",
           "max_memory_restart": "64M"
         },
@@ -359,6 +369,14 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco---home---starlink-spine",
+          "folder": "__home__",
+          "file": "starlink_spine.py",
+          "script": "/data/data/com.termux/files/home/starlink_spine.py",
+          "cwd": "/data/data/com.termux/files/home",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco---home---studio-auto-engine",
           "folder": "__home__",
           "file": "studio_auto_engine.py",
@@ -371,6 +389,14 @@
           "folder": "__home__",
           "file": "studio_cinema_mcp_8121.py",
           "script": "/data/data/com.termux/files/home/studio_cinema_mcp_8121.py",
+          "cwd": "/data/data/com.termux/files/home",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco---home---telemetry-lean",
+          "folder": "__home__",
+          "file": "telemetry_lean.py",
+          "script": "/data/data/com.termux/files/home/telemetry_lean.py",
           "cwd": "/data/data/com.termux/files/home",
           "max_memory_restart": "64M"
         },
@@ -421,33 +447,8 @@
           "script": "/data/data/com.termux/files/home/websocket_telemetry_streamer.py",
           "cwd": "/data/data/com.termux/files/home",
           "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco---home---astra-alstra-dual-pe",
-          "folder": "__home__",
-          "file": "astra_alstra_dual_persona_8159.py",
-          "script": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_alstra_dual_persona_8159.py",
-          "cwd": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
-          "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco---home---astra-telemetry-hud",
-          "folder": "__home__",
-          "file": "astra_telemetry_hud.py",
-          "script": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_telemetry_hud.py",
-          "cwd": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
-          "max_memory_restart": "64M"
         }
       ]
-    },
-    {
-      "folder": "ALSTRA_VERIFIED_EVIDENCE_BUNDLE",
-      "path": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE",
-      "html_files": [
-        "index.html"
-      ],
-      "db_files": [],
-      "services": []
     },
     {
       "folder": "aashoo-agent",
@@ -573,7 +574,8 @@
       "html_files": [],
       "db_files": [
         "alstra_solar_spine.db",
-        "astra_deepspace_ledger.db"
+        "astra_deepspace_ledger.db",
+        "ledger_storage.db"
       ],
       "services": [
         {
@@ -585,10 +587,26 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-alstra-wor-main",
+          "folder": "alstra-workspace",
+          "file": "main.py",
+          "script": "/data/data/com.termux/files/home/alstra-workspace/main.py",
+          "cwd": "/data/data/com.termux/files/home/alstra-workspace",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-alstra-wor-patch-db",
           "folder": "alstra-workspace",
           "file": "patch_db.py",
           "script": "/data/data/com.termux/files/home/alstra-workspace/patch_db.py",
+          "cwd": "/data/data/com.termux/files/home/alstra-workspace",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-alstra-wor-sovereign-bootstrap",
+          "folder": "alstra-workspace",
+          "file": "sovereign_bootstrap.py",
+          "script": "/data/data/com.termux/files/home/alstra-workspace/sovereign_bootstrap.py",
           "cwd": "/data/data/com.termux/files/home/alstra-workspace",
           "max_memory_restart": "64M"
         },
@@ -660,15 +678,41 @@
       "folder": "astra-enterprise-core",
       "path": "/data/data/com.termux/files/home/astra-enterprise-core",
       "html_files": [
+        "arch_ui.html",
+        "chain_ui.html",
+        "cinema_ui.html",
+        "cockpit_8132.html",
         "command_center_full.html",
+        "cvars_ui.html",
+        "cyber_dock.html",
         "d3_canvas_engine.html",
         "d3_quadtree_graph.html",
         "dashboard.html",
         "dual_stream_module.html",
+        "fusion_ui.html",
+        "git_ui.html",
         "gpu_60hz_telemetry.html",
-        "index.html"
+        "hist_ui.html",
+        "hotkeys.html",
+        "index.html",
+        "llm_ui.html",
+        "matrix_ui.html",
+        "net_guard.html",
+        "omega_ui.html",
+        "polyglot_ui.html",
+        "sentinel_ui.html",
+        "spine_hud.html",
+        "sub_drawer.html",
+        "switcher_ui.html",
+        "tts_hook.html",
+        "vivid_ports_dashboard.html",
+        "wf_drawer.html"
       ],
-      "db_files": [],
+      "db_files": [
+        "alstra_stream_ledger.db",
+        "astra_deepspace_ledger.db",
+        "astra_ledger.db"
+      ],
       "services": [
         {
           "name": "eco-astra-ente-agentic-mesh-8119",
@@ -679,10 +723,114 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-all-ports-mesh-bridg",
+          "folder": "astra-enterprise-core",
+          "file": "all_ports_mesh_bridge.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/all_ports_mesh_bridge.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-ast-kernel",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_ast_kernel.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_ast_kernel.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-alstra-autopilot",
           "folder": "astra-enterprise-core",
           "file": "alstra_autopilot.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_autopilot.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-eth-ledger",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_eth_ledger.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_eth_ledger.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-full-cockpit",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_full_cockpit.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_full_cockpit.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-jeti-telemetr",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_jeti_telemetry.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_jeti_telemetry.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-master-orches",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_master_orchestrator.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_master_orchestrator.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-neural-mesh",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_neural_mesh.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_neural_mesh.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-proto-synth",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_proto_synth.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_proto_synth.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-replay-bus",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_replay_bus.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_replay_bus.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-self-fix",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_self_fix.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_self_fix.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-starlink-cons",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_starlink_constellation.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_starlink_constellation.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-tech-discover",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_tech_discovery.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_tech_discovery.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-alstra-ws-telemetry",
+          "folder": "astra-enterprise-core",
+          "file": "alstra_ws_telemetry.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_ws_telemetry.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -735,6 +883,14 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-astra-full-cockpit",
+          "folder": "astra-enterprise-core",
+          "file": "astra_full_cockpit.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_full_cockpit.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-astra-generator-eval",
           "folder": "astra-enterprise-core",
           "file": "astra_generator_evaluator_loop.py",
@@ -755,6 +911,14 @@
           "folder": "astra-enterprise-core",
           "file": "astra_quantum_lattice.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_quantum_lattice.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-astra-screen-websock",
+          "folder": "astra-enterprise-core",
+          "file": "astra_screen_websocket_streamer.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_screen_websocket_streamer.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -783,10 +947,10 @@
           "max_memory_restart": "64M"
         },
         {
-          "name": "eco-astra-ente-astra-telemetry-hud",
+          "name": "eco-astra-ente-astra-telemetry-daem",
           "folder": "astra-enterprise-core",
-          "file": "astra_telemetry_hud.py",
-          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_telemetry_hud.py",
+          "file": "astra_telemetry_daemon.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_telemetry_daemon.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -815,10 +979,42 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-astra-websocket-live",
+          "folder": "astra-enterprise-core",
+          "file": "astra_websocket_live_streamer.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_websocket_live_streamer.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-astra-websocket-tele",
+          "folder": "astra-enterprise-core",
+          "file": "astra_websocket_telemetry.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_websocket_telemetry.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-astra-ws-test-client",
+          "folder": "astra-enterprise-core",
+          "file": "astra_ws_test_client.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_ws_test_client.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-browser-agent",
           "folder": "astra-enterprise-core",
           "file": "browser_agent.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/browser_agent.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-cockpit-8132-srv",
+          "folder": "astra-enterprise-core",
+          "file": "cockpit_8132_srv.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/cockpit_8132_srv.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -887,6 +1083,14 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-port-8187-service",
+          "folder": "astra-enterprise-core",
+          "file": "port_8187_service.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/port_8187_service.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-python-worker",
           "folder": "astra-enterprise-core",
           "file": "python_worker.py",
@@ -907,6 +1111,14 @@
           "folder": "astra-enterprise-core",
           "file": "server.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/server.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-serverless-bridge",
+          "folder": "astra-enterprise-core",
+          "file": "serverless_bridge.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/serverless_bridge.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -943,10 +1155,26 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-telemetry-spine-brid",
+          "folder": "astra-enterprise-core",
+          "file": "telemetry_spine_bridge.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/telemetry_spine_bridge.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-trust-center-8117",
           "folder": "astra-enterprise-core",
           "file": "trust_center_8117.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/trust_center_8117.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-vivid-ports-server",
+          "folder": "astra-enterprise-core",
+          "file": "vivid_ports_server.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/vivid_ports_server.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         },
@@ -967,10 +1195,26 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-astra-ente-webhook-router",
+          "folder": "astra-enterprise-core",
+          "file": "webhook_router.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/webhook_router.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-astra-ente-websocket-telemetry-",
           "folder": "astra-enterprise-core",
           "file": "websocket_telemetry_streamer.py",
           "script": "/data/data/com.termux/files/home/astra-enterprise-core/websocket_telemetry_streamer.py",
+          "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-astra-ente-ws-telemetry-8230",
+          "folder": "astra-enterprise-core",
+          "file": "ws_telemetry_8230.py",
+          "script": "/data/data/com.termux/files/home/astra-enterprise-core/ws_telemetry_8230.py",
           "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
           "max_memory_restart": "64M"
         }
@@ -1392,11 +1636,13 @@
         "dashboard.html",
         "dual_stream_module.html",
         "index.html",
-        "omni-supreme.html"
+        "omni-supreme.html",
+        "pc_ui.html"
       ],
       "db_files": [
         "alstra_flight_ledger.db",
         "astra_flight_ledger.db",
+        "astra_ledger.db",
         "astra_webhooks.db",
         "elite_brain_cortex.db",
         "memory_shield_telemetry.db",
@@ -1405,6 +1651,7 @@
         "salathanie_creative.db",
         "salathanie_mesh_studio.db",
         "salathanie_v3.db",
+        "starlink_satellite_spine.db",
         "telemetry_ledger.db"
       ],
       "services": [
@@ -1461,14 +1708,6 @@
           "folder": "live-command-center",
           "file": "astra_8132_step_spine.py",
           "script": "/data/data/com.termux/files/home/live-command-center/astra_8132_step_spine.py",
-          "cwd": "/data/data/com.termux/files/home/live-command-center",
-          "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco-live-comma-astra-alstra-dual-pe",
-          "folder": "live-command-center",
-          "file": "astra_alstra_dual_persona_8159.py",
-          "script": "/data/data/com.termux/files/home/live-command-center/astra_alstra_dual_persona_8159.py",
           "cwd": "/data/data/com.termux/files/home/live-command-center",
           "max_memory_restart": "64M"
         },
@@ -1577,14 +1816,6 @@
           "max_memory_restart": "64M"
         },
         {
-          "name": "eco-live-comma-astra-telemetry-hud",
-          "folder": "live-command-center",
-          "file": "astra_telemetry_hud.py",
-          "script": "/data/data/com.termux/files/home/live-command-center/astra_telemetry_hud.py",
-          "cwd": "/data/data/com.termux/files/home/live-command-center",
-          "max_memory_restart": "64M"
-        },
-        {
           "name": "eco-live-comma-astra-trust-center-8",
           "folder": "live-command-center",
           "file": "astra_trust_center_8117.py",
@@ -1677,6 +1908,14 @@
           "folder": "live-command-center",
           "file": "game_system_node.py",
           "script": "/data/data/com.termux/files/home/live-command-center/game_system_node.py",
+          "cwd": "/data/data/com.termux/files/home/live-command-center",
+          "max_memory_restart": "64M"
+        },
+        {
+          "name": "eco-live-comma-hud-8088-server",
+          "folder": "live-command-center",
+          "file": "hud_8088_server.py",
+          "script": "/data/data/com.termux/files/home/live-command-center/hud_8088_server.py",
           "cwd": "/data/data/com.termux/files/home/live-command-center",
           "max_memory_restart": "64M"
         },
@@ -1825,6 +2064,14 @@
           "max_memory_restart": "64M"
         },
         {
+          "name": "eco-live-comma-telemetry-spine-v2",
+          "folder": "live-command-center",
+          "file": "telemetry_spine_v2.py",
+          "script": "/data/data/com.termux/files/home/live-command-center/telemetry_spine_v2.py",
+          "cwd": "/data/data/com.termux/files/home/live-command-center",
+          "max_memory_restart": "64M"
+        },
+        {
           "name": "eco-live-comma-trinity-core",
           "folder": "live-command-center",
           "file": "trinity_core.py",
@@ -1870,22 +2117,6 @@
           "file": "websocket_telemetry_streamer.py",
           "script": "/data/data/com.termux/files/home/live-command-center/websocket_telemetry_streamer.py",
           "cwd": "/data/data/com.termux/files/home/live-command-center",
-          "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco-live-comma-astra-alstra-dual-pe",
-          "folder": "live-command-center",
-          "file": "astra_alstra_dual_persona_8159.py",
-          "script": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_alstra_dual_persona_8159.py",
-          "cwd": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
-          "max_memory_restart": "64M"
-        },
-        {
-          "name": "eco-live-comma-astra-telemetry-hud",
-          "folder": "live-command-center",
-          "file": "astra_telemetry_hud.py",
-          "script": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_telemetry_hud.py",
-          "cwd": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
           "max_memory_restart": "64M"
         }
       ]
@@ -2126,6 +2357,14 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco---home---astra-spine",
+      "folder": "__home__",
+      "file": "astra_spine.py",
+      "script": "/data/data/com.termux/files/home/astra_spine.py",
+      "cwd": "/data/data/com.termux/files/home",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco---home---astra-supercomputer-",
       "folder": "__home__",
       "file": "astra_supercomputer_mesh.py",
@@ -2138,14 +2377,6 @@
       "folder": "__home__",
       "file": "astra_svc_8180.py",
       "script": "/data/data/com.termux/files/home/astra_svc_8180.py",
-      "cwd": "/data/data/com.termux/files/home",
-      "max_memory_restart": "64M"
-    },
-    {
-      "name": "eco---home---astra-telemetry-hud",
-      "folder": "__home__",
-      "file": "astra_telemetry_hud.py",
-      "script": "/data/data/com.termux/files/home/astra_telemetry_hud.py",
       "cwd": "/data/data/com.termux/files/home",
       "max_memory_restart": "64M"
     },
@@ -2170,6 +2401,14 @@
       "folder": "__home__",
       "file": "astra_webhook_listener.py",
       "script": "/data/data/com.termux/files/home/astra_webhook_listener.py",
+      "cwd": "/data/data/com.termux/files/home",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco---home---astra-websocket-tele",
+      "folder": "__home__",
+      "file": "astra_websocket_telemetry.py",
+      "script": "/data/data/com.termux/files/home/astra_websocket_telemetry.py",
       "cwd": "/data/data/com.termux/files/home",
       "max_memory_restart": "64M"
     },
@@ -2270,6 +2509,14 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco---home---starlink-spine",
+      "folder": "__home__",
+      "file": "starlink_spine.py",
+      "script": "/data/data/com.termux/files/home/starlink_spine.py",
+      "cwd": "/data/data/com.termux/files/home",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco---home---studio-auto-engine",
       "folder": "__home__",
       "file": "studio_auto_engine.py",
@@ -2282,6 +2529,14 @@
       "folder": "__home__",
       "file": "studio_cinema_mcp_8121.py",
       "script": "/data/data/com.termux/files/home/studio_cinema_mcp_8121.py",
+      "cwd": "/data/data/com.termux/files/home",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco---home---telemetry-lean",
+      "folder": "__home__",
+      "file": "telemetry_lean.py",
+      "script": "/data/data/com.termux/files/home/telemetry_lean.py",
       "cwd": "/data/data/com.termux/files/home",
       "max_memory_restart": "64M"
     },
@@ -2331,22 +2586,6 @@
       "file": "websocket_telemetry_streamer.py",
       "script": "/data/data/com.termux/files/home/websocket_telemetry_streamer.py",
       "cwd": "/data/data/com.termux/files/home",
-      "max_memory_restart": "64M"
-    },
-    {
-      "name": "eco---home---astra-alstra-dual-pe",
-      "folder": "__home__",
-      "file": "astra_alstra_dual_persona_8159.py",
-      "script": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_alstra_dual_persona_8159.py",
-      "cwd": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
-      "max_memory_restart": "64M"
-    },
-    {
-      "name": "eco---home---astra-telemetry-hud",
-      "folder": "__home__",
-      "file": "astra_telemetry_hud.py",
-      "script": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_telemetry_hud.py",
-      "cwd": "/data/data/com.termux/files/home/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
       "max_memory_restart": "64M"
     },
     {
@@ -2430,10 +2669,26 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-alstra-wor-main",
+      "folder": "alstra-workspace",
+      "file": "main.py",
+      "script": "/data/data/com.termux/files/home/alstra-workspace/main.py",
+      "cwd": "/data/data/com.termux/files/home/alstra-workspace",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-alstra-wor-patch-db",
       "folder": "alstra-workspace",
       "file": "patch_db.py",
       "script": "/data/data/com.termux/files/home/alstra-workspace/patch_db.py",
+      "cwd": "/data/data/com.termux/files/home/alstra-workspace",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-alstra-wor-sovereign-bootstrap",
+      "folder": "alstra-workspace",
+      "file": "sovereign_bootstrap.py",
+      "script": "/data/data/com.termux/files/home/alstra-workspace/sovereign_bootstrap.py",
       "cwd": "/data/data/com.termux/files/home/alstra-workspace",
       "max_memory_restart": "64M"
     },
@@ -2478,10 +2733,114 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-all-ports-mesh-bridg",
+      "folder": "astra-enterprise-core",
+      "file": "all_ports_mesh_bridge.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/all_ports_mesh_bridge.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-ast-kernel",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_ast_kernel.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_ast_kernel.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-alstra-autopilot",
       "folder": "astra-enterprise-core",
       "file": "alstra_autopilot.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_autopilot.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-eth-ledger",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_eth_ledger.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_eth_ledger.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-full-cockpit",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_full_cockpit.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_full_cockpit.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-jeti-telemetr",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_jeti_telemetry.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_jeti_telemetry.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-master-orches",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_master_orchestrator.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_master_orchestrator.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-neural-mesh",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_neural_mesh.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_neural_mesh.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-proto-synth",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_proto_synth.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_proto_synth.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-replay-bus",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_replay_bus.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_replay_bus.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-self-fix",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_self_fix.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_self_fix.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-starlink-cons",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_starlink_constellation.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_starlink_constellation.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-tech-discover",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_tech_discovery.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_tech_discovery.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-alstra-ws-telemetry",
+      "folder": "astra-enterprise-core",
+      "file": "alstra_ws_telemetry.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/alstra_ws_telemetry.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2534,6 +2893,14 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-astra-full-cockpit",
+      "folder": "astra-enterprise-core",
+      "file": "astra_full_cockpit.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_full_cockpit.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-astra-generator-eval",
       "folder": "astra-enterprise-core",
       "file": "astra_generator_evaluator_loop.py",
@@ -2554,6 +2921,14 @@
       "folder": "astra-enterprise-core",
       "file": "astra_quantum_lattice.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_quantum_lattice.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-astra-screen-websock",
+      "folder": "astra-enterprise-core",
+      "file": "astra_screen_websocket_streamer.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_screen_websocket_streamer.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2582,10 +2957,10 @@
       "max_memory_restart": "64M"
     },
     {
-      "name": "eco-astra-ente-astra-telemetry-hud",
+      "name": "eco-astra-ente-astra-telemetry-daem",
       "folder": "astra-enterprise-core",
-      "file": "astra_telemetry_hud.py",
-      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_telemetry_hud.py",
+      "file": "astra_telemetry_daemon.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_telemetry_daemon.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2614,10 +2989,42 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-astra-websocket-live",
+      "folder": "astra-enterprise-core",
+      "file": "astra_websocket_live_streamer.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_websocket_live_streamer.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-astra-websocket-tele",
+      "folder": "astra-enterprise-core",
+      "file": "astra_websocket_telemetry.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_websocket_telemetry.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-astra-ws-test-client",
+      "folder": "astra-enterprise-core",
+      "file": "astra_ws_test_client.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/astra_ws_test_client.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-browser-agent",
       "folder": "astra-enterprise-core",
       "file": "browser_agent.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/browser_agent.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-cockpit-8132-srv",
+      "folder": "astra-enterprise-core",
+      "file": "cockpit_8132_srv.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/cockpit_8132_srv.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2686,6 +3093,14 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-port-8187-service",
+      "folder": "astra-enterprise-core",
+      "file": "port_8187_service.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/port_8187_service.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-python-worker",
       "folder": "astra-enterprise-core",
       "file": "python_worker.py",
@@ -2706,6 +3121,14 @@
       "folder": "astra-enterprise-core",
       "file": "server.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/server.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-serverless-bridge",
+      "folder": "astra-enterprise-core",
+      "file": "serverless_bridge.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/serverless_bridge.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2742,10 +3165,26 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-telemetry-spine-brid",
+      "folder": "astra-enterprise-core",
+      "file": "telemetry_spine_bridge.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/telemetry_spine_bridge.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-trust-center-8117",
       "folder": "astra-enterprise-core",
       "file": "trust_center_8117.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/trust_center_8117.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-vivid-ports-server",
+      "folder": "astra-enterprise-core",
+      "file": "vivid_ports_server.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/vivid_ports_server.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2766,10 +3205,26 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-astra-ente-webhook-router",
+      "folder": "astra-enterprise-core",
+      "file": "webhook_router.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/webhook_router.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-astra-ente-websocket-telemetry-",
       "folder": "astra-enterprise-core",
       "file": "websocket_telemetry_streamer.py",
       "script": "/data/data/com.termux/files/home/astra-enterprise-core/websocket_telemetry_streamer.py",
+      "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-astra-ente-ws-telemetry-8230",
+      "folder": "astra-enterprise-core",
+      "file": "ws_telemetry_8230.py",
+      "script": "/data/data/com.termux/files/home/astra-enterprise-core/ws_telemetry_8230.py",
       "cwd": "/data/data/com.termux/files/home/astra-enterprise-core",
       "max_memory_restart": "64M"
     },
@@ -2998,14 +3453,6 @@
       "max_memory_restart": "64M"
     },
     {
-      "name": "eco-live-comma-astra-alstra-dual-pe",
-      "folder": "live-command-center",
-      "file": "astra_alstra_dual_persona_8159.py",
-      "script": "/data/data/com.termux/files/home/live-command-center/astra_alstra_dual_persona_8159.py",
-      "cwd": "/data/data/com.termux/files/home/live-command-center",
-      "max_memory_restart": "64M"
-    },
-    {
       "name": "eco-live-comma-astra-cinema-mcp",
       "folder": "live-command-center",
       "file": "astra_cinema_mcp.py",
@@ -3110,14 +3557,6 @@
       "max_memory_restart": "64M"
     },
     {
-      "name": "eco-live-comma-astra-telemetry-hud",
-      "folder": "live-command-center",
-      "file": "astra_telemetry_hud.py",
-      "script": "/data/data/com.termux/files/home/live-command-center/astra_telemetry_hud.py",
-      "cwd": "/data/data/com.termux/files/home/live-command-center",
-      "max_memory_restart": "64M"
-    },
-    {
       "name": "eco-live-comma-astra-trust-center-8",
       "folder": "live-command-center",
       "file": "astra_trust_center_8117.py",
@@ -3210,6 +3649,14 @@
       "folder": "live-command-center",
       "file": "game_system_node.py",
       "script": "/data/data/com.termux/files/home/live-command-center/game_system_node.py",
+      "cwd": "/data/data/com.termux/files/home/live-command-center",
+      "max_memory_restart": "64M"
+    },
+    {
+      "name": "eco-live-comma-hud-8088-server",
+      "folder": "live-command-center",
+      "file": "hud_8088_server.py",
+      "script": "/data/data/com.termux/files/home/live-command-center/hud_8088_server.py",
       "cwd": "/data/data/com.termux/files/home/live-command-center",
       "max_memory_restart": "64M"
     },
@@ -3358,6 +3805,14 @@
       "max_memory_restart": "64M"
     },
     {
+      "name": "eco-live-comma-telemetry-spine-v2",
+      "folder": "live-command-center",
+      "file": "telemetry_spine_v2.py",
+      "script": "/data/data/com.termux/files/home/live-command-center/telemetry_spine_v2.py",
+      "cwd": "/data/data/com.termux/files/home/live-command-center",
+      "max_memory_restart": "64M"
+    },
+    {
       "name": "eco-live-comma-trinity-core",
       "folder": "live-command-center",
       "file": "trinity_core.py",
@@ -3403,22 +3858,6 @@
       "file": "websocket_telemetry_streamer.py",
       "script": "/data/data/com.termux/files/home/live-command-center/websocket_telemetry_streamer.py",
       "cwd": "/data/data/com.termux/files/home/live-command-center",
-      "max_memory_restart": "64M"
-    },
-    {
-      "name": "eco-live-comma-astra-alstra-dual-pe",
-      "folder": "live-command-center",
-      "file": "astra_alstra_dual_persona_8159.py",
-      "script": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_alstra_dual_persona_8159.py",
-      "cwd": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
-      "max_memory_restart": "64M"
-    },
-    {
-      "name": "eco-live-comma-astra-telemetry-hud",
-      "folder": "live-command-center",
-      "file": "astra_telemetry_hud.py",
-      "script": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source/astra_telemetry_hud.py",
-      "cwd": "/data/data/com.termux/files/home/live-command-center/ALSTRA_VERIFIED_EVIDENCE_BUNDLE/verified_source",
       "max_memory_restart": "64M"
     },
     {

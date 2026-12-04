@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 """
 Alstra Vendor-Neutral gNMI (gRPC Network Management Interface) & OpenConfig YANG
@@ -202,7 +207,23 @@ class Gnmi8138Handler(http.server.BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self._send_json({"ok": True})
 
+    
+def _serve_alstra_ui(handler):
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    if os.path.exists(p):
+        data = open(p, "rb").read()
+        handler.send_response(200)
+        handler.send_header("Content-Type", "text/html; charset=utf-8")
+        handler.end_headers()
+        handler.wfile.write(data)
+        return True
+    return False
+
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
+        if self.path in ('/', '/index.html', '/hud'):
+            if _serve_alstra_ui(self): return
         path = self.path.split("?")[0]
         with LOCK:
             snap = json.loads(json.dumps(STATE))

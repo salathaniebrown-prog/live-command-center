@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 """
 SalathanieAI — Unified Multi-Folder Startup Profile Builder
@@ -170,3 +175,17 @@ if __name__ == "__main__":
     print(f"[OK] Linked Folders ({len(reg['folders'])}) | On-Demand Services ({len(reg['ondemand_services'])})")
     for f in reg["folders"]:
         print(f"  - {f['folder']:<24} html:{len(f['html_files']):<3} db:{len(f['db_files']):<3} wakeable:{len(f['services'])}")
+
+from fastapi.responses import FileResponse
+## replaced root
+#@app.get("/")
+def _ui_root(): return FileResponse(os.path.expanduser("~/live-command-center/pc_ui.html"))
+
+from fastapi.responses import HTMLResponse
+# replaced root
+#@app.get("/")
+def _r(): return HTMLResponse(_alstra_html_ui().decode())
+
+from fastapi.responses import FileResponse
+@app.get("/")
+def _ui_root(): return FileResponse(os.path.expanduser("~/live-command-center/pc_ui.html"))
