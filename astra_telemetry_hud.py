@@ -44,15 +44,14 @@ class HUDHandler(http.server.BaseHTTPRequestHandler):
     
     def _serve_alstra_ui(handler):
         p = os.path.expanduser("~/live-command-center/pc_ui.html")
-    if os.path.exists(p):
-        data = open(p, "rb").read()
-        handler.send_response(200)
-        handler.send_header("Content-Type", "text/html; charset=utf-8")
-        handler.end_headers()
-        handler.wfile.write(data)
-        return True
-    return False
-
+        if os.path.exists(p):
+            data = open(p, "rb").read()
+            handler.send_response(200)
+            handler.send_header("Content-Type", "text/html; charset=utf-8")
+            handler.end_headers()
+            handler.wfile.write(data)
+            return True
+        return False
     def do_GET(self):
         if self.path.split("?")[0] in ("/", "/index.html"):
             self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
