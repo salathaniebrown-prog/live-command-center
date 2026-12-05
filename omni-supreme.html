@@ -1181,5 +1181,326 @@ EOF</pre>
   setInterval(pollSpine, 2500);
 })();
 </script>
-</body></html>
+  <script src="http://127.0.0"></script>
+  <script src="http://127.0.0"></script>
+</body>
+<div id="wf-box" style="display:none;position:fixed;top:40px;left:190px;width:560px;background:#06121c;border:1px solid #00f5d4;border-radius:6px;padding:10px;z-index:9999;font-family:monospace;color:#d8f8ff;box-shadow:0 0 24px #00f5d455">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <b style="color:#00ff9d">WORKFLOWS (12/12) <span id="ws-st">[WS:8230]</span></b>
+    <div>
+      <select id="sched-int" onchange="syncSched()" style="background:#020a10;color:#00f5d4;border:1px solid #00f5d455;border-radius:3px;padding:2px;font-family:monospace;margin-right:4px">
+        <option value="10">10s</option><option value="30" selected>30s</option><option value="60">60s</option>
+      </select>
+      <button id="sched-btn" onclick="toggleSched()" style="background:#00bbf9;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px">AUTO: ON</button>
+      <button onclick="document.getElementById('wf-box').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;padding:1px 6px">X</button>
+    </div>
+  </div>
+  <div id="wf-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"></div>
+  <div id="wf-out" style="margin-top:6px;padding:5px;background:#020a10;border:1px solid #00ff9d55;color:#00ff9d;font-size:10px">[READY] Select 10s/30s/60s timer & AUTO boxes</div>
+</div>
+<script>
+const WFS = ["01 AST SYNC","02 PM2 HEAL","03 STARLINK","04 BASE RPC","05 TRINITY-2","06 JETI LUA","07 WALLET","08 COINBASE","09 EAGLE EYE","10 DISCOVERY","11 PERSIST","12 RE-SYNC"];
+window._selWfs = new Set(["wf2","wf7","wf11"]);
+window._schedOn = true;
+const ws = new WebSocket("ws://127.0.0.1:8230");
+function syncSched() {
+  const iv = parseInt(document.getElementById("sched-int").value, 10) || 30;
+  ws.send(JSON.stringify({enabled: window._schedOn, interval: iv, workflows: Array.from(window._selWfs)}));
+}
+function toggleSched() { window._schedOn = !window._schedOn; syncSched(); document.getElementById("sched-btn").textContent = "AUTO: " + (window._schedOn ? "ON" : "OFF"); }
+const g = document.getElementById("wf-grid");
+WFS.forEach((label, i) => {
+  const id = "wf" + (i + 1);
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;gap:3px;align-items:center;background:#031824;padding:3px;border:1px solid #00f5d444;border-radius:3px";
+  const chk = document.createElement("input");
+  chk.type = "checkbox"; chk.checked = window._selWfs.has(id);
+  chk.onchange = () => { chk.checked ? window._selWfs.add(id) : window._selWfs.delete(id); syncSched(); };
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.style.cssText = "flex:1;background:#00c896;color:#021218;border:none;border-radius:2px;padding:3px;font-weight:bold;font-size:9.5px;cursor:pointer";
+  b.onclick = async () => {
+    document.getElementById("wf-out").textContent = "RUNNING " + label + "...";
+    const j = await (await fetch("/api/workflows/run", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id})})).json();
+    document.getElementById("wf-out").textContent = "[" + j.ms + "ms] " + j.output;
+  };
+  row.appendChild(chk); row.appendChild(b); g.appendChild(row);
+});
+ws.onmessage = (e) => {
+  const d = JSON.parse(e.data);
+  if (d.type === "PULSE") document.getElementById("ws-st").textContent = "[LIVE " + d.online + "/" + d.total + "]";
+  if (d.type === "SCHED_TICK") document.getElementById("wf-out").textContent = "[AUTO-TICK] " + d.log;
+};
+document.querySelectorAll("*").forEach(el => { if (el.children.length === 0 && /WORKFLOWS/i.test(el.textContent)) { el.style.cursor = "pointer"; el.onclick = () => { const box = document.getElementById("wf-box"); box.style.display = box.style.display === "none" ? "block" : "none"; }; }});
+</script>
+
+<div id="volt-alert" style="display:none;position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#ff1e42;color:#fff;padding:5px 14px;border:1px solid #ffd166;border-radius:4px;font-family:monospace;font-weight:bold;font-size:11px;z-index:10000;box-shadow:0 0 18px #ff1e42aa">⚠ LOW PACK VOLTAGE ALERT</div>
+<div id="sub-box" style="display:none;position:fixed;top:40px;left:190px;width:580px;background:#05111b;border:1px solid #00f5d4;border-radius:6px;padding:10px;z-index:9999;font-family:monospace;color:#d8f8ff;box-shadow:0 0 28px #00f5d466">
+  <div style="display:flex;justify-content:space-between;border-bottom:1px solid #00f5d444;padding-bottom:5px;margin-bottom:6px">
+    <b id="sub-title" style="color:#00ff9d">SUBSYSTEM TELEMETRY</b>
+    <div>
+      <a href="/api/jeti/export.lua" download="AlstraJetiHUD.lua" style="background:#ffd166;color:#021218;text-decoration:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;font-size:11px">EXPORT .LUA</a>
+      <button onclick="pulseTrinity()" style="background:#00bbf9;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px">PULSE TRINITY</button>
+      <button onclick="loadSub(window._curSub)" style="background:#00c896;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px">REFRESH</button>
+      <button onclick="document.getElementById('sub-box').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;border-radius:3px;padding:2px 6px">X</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:4px;margin-bottom:6px;align-items:center">
+    <input id="j-v" value="48.6V" style="width:60px;background:#020a10;border:1px solid #00f5d455;color:#00ff9d;padding:2px 4px;font-family:monospace">
+    <input id="j-a" value="15.4A" style="width:60px;background:#020a10;border:1px solid #00f5d455;color:#00ff9d;padding:2px 4px;font-family:monospace">
+    <input id="j-r" value="98%/96%" style="width:70px;background:#020a10;border:1px solid #00f5d455;color:#00ff9d;padding:2px 4px;font-family:monospace">
+    <input id="j-min" value="44.0" title="Min Voltage Cutoff" style="width:48px;background:#020a10;border:1px solid #ffd16666;color:#ffd166;padding:2px 4px;font-family:monospace">
+    <button onclick="pushJeti()" style="background:#ff9f1c;color:#021218;border:none;border-radius:3px;padding:2px 8px;font-weight:bold;cursor:pointer">INJECT JETI EX</button>
+  </div>
+  <pre id="sub-body" style="margin:0;padding:8px;background:#020a10;border:1px solid #00ff9d44;border-radius:4px;color:#00ff9d;font-size:11px;white-space:pre-wrap">[LOADING...]</pre>
+</div>
+<script>
+function checkVoltBanner(j) {
+  const b = document.getElementById("volt-alert");
+  if (j && j.low_volt_alert) { b.style.display = "block"; b.textContent = "⚠ LOW JETI PACK VOLTAGE: " + j.pack_v + " (CUTOFF < " + j.min_v + "V)"; }
+  else { b.style.display = "none"; }
+}
+async function loadSub(key) {
+  window._curSub = key || "jeti";
+  document.getElementById("sub-box").style.display = "block";
+  document.getElementById("sub-title").textContent = "LIVE // " + window._curSub.toUpperCase();
+  const d = await (await fetch("/api/subsystems")).json();
+  checkVoltBanner(d.jeti);
+  document.getElementById("sub-body").textContent = JSON.stringify(d[window._curSub], null, 2);
+}
+async function pushJeti() {
+  const payload = {pack_v: document.getElementById("j-v").value, current_a: document.getElementById("j-a").value, rssi: document.getElementById("j-r").value, min_v: document.getElementById("j-min").value};
+  const r = await (await fetch("/api/jeti/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})).json();
+  checkVoltBanner(r);
+  document.getElementById("sub-body").textContent = JSON.stringify(r, null, 2);
+}
+async function pulseTrinity() {
+  const r = await (await fetch("/api/workflows/run", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:"wf5"})})).json();
+  document.getElementById("sub-body").textContent = "[TRINITY PULSE " + r.ms + "ms] " + r.output;
+}
+document.querySelectorAll("*").forEach(el => {
+  if (el.children.length > 0) return;
+  const t = el.textContent.trim();
+  if (/CRYPTO|BASE\s*L2/i.test(t)) { el.style.cursor = "pointer"; el.onclick = () => loadSub("crypto"); }
+  else if (/STARLINK/i.test(t)) { el.style.cursor = "pointer"; el.onclick = () => loadSub("starlink"); }
+  else if (/JETI/i.test(t)) { el.style.cursor = "pointer"; el.onclick = () => loadSub("jeti"); }
+  else if (/DISCOVERY|PROTOTYPE/i.test(t)) { el.style.cursor = "pointer"; el.onclick = () => loadSub("discovery"); }
+  else if (/TRINITY/i.test(t)) { el.style.cursor = "pointer"; el.onclick = () => loadSub("trinity"); }
+});
+</script>
+
+<script>
+window._ttsOn = true;
+window._lastSpoken = 0;
+function alstraSpeak(msg, force) {
+  if (!window._ttsOn) return;
+  if (!force && Date.now() - window._lastSpoken < 8000) return;
+  window._lastSpoken = Date.now();
+  try {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.rate = 1.08; u.pitch = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (_) {}
+  fetch("/api/tts/speak", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text:msg})}).catch(()=>{});
+}
+const _origBanner = window.checkVoltBanner;
+window.checkVoltBanner = function(j) {
+  if (_origBanner) _origBanner(j);
+  if (j && j.low_volt_alert) {
+    const out = document.getElementById("wf-out");
+    if (out && j.failsafe_logs) out.textContent = "[FAILSAFE EXECUTED] " + j.failsafe_logs.join(" | ");
+    alstraSpeak("Failsafe executed. Jeti pack voltage critical at " + j.pack_v, false);
+  }
+};
+if (typeof ws !== "undefined") {
+  const _origMsg = ws.onmessage;
+  ws.onmessage = (e) => {
+    if (_origMsg) _origMsg(e);
+    const d = JSON.parse(e.data);
+    if ((d.type === "PULSE" || d.type === "FAILSAFE") && d.jeti) window.checkVoltBanner(d.jeti);
+  };
+}
+</script>
+
+<div id="sent-bar" style="position:fixed;bottom:6px;right:10px;background:#04131d;border:1px solid #00f5d466;border-radius:5px;padding:4px 8px;font-family:monospace;font-size:10px;color:#00ff9d;z-index:9998;display:flex;gap:8px;align-items:center;box-shadow:0 0 14px #00f5d433">
+  <span id="base-hud">BASE L2: SYNCING...</span>
+  <button onclick="resetNominal()" style="background:#00c896;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;cursor:pointer">RESET NOMINAL (48.6V)</button>
+</div>
+<script>
+async function resetNominal() {
+  const r = await (await fetch("/api/sentinel/reset", {method:"POST"})).json();
+  if (window.checkVoltBanner) window.checkVoltBanner(r);
+  if (window.alstraSpeak) window.alstraSpeak("Nominal voltage 48.6 volts restored. Failsafe cleared.", true);
+  const out = document.getElementById("wf-out");
+  if (out) out.textContent = "[NOMINAL RESTORED] Jeti pack reset to 48.6V";
+}
+if (typeof ws !== "undefined") {
+  const _prevMsg = ws.onmessage;
+  ws.onmessage = (e) => {
+    if (_prevMsg) _prevMsg(e);
+    const d = JSON.parse(e.data);
+    if (d.base && d.base.last_bal !== undefined) {
+      document.getElementById("base-hud").textContent = "BASE #" + d.base.block + " | " + d.base.last_bal.toFixed(5) + " ETH (" + (d.base.delta >= 0 ? "+" : "") + d.base.delta + ") | " + d.base.gwei + " Gwei";
+    }
+  };
+}
+</script>
+
+<div id="omega-bar" style="position:fixed;bottom:34px;right:10px;background:#061522;border:1px solid #9b5de588;border-radius:5px;padding:4px 8px;font-family:monospace;font-size:10px;color:#e0aaff;z-index:9998;display:flex;gap:6px;align-items:center;box-shadow:0 0 14px #9b5de544">
+  <span id="omega-hud">OMEGA: TX #0 | SAT 105</span>
+  <input id="om-name" placeholder="WF_NAME" style="width:78px;background:#020a10;border:1px solid #9b5de566;color:#fff;padding:2px 4px;font-family:monospace;font-size:10px">
+  <button onclick="openCodeModal()" style="background:#9b5de5;color:#fff;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;cursor:pointer">+ CODE EDITOR</button>
+</div>
+<div id="code-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:540px;background:#05111b;border:1px solid #9b5de5;border-radius:6px;padding:10px;z-index:10001;font-family:monospace;color:#d8f8ff;box-shadow:0 0 32px #9b5de599">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:4px">
+    <b style="color:#e0aaff">EDITOR // <input id="ed-name" style="width:105px;background:#020a10;border:1px solid #9b5de5;color:#00ff9d;padding:2px 4px;font-family:monospace"></b>
+    <select id="ed-tpl" onchange="loadTpl(this.value)" style="background:#020a10;color:#00f5d4;border:1px solid #00f5d466;border-radius:3px;padding:2px;font-family:monospace;font-size:10px">
+      <option value="">+ TEMPLATE...</option><option value="base_rpc">Base Mainnet RPC</option><option value="starlink_gso">Starlink Greensboro</option><option value="jeti_packet">Jeti Duplex EX</option><option value="pm2_probe">PM2 Health Probe</option><option value="shell_exec">Termux Shell Exec</option>
+    </select>
+    <div>
+      <button onclick="saveAndRunCode()" style="background:#00c896;color:#021218;border:none;border-radius:3px;padding:2px 7px;font-weight:bold;margin-right:3px;cursor:pointer">SAVE & RUN</button>
+      <button onclick="deleteCurCode()" style="background:#ff9f1c;color:#021218;border:none;border-radius:3px;padding:2px 5px;font-weight:bold;margin-right:3px;cursor:pointer">DEL</button>
+      <button onclick="document.getElementById('code-modal').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;border-radius:3px;padding:2px 5px;cursor:pointer">X</button>
+    </div>
+  </div>
+  <textarea id="ed-src" rows="9" style="width:100%;box-sizing:border-box;background:#020a10;border:1px solid #00f5d455;color:#00ff9d;font-family:monospace;font-size:11px;padding:6px;border-radius:4px"></textarea>
+  <div id="ed-out" style="margin-top:5px;padding:4px 6px;background:#020a10;border:1px solid #9b5de555;color:#e0aaff;font-size:10px">[READY] Pick a template or write Python code, then tap SAVE & RUN</div>
+</div>
+<script>
+async function loadTpl(key) {
+  if (!key) return;
+  const d = await (await fetch("/api/omega/tpl?key=" + encodeURIComponent(key))).json();
+  if (d.code) document.getElementById("ed-src").value = d.code;
+  document.getElementById("ed-tpl").value = "";
+}
+async function openCodeModal(cid) {
+  const rawName = cid || ("c_" + (document.getElementById("om-name").value || "OMEGA_" + (Date.now() % 1000)));
+  const d = await (await fetch("/api/omega/read?id=" + encodeURIComponent(rawName))).json();
+  document.getElementById("ed-name").value = d.name;
+  document.getElementById("ed-src").value = d.code;
+  document.getElementById("ed-out").textContent = "[EDITING " + d.name + ".py]";
+  document.getElementById("code-modal").style.display = "block";
+}
+async function saveAndRunCode() {
+  const name = document.getElementById("ed-name").value || "OMEGA_WF";
+  const code = document.getElementById("ed-src").value;
+  const r = await (await fetch("/api/omega/save", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:"c_"+name, code})})).json();
+  document.getElementById("ed-out").textContent = "[" + (r.ok ? "OK" : "ERR") + "] " + r.output;
+  if (r.ok) { addCustomBtn({id: r.id, name: r.name}); const o = document.getElementById("wf-out"); if (o) o.textContent = "[★ " + r.name + "] " + r.output; }
+}
+async function deleteCurCode() {
+  const name = document.getElementById("ed-name").value;
+  const r = await (await fetch("/api/omega/del", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:"c_"+name})})).json();
+  const row = document.getElementById("btn-" + r.id); if (row) row.remove();
+  document.getElementById("code-modal").style.display = "none";
+}
+function addCustomBtn(item) {
+  const g = document.getElementById("wf-grid");
+  if (!g || document.getElementById("btn-" + item.id)) return;
+  const row = document.createElement("div"); row.id = "btn-" + item.id;
+  row.style.cssText = "display:flex;gap:2px;align-items:center;background:#1a0b2e;padding:3px;border:1px solid #9b5de588;border-radius:3px";
+  const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = window._selWfs && window._selWfs.has(item.id);
+  chk.onchange = () => { if (window._selWfs) { chk.checked ? window._selWfs.add(item.id) : window._selWfs.delete(item.id); if (window.syncSched) window.syncSched(); }};
+  const b = document.createElement("button"); b.textContent = "★ " + item.name;
+  b.style.cssText = "flex:1;background:#9b5de5;color:#fff;border:none;border-radius:2px;padding:3px;font-weight:bold;font-size:9.5px;cursor:pointer";
+  b.onclick = async () => { const j = await (await fetch("/api/workflows/run", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:item.id})})).json(); document.getElementById("wf-out").textContent = "[" + j.ms + "ms] " + j.output; };
+  const ed = document.createElement("button"); ed.textContent = "✎";
+  ed.style.cssText = "background:#00bbf9;color:#021218;border:none;border-radius:2px;padding:3px 5px;font-weight:bold;font-size:9.5px;cursor:pointer";
+  ed.onclick = () => openCodeModal(item.id);
+  row.appendChild(chk); row.appendChild(b); row.appendChild(ed); g.appendChild(row);
+}
+setTimeout(async () => { try { (await (await fetch("/api/omega/list")).json()).forEach(addCustomBtn); } catch (_) {} }, 600);
+</script>
+
+<div id="hist-box" style="display:none;position:fixed;top:40px;left:190px;width:580px;background:#041019;border:1px solid #00bbf9;border-radius:6px;padding:10px;z-index:10000;font-family:monospace;color:#d8f8ff;box-shadow:0 0 26px #00bbf966">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00bbf944;padding-bottom:5px;margin-bottom:6px">
+    <b style="color:#00bbf9">LIVE EXECUTION HISTORY LOG (LAST 25)</b>
+    <div>
+      <a href="/api/history/export.csv" download="alstra_wf_history.csv" style="background:#ffd166;color:#021218;text-decoration:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;font-size:11px">CSV</a>
+      <a href="/api/history/export.json" download="alstra_wf_history.json" style="background:#9b5de5;color:#fff;text-decoration:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;font-size:11px">JSON</a>
+      <button onclick="loadHist()" style="background:#00c896;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;cursor:pointer">REFRESH</button>
+      <button onclick="clearHist()" style="background:#ff9f1c;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;cursor:pointer">PRUNE</button>
+      <button onclick="document.getElementById('hist-box').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;border-radius:3px;padding:2px 6px;cursor:pointer">X</button>
+    </div>
+  </div>
+  <div id="hist-list" style="max-height:240px;overflow-y:auto;background:#020a10;border:1px solid #00bbf944;border-radius:4px;padding:6px;font-size:10px;line-height:1.45"></div>
+</div>
+<script>
+async function loadHist() {
+  document.getElementById("hist-box").style.display = "block";
+  const rows = await (await fetch("/api/history/list")).json();
+  document.getElementById("hist-list").innerHTML = rows.length ? rows.map(r =>
+    "<div style='border-bottom:1px solid #ffffff11;padding:2px 0;color:" + (r.ok ? "#00ff9d" : "#ff4d6d") + "'>[" + r.ts + "] <b>" + r.id.toUpperCase() + "</b> (" + r.ms + "ms) → " + r.out + "</div>"
+  ).join("") : "<div style='color:#8ab8c7'>[NO EXECUTION RECORDS YET]</div>";
+}
+async function clearHist() {
+  await fetch("/api/history/clear", {method:"POST"});
+  loadHist();
+}
+</script>
+
+<div id="arch-box" style="display:none;position:fixed;top:40px;left:190px;width:560px;background:#041019;border:1px solid #ffd166;border-radius:6px;padding:10px;z-index:10002;font-family:monospace;color:#d8f8ff;box-shadow:0 0 26px #ffd16666">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffd16644;padding-bottom:5px;margin-bottom:6px">
+    <b style="color:#ffd166">📦 CORPUS ARCHIVE DOWNLOAD & RESTORE MANAGER</b>
+    <button onclick="document.getElementById('arch-box').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;border-radius:3px;padding:2px 6px;cursor:pointer">X</button>
+  </div>
+  <div id="arch-list" style="max-height:220px;overflow-y:auto;background:#020a10;border:1px solid #ffd16644;border-radius:4px;padding:6px;font-size:10px"></div>
+</div>
+<script>
+async function loadArchives() {
+  document.getElementById("arch-box").style.display = "block";
+  const rows = await (await fetch("/api/archives/list")).json();
+  document.getElementById("arch-list").innerHTML = rows.length ? rows.map(r =>
+    "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff11;padding:3px 0'><span>" + r.name + " (" + r.kb + " KB)</span><div><a href='/api/archives/dl?name=" + encodeURIComponent(r.name) + "' download='" + r.name + "' style='background:#00bbf9;color:#021218;text-decoration:none;border-radius:2px;padding:1px 5px;font-weight:bold;margin-right:4px'>DL</a><button onclick=\"restArch('" + r.name + "')\" style='background:#00c896;color:#021218;border:none;border-radius:2px;padding:1px 5px;font-weight:bold;cursor:pointer'>RESTORE</button></div></div>"
+  ).join("") : "<div>[NO ARCHIVES YET — RUN 14 ARCHIVE]</div>";
+}
+async function restArch(name) {
+  const r = await (await fetch("/api/archives/restore", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name})})).json();
+  document.getElementById("wf-out").textContent = "[" + (r.ok ? "OK" : "ERR") + "] " + r.msg;
+  document.getElementById("arch-box").style.display = "none";
+}
+</script>
+
+<button onclick="document.getElementById('poly-box').style.display='block'" style="position:fixed;bottom:62px;right:10px;background:#00bbf9;color:#021218;border:none;border-radius:4px;padding:4px 9px;font-family:monospace;font-weight:bold;font-size:10px;z-index:9998;cursor:pointer;box-shadow:0 0 14px #00bbf966">🌐 POLYGLOT TRAINER</button>
+<div id="poly-box" style="display:none;position:fixed;top:40px;left:190px;width:580px;background:#04121d;border:1px solid #00bbf9;border-radius:6px;padding:10px;z-index:10002;font-family:monospace;color:#d8f8ff;box-shadow:0 0 30px #00bbf988">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00bbf944;padding-bottom:5px;margin-bottom:6px">
+    <b style="color:#00f5d4">🌐 GLOBAL POLYGLOT INTERPRETER & UNIVERSAL TRAINER</b>
+    <div>
+      <button onclick="runPolyBatch()" style="background:#ff9f1c;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;font-size:10px;cursor:pointer">BATCH 12-COUNTRY</button>
+      <button onclick="dlPolyJsonl()" style="background:#ffd166;color:#021218;border:none;border-radius:3px;padding:2px 6px;font-weight:bold;margin-right:4px;font-size:10px;cursor:pointer">EXPORT .JSONL</button>
+      <button onclick="document.getElementById('poly-box').style.display='none'" style="background:#ff4d6d;border:none;color:#fff;border-radius:3px;padding:2px 6px;cursor:pointer">X</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:4px;margin-bottom:6px">
+    <select id="pl-loc" style="background:#020a10;color:#00ff9d;border:1px solid #00bbf966;border-radius:3px;padding:3px;font-family:monospace;font-size:10px">
+      <option value="US-EN">🇺🇸 US-EN (English)</option><option value="JP-JA">🇯🇵 JP-JA (Japanese)</option><option value="DE-DE">🇩🇪 DE-DE (German)</option><option value="CN-ZH">🇨🇳 CN-ZH (Mandarin)</option><option value="AE-AR">🇦🇪 AE-AR (Arabic)</option><option value="BR-PT">🇧🇷 BR-PT (Portuguese)</option><option value="KR-KO">🇰🇷 KR-KO (Korean)</option><option value="IN-HI">🇮🇳 IN-HI (Hindi)</option><option value="FR-FR">🇫🇷 FR-FR (French)</option><option value="NG-YO">🇳🇬 NG-YO (Yoruba)</option><option value="RU-RU">🇷🇺 RU-RU (Russian)</option><option value="MX-ES">🇲🇽 MX-ES (Spanish)</option>
+    </select>
+    <input id="pl-dom" value="UNIVERSAL_MODEL" placeholder="DOMAIN_NAME" style="flex:1;background:#020a10;border:1px solid #9b5de566;color:#e0aaff;padding:3px 5px;font-family:monospace;font-size:10px">
+    <button onclick="runPolyTrain()" style="background:#00c896;color:#021218;border:none;border-radius:3px;padding:3px 8px;font-weight:bold;font-size:10px;cursor:pointer">INTERPRET & TRAIN</button>
+  </div>
+  <textarea id="pl-txt" rows="3" placeholder="Enter telemetry, code, sensor data, or text in ANY language to tokenize, compute Shannon entropy + 16D tensor, and append to training corpus..." style="width:100%;box-sizing:border-box;background:#020a10;border:1px solid #00f5d455;color:#00ff9d;font-family:monospace;font-size:11px;padding:5px;border-radius:4px"></textarea>
+  <pre id="pl-out" style="margin:6px 0 0 0;padding:6px;background:#020a10;border:1px solid #00bbf944;border-radius:4px;color:#00ff9d;font-size:10px;white-space:pre-wrap">[READY] Tap BATCH 12-COUNTRY to fuse live telemetry across all 12 locales or EXPORT .JSONL</pre>
+</div>
+<script>
+async function runPolyTrain() {
+  const payload = {locale: document.getElementById("pl-loc").value, domain: document.getElementById("pl-dom").value, text: document.getElementById("pl-txt").value || "ALSTRA MULTI-COUNTRY TELEMETRY SYNC"};
+  const r = await (await fetch("/api/polyglot/train", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})).json();
+  document.getElementById("pl-out").textContent = JSON.stringify(r, null, 2);
+}
+async function runPolyBatch() {
+  const domain = document.getElementById("pl-dom").value || "UNIVERSAL_MODEL";
+  document.getElementById("pl-out").textContent = "[FUSING 12 LOCALES WITH LIVE SUBSYSTEM TELEMETRY...]";
+  const r = await (await fetch("/api/polyglot/batch", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({domain})})).json();
+  document.getElementById("pl-out").textContent = JSON.stringify(r, null, 2);
+}
+function dlPolyJsonl() {
+  const dom = encodeURIComponent(document.getElementById("pl-dom").value || "UNIVERSAL_MODEL");
+  window.location.href = "/api/polyglot/export.jsonl?domain=" + dom;
+}
+</script>
+
+</html>
 </html>

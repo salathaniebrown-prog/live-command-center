@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 """
 Zero-Extra-Process Causal DAG + Shannon Entropy + Clock-Drift + Blake2b Merkle Spine.
@@ -237,3 +242,17 @@ def handle_causal_dag_route(handler, req_path: str) -> bool:
 
 if __name__ == "__main__":
     print(json.dumps(get_causal_dag_frame(), indent=2))
+
+from fastapi.responses import FileResponse
+## replaced root
+#@app.get("/")
+def _ui_root(): return FileResponse(os.path.expanduser("~/live-command-center/pc_ui.html"))
+
+from fastapi.responses import HTMLResponse
+# replaced root
+#@app.get("/")
+def _r(): return HTMLResponse(_alstra_html_ui().decode())
+
+from fastapi.responses import FileResponse
+@app.get("/")
+def _ui_root(): return FileResponse(os.path.expanduser("~/live-command-center/pc_ui.html"))

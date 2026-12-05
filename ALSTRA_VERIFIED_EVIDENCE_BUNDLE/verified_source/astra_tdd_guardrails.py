@@ -1,3 +1,8 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 import ast
 import json

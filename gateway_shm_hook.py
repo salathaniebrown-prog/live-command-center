@@ -1,4 +1,9 @@
 import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
+import os
 import struct
 import time
 from psi_mmap_shield import PsiMmapShield, SHM_RING_PATH, FRAME_STRUCT, RING_SLOTS

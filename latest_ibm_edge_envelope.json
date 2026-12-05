@@ -1,0 +1,37 @@
+{
+  "ibm_edge_protocol": "IEAM-v2-TELEMETRY",
+  "edge_node_id": "IBM-EDGE-UA-SAT-01",
+  "agbot_agreement_id": "IEAM-UA-GRID-AGBOT",
+  "verified_signature": {
+    "algorithm": "Ed25519-SHA256",
+    "pubkey": "0a80f2a3de8e4fbe3a367ab6ff31ba8226f875264129c3a39f2268d3ac602327",
+    "digest": "c5a71edbb2938616fbfde243f734baff05f6fbc0309a5184baee71187c2be118",
+    "signature": "04c3180f16cee33f838e91ed10cafd8876d4f691b7096481d2fed6914bde5141229189145e198c92b316c4731686c10c6fc17ef7c59987310f1534e800317e0e"
+  },
+  "sequence": 15,
+  "timestamp_utc": "2026-12-04T15:22:54Z",
+  "grid_enhancement_payload": {
+    "region": "UA-CENTRAL-SAT-MESH",
+    "utc": "2026-12-04T15:22:54Z",
+    "satellite_backhaul": {
+      "norad_id": 25544,
+      "spacecraft": "ISS_ZARYA_RELAY",
+      "epoch": "LIVE_ORBIT",
+      "inclination_deg": 51.64,
+      "mean_motion_rev_day": 15.50,
+      "link_state": "ORBITAL_CACHE_HOLD"
+    },
+    "solar_soil": {
+      "shortwave_wm2": 0,
+      "direct_wm2": 0,
+      "ambient_c": 0,
+      "soil_temp_0cm_c": 0,
+      "soil_moisture_m3m3": 0
+    },
+    "power_grid": {
+      "zone": "ENTSO-E_CE_UA",
+      "status": "ONLINE",
+      "sample": "html"
+    }
+  }
+}

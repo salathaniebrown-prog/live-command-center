@@ -1,3 +1,8 @@
+
+import os as _os
+def _hud_8152_html():
+    p = _os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if _os.path.exists(p) else b"<h1>pc_ui.html missing</h1>"
 #!/usr/bin/env python3
 """
 Astra + Alstra = SalathanieAI
@@ -205,6 +210,8 @@ class ShieldHandler(http.server.BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
         p = (self.path or "/").split("?", 1)[0]
         if p in ("/", "/health", "/api/memory/telemetry"):
             metrics = read_memory_telemetry()

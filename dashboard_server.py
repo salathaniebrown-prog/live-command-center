@@ -1,3 +1,13 @@
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
+import sys as _sys
+_sys.path.insert(0, '/data/data/com.termux/files/home/astra-enterprise-core')
+from astra_full_cockpit import HTML_COCKPIT, probe_ports
+from astra_eth_ledger import AstraEthLedger
+_COCKPIT_LEDGER = AstraEthLedger()
 
 def fetch_alpha_vector_8160():
     import http.client, json
@@ -87,6 +97,16 @@ try:
 except Exception:
     _astro_scan = None
 
+
+import time as _vtime
+VISION_TELEMETRY = {
+    "active": False,
+    "fps": 0,
+    "latency_ms": 0,
+    "detections": [],
+    "last_update": 0
+}
+
 def _astra_v400_router(path):
     if not _astro_scan:
         return None
@@ -104,6 +124,9 @@ def _astra_v400_router(path):
         )
     if path.startswith("/api/quantum/live"):
         import json, urllib.request
+
+# === ALSTRA VISION TELEMETRY STATE ===
+
         with urllib.request.urlopen("http://127.0.0.1:8135/api/rf-spine/telemetry", timeout=1.5) as resp:
             d = json.loads(resp.read().decode("utf-8", errors="ignore"))
             return {
@@ -112,7 +135,7 @@ def _astra_v400_router(path):
                 "multiverse_v40": d.get("multiverse_v40"),
                 "mutating_grammar_v40": d.get("mutating_grammar_v40"),
             }
-    return None
+            return None
 
 
 # --- v3.1.0 IN-PROCESS GMAIL / IMAP WATCHER ROUTES (ZERO EXTRA RAM) ---
@@ -1094,6 +1117,7 @@ async function addLiveFeed(){
   const name = document.getElementById('feed-name').value.trim() || 'External Live Feed';
   const url = document.getElementById('feed-url').value.trim();
   if (!url) return;:
+      pass
   document.getElementById('jev-out').innerText = '> Connecting & harvesting live external feed...';
   const d = await api('/api/jev/add-feed', {name, url});
   document.getElementById('jev-out').innerText = '[' + d.feed_id + '] ' + d.name + ' -> ' + (d.snapshot || d.error);
@@ -1204,6 +1228,7 @@ function syncSelectedPrice() {
   const sel = document.getElementById("test-vin-select");
   const opt = sel.options[sel.selectedIndex];
   if (opt) document.getElementById("test-amount-input").value = opt.getAttribute("data-price");:
+      pass
 }
 
 function buildExplorerLink(railStr, orderRef, explicitTx) {
@@ -1304,8 +1329,10 @@ setInterval(function() {
 
 async function forceRefreshOnchainRpc(ev) {
   if (ev) ev.stopPropagation();:
+      pass
   const btn = document.getElementById("btn-rpc-refresh");
   if (btn) { btn.disabled = true; btn.innerText = "SYNC..."; }:
+      pass
   try {
     const r = await fetch("/api/kpi-summary?refresh=1");
     const d = await r.json();
@@ -1318,11 +1345,13 @@ async function forceRefreshOnchainRpc(ev) {
     }
   } catch (e) {}
   if (btn) { btn.disabled = false; btn.innerText = "↻ RPC"; }:
+      pass
 }
 
 function toggleNetTooltip(forceState) {
   const tip = document.getElementById("kpi-net-tooltip");
   if (!tip) return;:
+      pass
   if (typeof forceState === "boolean") {
     tip.style.display = forceState ? "block" : "none";
   } else {
@@ -1367,6 +1396,7 @@ refreshTopKpiBar();
 (function() {
   const cv = document.getElementById("voice-cgi-canvas");
   if (!cv) return;:
+      pass
   const ctx = cv.getContext("2d");
   let phase = 0, energy = 0.25;
   window.setVoiceCgiEnergy = function(val) { energy = val; };
@@ -1375,6 +1405,7 @@ refreshTopKpiBar();
   window.startMicFftStream = async function() {
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;:
+          pass
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const src = audioCtx.createMediaStreamSource(stream);
@@ -1401,6 +1432,7 @@ refreshTopKpiBar();
         const x = cx + Math.cos(a) * r * 1.6;
         const y = cy + Math.sin(a) * r * 0.72;
         if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);:
+            pass
       }
       ctx.strokeStyle = ring === 2 ? "#00ff88" : "#00f0ff";
       ctx.lineWidth = ring === 1 ? 1.8 : 1.1;
@@ -1461,6 +1493,7 @@ function toggleHandsFreeWakeLoop() {
 function speakDataCore(text) {
   if (!("speechSynthesis" in window)) {
     if (wakeLoopActive) setTimeout(initiateVoiceDataLink, 400);:
+        pass
     return;
   }
   window.speechSynthesis.cancel();
@@ -1478,6 +1511,7 @@ function speakDataCore(text) {
     window.setVoiceCgiEnergy(0.25);
     document.getElementById("voice-state-tag").innerText = wakeLoopActive ? "LOOPING" : "READY";
     if (wakeLoopActive) setTimeout(initiateVoiceDataLink, 350);:
+        pass
   };
   window.speechSynthesis.speak(u);
 }
@@ -1504,6 +1538,7 @@ async function sendVoiceTextProbe(promptText) {
 
 function initiateVoiceDataLink() {
   if (window.startMicFftStream) window.startMicFftStream();:
+      pass
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
     sendVoiceTextProbe("Execute live data core telemetry status");
@@ -1597,6 +1632,7 @@ async function secRun(m){const r=await fetch('/api/sec/'+m);const d=await r.json
 async function copyLiveHandoffManifest() {
   const btn = document.getElementById("btn-copy-handoff");
   if (btn) { btn.disabled = true; btn.innerText = "COPYING..."; }:
+      pass
   try {
     const r = await fetch("/api/handoff-manifest");
     const txt = await r.text();
@@ -1617,6 +1653,7 @@ async function copyLiveHandoffManifest() {
     }
   } catch (e) {
     if (btn) btn.innerText = "ERR";:
+        pass
   }
   setTimeout(() => {
     if (btn) {
@@ -1752,8 +1789,10 @@ function openCinemaMcpModal() {
 }
 function startCinemaPreviewLoop() {
   if (cinAnimFrame) cancelAnimationFrame(cinAnimFrame);:
+      pass
   const cv = document.getElementById("cinema-preview-canvas");
   if (!cv) return;:
+      pass
   const ctx = cv.getContext("2d");
   let t = 0;
   function frame() {
@@ -2094,7 +2133,23 @@ class UnifiedHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        pass
 
+        if self.path == "/api/vision":
+            length = int(self.headers.get("Content-Length", 0))
+            payload = json.loads(self.rfile.read(length).decode() or "{}")
+            VISION_TELEMETRY.update({
+                "active": bool(payload.get("active", True)),
+                "fps": round(float(payload.get("fps", 0)), 1),
+                "latency_ms": int(payload.get("latency_ms", 0)),
+                "detections": payload.get("detections", []),
+                "last_update": _vtime.time()
+            })
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": True, "vision": VISION_TELEMETRY}).encode())
+            return
         if self.path in ("/api/re/anything", "/api/re/prompt-pack", "/api/re/build-notes"):
             import urllib.request
             ln = int(self.headers.get("Content-Length", 0))
@@ -3193,7 +3248,54 @@ class UnifiedHandler(BaseHTTPRequestHandler):
         self.send_header("Expires", "0")
         super().end_headers()
 
+    
+def _serve_alstra_ui(handler):
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    if os.path.exists(p):
+        data = open(p, "rb").read()
+        handler.send_response(200)
+        handler.send_header("Content-Type", "text/html; charset=utf-8")
+        handler.end_headers()
+        handler.wfile.write(data)
+        return True
+    return False
+
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
+        if self.path in ('/', '/index.html', '/hud'):
+            if _serve_alstra_ui(self): return
+        if self.path == "/api/vision":
+            VISION_TELEMETRY["active"] = (_vtime.time() - VISION_TELEMETRY["last_update"] <= 5)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(VISION_TELEMETRY).encode())
+            return
+        if self.path in ("/", "/cockpit"):
+            body = HTML_COCKPIT.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path == "/api/ledger":
+            self._send(200, _COCKPIT_LEDGER.snapshot())
+            return
+        if self.path == "/api/status":
+            ports = probe_ports()
+            online_count = sum(1 for p in ports.values() if p["online"])
+            self._send(200, {
+                "ok": True,
+                "status": "ONLINE",
+                "sig": "VERIFIED_LOCAL_MESH",
+                "online_count": online_count,
+                "ports": ports,
+                "ledger": _COCKPIT_LEDGER.snapshot()
+            })
+            return
         if self.path.split("?", 1)[0] in ("/api/telemetry/chronicle", "/api/telemetry/iot-process"): # ASTRA_CHRONICLE_IOT_CLEAN_V7
             import json, os, socket, sqlite3, subprocess, time, urllib.request
             req_path = self.path.split("?", 1)[0]
@@ -3863,7 +3965,11 @@ try:
     _astra_th_8088.Thread(target=_srv_8088.serve_forever, daemon=True).start()
 except OSError:
     pass
-http.server.ThreadingHTTPServer(("0.0.0.0", 8090), UnifiedHandler).serve_forever()
+try:
+    _astra_boot_12_port_mesh()
+except Exception:
+    pass
+http.server.ThreadingHTTPServer(("0.0.0.0", 8177), UnifiedHandler).serve_forever()
 
 
 def trigger_1click_dealership_pipeline(custom_vin=None, custom_amount=None, custom_network=None):
@@ -4699,12 +4805,16 @@ def _astra_boot_12_port_mesh():
                 "ok": True,
                 "status": "ONLINE",
                 "port": pt,
-                "nodes": "12/13",
+                "vision": {**VISION_TELEMETRY, "active": (_vtime.time() - VISION_TELEMETRY["last_update"] <= 5)}, "nodes": "12/13",
                 "policy": "ZERO-PROMPT AUTO-ALLOWED",
                 "count": len(plugins) or 11,
                 "plugins": plugins
             })
         def do_POST(self):
+            p_clean = self.path.split("?", 1)[0]
+            if p_clean in ("/api/hub/state", "/api/hub/stats"):
+                self._json({"ok": True, "status": "ONLINE", "port": self.server.server_address[1], "endpoint": p_clean})
+                return
             pt = self.server.server_address[1]
             n = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(n).decode("utf-8", errors="ignore") if n else "{}"

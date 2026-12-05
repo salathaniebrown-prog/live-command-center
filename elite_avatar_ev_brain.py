@@ -1,3 +1,13 @@
+
+import os as _os
+def _hud_8152_html():
+    p = _os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if _os.path.exists(p) else b"<h1>pc_ui.html missing</h1>"
+import os
+
+def _alstra_html_ui():
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    return open(p, "rb").read() if os.path.exists(p) else b"<h1>HUD MISSING</h1>"
 #!/usr/bin/env python3
 """
 Astra + Alstra = SalathanieAI
@@ -226,7 +236,25 @@ class EliteBrainHandler(http.server.BaseHTTPRequestHandler):
         except Exception:
             return {}
 
+    
+def _serve_alstra_ui(handler):
+    p = os.path.expanduser("~/live-command-center/pc_ui.html")
+    if os.path.exists(p):
+        data = open(p, "rb").read()
+        handler.send_response(200)
+        handler.send_header("Content-Type", "text/html; charset=utf-8")
+        handler.end_headers()
+        handler.wfile.write(data)
+        return True
+    return False
+
     def do_GET(self):
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_hud_8152_html()); return
+        if self.path.split("?")[0] in ("/", "/index.html"):
+            self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
+        if self.path in ('/', '/index.html', '/hud'):
+            if _serve_alstra_ui(self): return
         p = (self.path or "/").split("?", 1)[0]
         if p == "/manifest.json":
             mpath = os.path.join(HOME, "live-command-center", "manifest.json")

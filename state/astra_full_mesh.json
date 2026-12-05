@@ -1,0 +1,1067 @@
+{
+  "ports": [
+    8000,
+    8080,
+    8085,
+    8086,
+    8088,
+    8089,
+    8090,
+    8095,
+    8096,
+    8097,
+    8098,
+    8099,
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8115,
+    8116,
+    8117,
+    8119,
+    8120,
+    8121,
+    8122,
+    8123,
+    8125,
+    8126,
+    8127,
+    8128,
+    8129,
+    8130,
+    8131,
+    8132,
+    8133,
+    8134,
+    8135,
+    8136,
+    8137,
+    8138,
+    8139,
+    8140,
+    8141,
+    8143,
+    8145,
+    8147,
+    8149,
+    8150,
+    8151,
+    8152,
+    8153,
+    8154,
+    8155,
+    8156,
+    8157,
+    8158,
+    8159,
+    8160,
+    8161,
+    8165,
+    8170,
+    8173,
+    8177,
+    8182,
+    8185,
+    8190,
+    8192,
+    8195,
+    8199
+  ],
+  "workflows": [
+    {
+      "name": "AGENTIC_MESH_8119",
+      "cmd": "python3 agentic_mesh_8119.py"
+    },
+    {
+      "name": "AGENT_SWITCHER",
+      "cmd": "python3 agent_switcher.py"
+    },
+    {
+      "name": "ALPHA_VECTOR_8160",
+      "cmd": "python3 alpha_vector_8160.py"
+    },
+    {
+      "name": "ALSTRA_AUTOPILOT",
+      "cmd": "python3 alstra_autopilot.py"
+    },
+    {
+      "name": "ALSTRA_GENIUS_BRAIN_8099",
+      "cmd": "python3 alstra_genius_brain_8099.py"
+    },
+    {
+      "name": "ALSTRA_MASTER_SPINE_8095",
+      "cmd": "python3 alstra_master_spine_8095.py"
+    },
+    {
+      "name": "ALSTRA_SAVE",
+      "cmd": "bash alstra_save.sh"
+    },
+    {
+      "name": "ALSTRA_UNIFIED_8090_GATEWAY",
+      "cmd": "python3 alstra_unified_8090_gateway.py"
+    },
+    {
+      "name": "ASTRA-PILOT",
+      "cmd": "bash astra-pilot.sh"
+    },
+    {
+      "name": "ASTRA_3STREAM",
+      "cmd": "python3 astra_3stream.py"
+    },
+    {
+      "name": "ASTRA_4AGENT_SANDBOX",
+      "cmd": "python3 astra_4agent_sandbox.py"
+    },
+    {
+      "name": "ASTRA_8132_STEP_SPINE",
+      "cmd": "python3 astra_8132_step_spine.py"
+    },
+    {
+      "name": "ASTRA_AI_BRAIN",
+      "cmd": "python3 astra_ai_brain.py"
+    },
+    {
+      "name": "ASTRA_AI_MEMORY_HEALER",
+      "cmd": "python3 astra_ai_memory_healer.py"
+    },
+    {
+      "name": "ASTRA_ALSTRA_DUAL_PERSONA_8159",
+      "cmd": "python3 astra_alstra_dual_persona_8159.py"
+    },
+    {
+      "name": "ASTRA_ALSTRA_FLYING_CAR",
+      "cmd": "python3 astra_alstra_flying_car.py"
+    },
+    {
+      "name": "ASTRA_ALSTRA_JET_BRIDGE",
+      "cmd": "python3 astra_alstra_jet_bridge.py"
+    },
+    {
+      "name": "ASTRA_ATOMIC_SHADOW_FORGE",
+      "cmd": "python3 astra_atomic_shadow_forge.py"
+    },
+    {
+      "name": "ASTRA_AUTONOMOUS_AGENT_8145",
+      "cmd": "python3 astra_autonomous_agent_8145.py"
+    },
+    {
+      "name": "ASTRA_CINEMA_MCP",
+      "cmd": "python3 astra_cinema_mcp.py"
+    },
+    {
+      "name": "ASTRA_CIRCUIT_BREAKER_8134",
+      "cmd": "python3 astra_circuit_breaker_8134.py"
+    },
+    {
+      "name": "ASTRA_COGNITIVE_RF_MITOSIS_8155",
+      "cmd": "python3 astra_cognitive_rf_mitosis_8155.py"
+    },
+    {
+      "name": "ASTRA_CONTEXT_TELEMETRY_MONITOR",
+      "cmd": "python3 astra_context_telemetry_monitor.py"
+    },
+    {
+      "name": "ASTRA_CONTRACT_MIDDLEWARE",
+      "cmd": "python3 astra_contract_middleware.py"
+    },
+    {
+      "name": "ASTRA_E2E_VALIDATOR",
+      "cmd": "python3 astra_e2e_validator.py"
+    },
+    {
+      "name": "ASTRA_EDGE_ML",
+      "cmd": "python3 astra_edge_ml.py"
+    },
+    {
+      "name": "ASTRA_ELITE_CINEMA_AUTOPILOT",
+      "cmd": "python3 astra_elite_cinema_autopilot.py"
+    },
+    {
+      "name": "ASTRA_FLIGHT_LEDGER",
+      "cmd": "python3 astra_flight_ledger.py"
+    },
+    {
+      "name": "ASTRA_FORENSIC_SHOWCASE",
+      "cmd": "python3 astra_forensic_showcase.py"
+    },
+    {
+      "name": "ASTRA_FOUNTAIN_BBR_BRIDGE_8136",
+      "cmd": "python3 astra_fountain_bbr_bridge_8136.py"
+    },
+    {
+      "name": "ASTRA_GENERATOR_EVALUATOR_LOOP",
+      "cmd": "python3 astra_generator_evaluator_loop.py"
+    },
+    {
+      "name": "ASTRA_GITHUB_WATCHDOG_DAEMON",
+      "cmd": "python3 astra_github_watchdog_daemon.py"
+    },
+    {
+      "name": "ASTRA_GNMI_OPENCONFIG_8138",
+      "cmd": "python3 astra_gnmi_openconfig_8138.py"
+    },
+    {
+      "name": "ASTRA_GOVERNANCE_ENGINE",
+      "cmd": "python3 astra_governance_engine.py"
+    },
+    {
+      "name": "ASTRA_GRAFANA_V2_NATIVE_3000",
+      "cmd": "python3 astra_grafana_v2_native_3000.py"
+    },
+    {
+      "name": "ASTRA_INVOICE_AGENT",
+      "cmd": "python3 astra_invoice_agent.py"
+    },
+    {
+      "name": "ASTRA_JET_ENGINE",
+      "cmd": "python3 astra_jet_engine.py"
+    },
+    {
+      "name": "ASTRA_JET_HUD",
+      "cmd": "python3 astra_jet_hud.py"
+    },
+    {
+      "name": "ASTRA_LINUX_EDGE_NODE",
+      "cmd": "python3 astra_linux_edge_node.py"
+    },
+    {
+      "name": "ASTRA_MASTER_SYNC",
+      "cmd": "python3 astra_master_sync.py"
+    },
+    {
+      "name": "ASTRA_MCP_STDIO_BRIDGE",
+      "cmd": "python3 astra_mcp_stdio_bridge.py"
+    },
+    {
+      "name": "ASTRA_MEETING_FREEZE",
+      "cmd": "bash astra_meeting_freeze.sh"
+    },
+    {
+      "name": "ASTRA_MEMEORY_SPINE",
+      "cmd": "python3 astra_memeory_spine.py"
+    },
+    {
+      "name": "ASTRA_MEMORY_SPINE",
+      "cmd": "python3 astra_memory_spine.py"
+    },
+    {
+      "name": "ASTRA_MEMORY_UPGRADE",
+      "cmd": "bash astra_memory_upgrade.sh"
+    },
+    {
+      "name": "ASTRA_MESH_BRIDGE_8147",
+      "cmd": "python3 astra_mesh_bridge_8147.py"
+    },
+    {
+      "name": "ASTRA_MPS_CONTROL_8128",
+      "cmd": "python3 astra_mps_control_8128.py"
+    },
+    {
+      "name": "ASTRA_NEUROMORPHIC_MPS_SPINE_8157",
+      "cmd": "python3 astra_neuromorphic_mps_spine_8157.py"
+    },
+    {
+      "name": "ASTRA_OPENAI_TOOL_PROXY",
+      "cmd": "python3 astra_openai_tool_proxy.py"
+    },
+    {
+      "name": "ASTRA_PEPPERS_GHOST_SVG",
+      "cmd": "python3 astra_peppers_ghost_svg.py"
+    },
+    {
+      "name": "ASTRA_PHOTONIC_ACOUSTIC_8153",
+      "cmd": "python3 astra_photonic_acoustic_8153.py"
+    },
+    {
+      "name": "ASTRA_PLUGIN_REGISTRY",
+      "cmd": "python3 astra_plugin_registry.py"
+    },
+    {
+      "name": "ASTRA_QUANTUM_LATTICE",
+      "cmd": "python3 astra_quantum_lattice.py"
+    },
+    {
+      "name": "ASTRA_RADIAL_HUD_CICD_8131",
+      "cmd": "python3 astra_radial_hud_cicd_8131.py"
+    },
+    {
+      "name": "ASTRA_RAM_STABILIZER",
+      "cmd": "bash astra_ram_stabilizer.sh"
+    },
+    {
+      "name": "ASTRA_SAGA_ENGINE",
+      "cmd": "python3 astra_saga_engine.py"
+    },
+    {
+      "name": "ASTRA_SAGA_GOV_NODES",
+      "cmd": "python3 astra_saga_gov_nodes.py"
+    },
+    {
+      "name": "ASTRA_SELF_CORRECT_BRAIN",
+      "cmd": "python3 astra_self_correct_brain.py"
+    },
+    {
+      "name": "ASTRA_SELF_HEAL",
+      "cmd": "python3 astra_self_heal.py"
+    },
+    {
+      "name": "ASTRA_SELF_PATCHER",
+      "cmd": "python3 astra_self_patcher.py"
+    },
+    {
+      "name": "ASTRA_SHADOW_SANDBOX",
+      "cmd": "python3 astra_shadow_sandbox.py"
+    },
+    {
+      "name": "ASTRA_SHIP",
+      "cmd": "bash astra_ship.sh"
+    },
+    {
+      "name": "ASTRA_SIMLI_AGENT",
+      "cmd": "python3 astra_simli_agent.py"
+    },
+    {
+      "name": "ASTRA_SINGLE_LOOP_SUPERVISOR",
+      "cmd": "python3 astra_single_loop_supervisor.py"
+    },
+    {
+      "name": "ASTRA_SKILL_SYNTHESIZER",
+      "cmd": "python3 astra_skill_synthesizer.py"
+    },
+    {
+      "name": "ASTRA_SPATIAL_3D_SERVER_8151",
+      "cmd": "python3 astra_spatial_3d_server_8151.py"
+    },
+    {
+      "name": "ASTRA_SPATIAL_ASSISTANT",
+      "cmd": "python3 astra_spatial_assistant.py"
+    },
+    {
+      "name": "ASTRA_SPECTRAL_PHASELOCK_8135",
+      "cmd": "python3 astra_spectral_phaselock_8135.py"
+    },
+    {
+      "name": "ASTRA_STACK_BOOT",
+      "cmd": "bash astra_stack_boot.sh"
+    },
+    {
+      "name": "ASTRA_START",
+      "cmd": "bash astra_start.sh"
+    },
+    {
+      "name": "ASTRA_SUPERCOMPUTER_MESH",
+      "cmd": "python3 astra_supercomputer_mesh.py"
+    },
+    {
+      "name": "ASTRA_SVC_8182",
+      "cmd": "python3 astra_svc_8182.py"
+    },
+    {
+      "name": "ASTRA_TDD_GUARDRAILS",
+      "cmd": "python3 astra_tdd_guardrails.py"
+    },
+    {
+      "name": "ASTRA_TELEMETRY_ADDON",
+      "cmd": "python3 astra_telemetry_addon.py"
+    },
+    {
+      "name": "ASTRA_TELEMETRY_HUD",
+      "cmd": "python3 astra_telemetry_hud.py"
+    },
+    {
+      "name": "ASTRA_TIME_CRYSTAL_LANDAUER_8129",
+      "cmd": "python3 astra_time_crystal_landauer_8129.py"
+    },
+    {
+      "name": "ASTRA_TRUST_CENTER",
+      "cmd": "python3 astra_trust_center.py"
+    },
+    {
+      "name": "ASTRA_TRUST_CENTER_8117",
+      "cmd": "python3 astra_trust_center_8117.py"
+    },
+    {
+      "name": "ASTRA_ULTRASONIC_DECODER_8130",
+      "cmd": "python3 astra_ultrasonic_decoder_8130.py"
+    },
+    {
+      "name": "ASTRA_UNIFIED_BRAIN",
+      "cmd": "python3 astra_unified_brain.py"
+    },
+    {
+      "name": "ASTRA_UNIFIED_DECK",
+      "cmd": "python3 astra_unified_deck.py"
+    },
+    {
+      "name": "ASTRA_UNIVERSAL_SUPERVISOR",
+      "cmd": "bash astra_universal_supervisor.sh"
+    },
+    {
+      "name": "ASTRA_VISUAL_E2E",
+      "cmd": "python3 astra_visual_e2e.py"
+    },
+    {
+      "name": "ASTRA_WEBHOOK_LISTENER",
+      "cmd": "python3 astra_webhook_listener.py"
+    },
+    {
+      "name": "AUTH_GUARD",
+      "cmd": "python3 auth_guard.py"
+    },
+    {
+      "name": "AUTO_BUILD_BRIDGE",
+      "cmd": "bash auto_build_bridge.sh"
+    },
+    {
+      "name": "AUTO_FIXER",
+      "cmd": "python3 auto_fixer.py"
+    },
+    {
+      "name": "AVATAR_CAR_HUB",
+      "cmd": "python3 avatar_car_hub.py"
+    },
+    {
+      "name": "BACKUP",
+      "cmd": "bash backup.sh"
+    },
+    {
+      "name": "BOARD_SUBSYSTEMS_MUX",
+      "cmd": "python3 board_subsystems_mux.py"
+    },
+    {
+      "name": "BOOT_ALL",
+      "cmd": "bash boot_all.sh"
+    },
+    {
+      "name": "BOOT_INFINITE_BRAIN",
+      "cmd": "bash boot_infinite_brain.sh"
+    },
+    {
+      "name": "BOOT_PX20",
+      "cmd": "bash boot_px20.sh"
+    },
+    {
+      "name": "BROWSER_AGENT",
+      "cmd": "python3 browser_agent.py"
+    },
+    {
+      "name": "BUILD_UI",
+      "cmd": "python3 build_ui.py"
+    },
+    {
+      "name": "CAR_CORE",
+      "cmd": "python3 car_core.py"
+    },
+    {
+      "name": "CAR_PORT_BRIDGE",
+      "cmd": "python3 car_port_bridge.py"
+    },
+    {
+      "name": "CAR_SERVER",
+      "cmd": "python3 car_server.py"
+    },
+    {
+      "name": "CAUSAL_DAG_SPINE",
+      "cmd": "python3 causal_dag_spine.py"
+    },
+    {
+      "name": "CAUSAL_SHADOW",
+      "cmd": "python3 causal_shadow.py"
+    },
+    {
+      "name": "CF_EDGE_KEEPALIVE",
+      "cmd": "python3 cf_edge_keepalive.py"
+    },
+    {
+      "name": "CF_INGRESS_PROXY_8170",
+      "cmd": "python3 cf_ingress_proxy_8170.py"
+    },
+    {
+      "name": "CHART",
+      "cmd": "python3 chart.py"
+    },
+    {
+      "name": "CHECK_ALL",
+      "cmd": "bash check_all.sh"
+    },
+    {
+      "name": "CISCO_MDT_TUNNEL_GIS_OTEL",
+      "cmd": "python3 cisco_mdt_tunnel_gis_otel.py"
+    },
+    {
+      "name": "COCKPIT_HUD_UI",
+      "cmd": "python3 cockpit_hud_ui.py"
+    },
+    {
+      "name": "CODEX_ENGINEER",
+      "cmd": "python3 codex_engineer.py"
+    },
+    {
+      "name": "CODE_VACUUM_RECYCLER",
+      "cmd": "python3 code_vacuum_recycler.py"
+    },
+    {
+      "name": "COMMAND_CENTER",
+      "cmd": "bash command_center.sh"
+    },
+    {
+      "name": "COMPUTE_NODES_ONLINE",
+      "cmd": "python3 compute_nodes_online.py"
+    },
+    {
+      "name": "CONNECT_AI",
+      "cmd": "bash connect_ai.sh"
+    },
+    {
+      "name": "CORE_ENGINE",
+      "cmd": "python3 core_engine.py"
+    },
+    {
+      "name": "CORE_MONITOR",
+      "cmd": "bash core_monitor.sh"
+    },
+    {
+      "name": "CREATIVE_PRODUCTION_STUDIO",
+      "cmd": "python3 creative_production_studio.py"
+    },
+    {
+      "name": "CVE_RUNTIME_GUARD",
+      "cmd": "python3 cve_runtime_guard.py"
+    },
+    {
+      "name": "DASHBOARD_SERVER",
+      "cmd": "python3 dashboard_server.py"
+    },
+    {
+      "name": "DEALERSHIP_MODULE",
+      "cmd": "python3 dealership_module.py"
+    },
+    {
+      "name": "DEPLOY",
+      "cmd": "bash deploy.sh"
+    },
+    {
+      "name": "DOCK_WIDGET",
+      "cmd": "python3 dock_widget.py"
+    },
+    {
+      "name": "DUAL_STREAM_BRIDGE",
+      "cmd": "python3 dual_stream_bridge.py"
+    },
+    {
+      "name": "EAGLE-EYES",
+      "cmd": "python3 eagle-eyes.py"
+    },
+    {
+      "name": "ECOSYSTEM_ROUTER",
+      "cmd": "python3 ecosystem_router.py"
+    },
+    {
+      "name": "ELITE_AVATAR_EV_BRAIN",
+      "cmd": "python3 elite_avatar_ev_brain.py"
+    },
+    {
+      "name": "ELITE_DEPLOYER",
+      "cmd": "python3 elite_deployer.py"
+    },
+    {
+      "name": "EVTOL_SAT_CRYPTO_SPINE",
+      "cmd": "python3 evtol_sat_crypto_spine.py"
+    },
+    {
+      "name": "EXECUTE_TELEMETRY",
+      "cmd": "python3 execute_telemetry.py"
+    },
+    {
+      "name": "FIX_8101_8108",
+      "cmd": "python3 fix_8101_8108.py"
+    },
+    {
+      "name": "FIX_ROOT",
+      "cmd": "python3 fix_root.py"
+    },
+    {
+      "name": "FIX_WATCHDOG",
+      "cmd": "python3 fix_watchdog.py"
+    },
+    {
+      "name": "GAME_SYSTEM_NODE",
+      "cmd": "python3 game_system_node.py"
+    },
+    {
+      "name": "GATEWAY_SHM_HOOK",
+      "cmd": "python3 gateway_shm_hook.py"
+    },
+    {
+      "name": "GENERATE_CHAT_HANDOFF",
+      "cmd": "python3 generate_chat_handoff.py"
+    },
+    {
+      "name": "GLOBAL-TELEMETRY",
+      "cmd": "python3 global-telemetry.py"
+    },
+    {
+      "name": "GREENSBORO_ENV_AI_TELEMETRY",
+      "cmd": "python3 greensboro_env_ai_telemetry.py"
+    },
+    {
+      "name": "GW_8090_ADDON",
+      "cmd": "python3 gw_8090_addon.py"
+    },
+    {
+      "name": "HDC_SHM_BUS",
+      "cmd": "python3 hdc_shm_bus.py"
+    },
+    {
+      "name": "HIGGSFIELD_STUDIO",
+      "cmd": "python3 higgsfield_studio.py"
+    },
+    {
+      "name": "HUD_8088_SERVER",
+      "cmd": "python3 hud_8088_server.py"
+    },
+    {
+      "name": "INFRA_SRE_ENGINE",
+      "cmd": "python3 infra_sre_engine.py"
+    },
+    {
+      "name": "INJECTOR",
+      "cmd": "bash injector.sh"
+    },
+    {
+      "name": "INVOICE_AGENT_8111",
+      "cmd": "python3 invoice_agent_8111.py"
+    },
+    {
+      "name": "JET_API",
+      "cmd": "python3 jet_api.py"
+    },
+    {
+      "name": "JET_GFX",
+      "cmd": "python3 jet_gfx.py"
+    },
+    {
+      "name": "JET_UI",
+      "cmd": "python3 jet_ui.py"
+    },
+    {
+      "name": "LAUNCH_TUNNEL",
+      "cmd": "bash launch_tunnel.sh"
+    },
+    {
+      "name": "LLM_BRIDGE",
+      "cmd": "python3 llm_bridge.py"
+    },
+    {
+      "name": "MAIN_HEAD_ROUTER",
+      "cmd": "python3 main_head_router.py"
+    },
+    {
+      "name": "MAIN_PROBER",
+      "cmd": "python3 main_prober.py"
+    },
+    {
+      "name": "MANIFEST_BUMP",
+      "cmd": "python3 manifest_bump.py"
+    },
+    {
+      "name": "MANIFEST_SYNC",
+      "cmd": "python3 manifest_sync.py"
+    },
+    {
+      "name": "MASTER_SYSTEM_MERGE",
+      "cmd": "python3 master_system_merge.py"
+    },
+    {
+      "name": "MEETING_READY",
+      "cmd": "bash meeting_ready.sh"
+    },
+    {
+      "name": "MEMORY_PRESSURE_SHIELD",
+      "cmd": "python3 memory_pressure_shield.py"
+    },
+    {
+      "name": "MIRROR_ENGINE_SYNC",
+      "cmd": "python3 mirror_engine_sync.py"
+    },
+    {
+      "name": "MODEL_GUARD_AUTOPILOT",
+      "cmd": "python3 model_guard_autopilot.py"
+    },
+    {
+      "name": "MODEL_ROUTER",
+      "cmd": "python3 model_router.py"
+    },
+    {
+      "name": "MOPAR_INSURANCE_ENGINE",
+      "cmd": "python3 mopar_insurance_engine.py"
+    },
+    {
+      "name": "MORNING_RESUME",
+      "cmd": "bash morning_resume.sh"
+    },
+    {
+      "name": "MUX_4NODE_BRIDGE",
+      "cmd": "python3 mux_4node_bridge.py"
+    },
+    {
+      "name": "NEXUS_AI_ENGINE_8160",
+      "cmd": "python3 nexus_ai_engine_8160.py"
+    },
+    {
+      "name": "NEXUS_CORE",
+      "cmd": "python3 nexus_core.py"
+    },
+    {
+      "name": "NEXUS_MERGE",
+      "cmd": "python3 nexus_merge.py"
+    },
+    {
+      "name": "NEXUS_MERGED_MODULE",
+      "cmd": "python3 nexus_merged_module.py"
+    },
+    {
+      "name": "NEXUS_WEB_PROXY",
+      "cmd": "python3 nexus_web_proxy.py"
+    },
+    {
+      "name": "NODE_8096",
+      "cmd": "python3 node_8096.py"
+    },
+    {
+      "name": "NODE_8097",
+      "cmd": "python3 node_8097.py"
+    },
+    {
+      "name": "NODE_8098",
+      "cmd": "python3 node_8098.py"
+    },
+    {
+      "name": "NODE_8100",
+      "cmd": "python3 node_8100.py"
+    },
+    {
+      "name": "OFFLINE_WIKI_RAG",
+      "cmd": "python3 offline_wiki_rag.py"
+    },
+    {
+      "name": "OLLAMA_ROUTER",
+      "cmd": "python3 ollama_router.py"
+    },
+    {
+      "name": "PATCH_STACK",
+      "cmd": "python3 patch_stack.py"
+    },
+    {
+      "name": "PC_CORE",
+      "cmd": "python3 pc_core.py"
+    },
+    {
+      "name": "PC_SERVER",
+      "cmd": "python3 pc_server.py"
+    },
+    {
+      "name": "POLYGLOT_ROUTER",
+      "cmd": "python3 polyglot_router.py"
+    },
+    {
+      "name": "PORT_PROXY",
+      "cmd": "python3 port_proxy.py"
+    },
+    {
+      "name": "PORT_SELECTOR",
+      "cmd": "python3 port_selector.py"
+    },
+    {
+      "name": "PREDICTIVE_KERNEL_8154",
+      "cmd": "python3 predictive_kernel_8154.py"
+    },
+    {
+      "name": "PROTECT_MAIN",
+      "cmd": "bash protect_main.sh"
+    },
+    {
+      "name": "PROVISION",
+      "cmd": "bash provision.sh"
+    },
+    {
+      "name": "PSI_MMAP_SHIELD",
+      "cmd": "python3 psi_mmap_shield.py"
+    },
+    {
+      "name": "PX20_CORE_V2",
+      "cmd": "python3 px20_core_v2.py"
+    },
+    {
+      "name": "PYTHON_WORKER",
+      "cmd": "python3 python_worker.py"
+    },
+    {
+      "name": "RAM_RECLAIMER_DAEMON",
+      "cmd": "python3 ram_reclaimer_daemon.py"
+    },
+    {
+      "name": "RAM_WATCHDOG_TELEMETRY",
+      "cmd": "python3 ram_watchdog_telemetry.py"
+    },
+    {
+      "name": "RECOVER_8090_ROUTES",
+      "cmd": "python3 recover_8090_routes.py"
+    },
+    {
+      "name": "RESTORED_LEGACY_ROUTES",
+      "cmd": "python3 restored_legacy_routes.py"
+    },
+    {
+      "name": "REVERSE_TELEMETRY_8156",
+      "cmd": "python3 reverse_telemetry_8156.py"
+    },
+    {
+      "name": "RUN-AGENT-ROUTER",
+      "cmd": "bash run-agent-router.sh"
+    },
+    {
+      "name": "SALATHANIE_AGENTS",
+      "cmd": "python3 salathanie_agents.py"
+    },
+    {
+      "name": "SALATHANIE_MESH_STUDIO",
+      "cmd": "python3 salathanie_mesh_studio.py"
+    },
+    {
+      "name": "SALATHANIE_RECOVER",
+      "cmd": "bash salathanie_recover.sh"
+    },
+    {
+      "name": "SALATHANIE_V1_SHIM",
+      "cmd": "python3 salathanie_v1_shim.py"
+    },
+    {
+      "name": "SALATHANIE_V3_SUITE",
+      "cmd": "python3 salathanie_v3_suite.py"
+    },
+    {
+      "name": "SELF_RAM_CONTROLLER",
+      "cmd": "python3 self_ram_controller.py"
+    },
+    {
+      "name": "SELF_RAM_TELEMETRY",
+      "cmd": "python3 self_ram_telemetry.py"
+    },
+    {
+      "name": "SEMANTIC_ROUTER",
+      "cmd": "python3 semantic_router.py"
+    },
+    {
+      "name": "SERVER",
+      "cmd": "python3 server.py"
+    },
+    {
+      "name": "SERVER_MANAGER",
+      "cmd": "python3 server_manager.py"
+    },
+    {
+      "name": "SESSION_RESTORE",
+      "cmd": "bash session_restore.sh"
+    },
+    {
+      "name": "SHELL_CATCHER_BRIDGE",
+      "cmd": "python3 shell_catcher_bridge.py"
+    },
+    {
+      "name": "SOLAR_SUPERCOMPUTER_TELEMETRY",
+      "cmd": "python3 solar_supercomputer_telemetry.py"
+    },
+    {
+      "name": "SOLAR_WATTAGE_STREAMER",
+      "cmd": "python3 solar_wattage_streamer.py"
+    },
+    {
+      "name": "SPINE_CLIENT",
+      "cmd": "python3 spine_client.py"
+    },
+    {
+      "name": "STARLINK_SATELLITE_ENGINE",
+      "cmd": "python3 starlink_satellite_engine.py"
+    },
+    {
+      "name": "STARLINK_SPINE_BRIDGE",
+      "cmd": "python3 starlink_spine_bridge.py"
+    },
+    {
+      "name": "START",
+      "cmd": "bash start.sh"
+    },
+    {
+      "name": "START-SPINE",
+      "cmd": "bash start-spine.sh"
+    },
+    {
+      "name": "START_DASHBOARD",
+      "cmd": "bash start_dashboard.sh"
+    },
+    {
+      "name": "START_STACK",
+      "cmd": "bash start_stack.sh"
+    },
+    {
+      "name": "START_TUNNEL",
+      "cmd": "bash start_tunnel.sh"
+    },
+    {
+      "name": "STOP-SPINE",
+      "cmd": "bash stop-spine.sh"
+    },
+    {
+      "name": "STOP_STACK",
+      "cmd": "bash stop_stack.sh"
+    },
+    {
+      "name": "STRESS_TEST_OMS",
+      "cmd": "python3 stress_test_oms.py"
+    },
+    {
+      "name": "STUDIO_AUTO_ENGINE",
+      "cmd": "python3 studio_auto_engine.py"
+    },
+    {
+      "name": "STUDIO_CINEMA_MCP_8121",
+      "cmd": "python3 studio_cinema_mcp_8121.py"
+    },
+    {
+      "name": "SUPERCOMPUTER_LINK",
+      "cmd": "bash supercomputer_link.sh"
+    },
+    {
+      "name": "SZERO_PLUS_EVTOL_TELEMETRY",
+      "cmd": "python3 szero_plus_evtol_telemetry.py"
+    },
+    {
+      "name": "TDD_ERROR_GATE",
+      "cmd": "python3 tdd_error_gate.py"
+    },
+    {
+      "name": "TELEMETRY_EMITTERS",
+      "cmd": "python3 telemetry_emitters.py"
+    },
+    {
+      "name": "TELEMETRY_FORWARDER",
+      "cmd": "python3 telemetry_forwarder.py"
+    },
+    {
+      "name": "TELEMETRY_REPORTER",
+      "cmd": "python3 telemetry_reporter.py"
+    },
+    {
+      "name": "TELEMETRY_SENTINEL",
+      "cmd": "python3 telemetry_sentinel.py"
+    },
+    {
+      "name": "TELEMETRY_SPINE_V2",
+      "cmd": "python3 telemetry_spine_v2.py"
+    },
+    {
+      "name": "TERMUX_HEAL",
+      "cmd": "bash termux_heal.sh"
+    },
+    {
+      "name": "TEST_COMPOSE_BRIDGE",
+      "cmd": "bash test_compose_bridge.sh"
+    },
+    {
+      "name": "TEST_MESH",
+      "cmd": "python3 test_mesh.py"
+    },
+    {
+      "name": "TEST_SCRIPT",
+      "cmd": "python3 test_script.py"
+    },
+    {
+      "name": "TICKER",
+      "cmd": "python3 ticker.py"
+    },
+    {
+      "name": "TOP25_PC_TELEMETRY",
+      "cmd": "python3 top25_pc_telemetry.py"
+    },
+    {
+      "name": "TRINITY_CORE",
+      "cmd": "python3 trinity_core.py"
+    },
+    {
+      "name": "TRUST_CENTER_8117",
+      "cmd": "python3 trust_center_8117.py"
+    },
+    {
+      "name": "TWIN_FLIGHT_NODE",
+      "cmd": "python3 twin_flight_node.py"
+    },
+    {
+      "name": "UNIFIED_BOOT",
+      "cmd": "bash unified_boot.sh"
+    },
+    {
+      "name": "UNIFIED_PROFILE_BUILDER",
+      "cmd": "python3 unified_profile_builder.py"
+    },
+    {
+      "name": "UNIVERSAL_PILOT",
+      "cmd": "python3 universal_pilot.py"
+    },
+    {
+      "name": "VECTOR_8160",
+      "cmd": "python3 vector_8160.py"
+    },
+    {
+      "name": "VERIFY_ALL",
+      "cmd": "bash verify_all.sh"
+    },
+    {
+      "name": "VIRTUAL_CAR_3D",
+      "cmd": "python3 virtual_car_3d.py"
+    },
+    {
+      "name": "VISION_NEXUS_BRIDGE",
+      "cmd": "python3 vision_nexus_bridge.py"
+    },
+    {
+      "name": "WATCHDOG_CLUSTER",
+      "cmd": "python3 watchdog_cluster.py"
+    },
+    {
+      "name": "WATCHDOG_MUTATOR",
+      "cmd": "python3 watchdog_mutator.py"
+    },
+    {
+      "name": "WEBHOOK_LISTENER_8115",
+      "cmd": "python3 webhook_listener_8115.py"
+    },
+    {
+      "name": "WEBHOOK_NODE",
+      "cmd": "python3 webhook_node.py"
+    },
+    {
+      "name": "WEBSOCKET_TELEMETRY_STREAMER",
+      "cmd": "python3 websocket_telemetry_streamer.py"
+    },
+    {
+      "name": "WIRE_SCRIPTS",
+      "cmd": "python3 wire_scripts.py"
+    },
+    {
+      "name": "_GPU_DAEMON",
+      "cmd": "python3 _gpu_daemon.py"
+    }
+  ]
+}

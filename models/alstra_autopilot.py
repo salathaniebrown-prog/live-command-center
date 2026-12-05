@@ -2,6 +2,17 @@ import http.server
 import socketserver
 import sqlite3
 import json
+
+# === ALSTRA VISION TELEMETRY STATE ===
+import time as _vtime
+VISION_TELEMETRY = {
+    "active": False,
+    "fps": 0,
+    "latency_ms": 0,
+    "detections": [],
+    "last_update": 0
+}
+
 import os
 import sys
 import time
@@ -11,6 +22,13 @@ DB_PATH = os.path.expanduser("~/astra_deepspace_ledger.db")
 
 class AlstraAutopilotHandler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == "/api/vision":
+            VISION_TELEMETRY["active"] = (_vtime.time() - VISION_TELEMETRY["last_update"] <= 5)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(VISION_TELEMETRY).encode())
+            return
         try:
             if self.path == "/api/status":
                 response_data = {
