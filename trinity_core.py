@@ -1,3 +1,4 @@
+from mesh_trinity_guard import start_trinity_hmac_guard; start_trinity_hmac_guard()
 #!/usr/bin/env python3
 """
 Salathanie A.I — Trinity Assistant Core (The Heart, The Brain, The Driver)
@@ -177,7 +178,8 @@ if __name__ == "__main__":
     print(f"[OK] Salathanie Trinity (Heart/Brain/Driver) live on 0.0.0.0:{ACTIVE_PORT}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", ACTIVE_PORT), TrinityHandler).serve_forever()
 
-<script id="alstra-ws-cockpit-v4">
+
+ALSTRA_WS_COCKPIT_V4_HTML = r"""<script id="alstra-ws-cockpit-v4">
 (function(){
   const C = String.fromCharCode(58);
   const HTTP_H = "http" + C + "//127.0.0.1" + C;
@@ -257,3 +259,4 @@ if __name__ == "__main__":
   connectWs();
 })();
 </script>
+"""

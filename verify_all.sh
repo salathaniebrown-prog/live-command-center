@@ -1,37 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-python3 - << 'PY'
-import http.client, json, os
-
-ports = [
-    (8098, "COMMAND_CENTER_DEALERSHIP_UI"),
-    (8108, "STUDIO_PRO_ENGINE"),
-    (8109, "AUTO_ASTRA_MODEL_ROUTER"),
-    (8111, "JEV_INVOICE_AGENT"),
-    (8113, "MEDIAPIPE_EDGE_ML"),
-    (8115, "CRYPTO_CARD_WEBHOOK_LISTENER")
-]
-
-results = []
-for port, label in ports:
-    try:
-        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
-        conn.request("GET", "/")
-        res = conn.getresponse()
-        body = res.read().decode("utf-8", errors="ignore")
-        extra = {}
-        if port == 8098:
-            extra["dealership_ui_loaded"] = ("DEALERSLINK" in body or "DEALERSHIP" in body.upper())
-            extra["webhook_ticker_loaded"] = ("astra-webhook-ticker" in body)
-        results.append({"port": port, "service": label, "status": "ONLINE", "http": res.status, **extra})
-    except Exception as e:
-        results.append({"port": port, "service": label, "status": "OFFLINE", "error": str(e)})
-
-tlog = os.path.expanduser("~/tunnel.log")
-tunnel_ok = os.path.exists(tlog) and ("Registered tunnel connection" in open(tlog, errors="ignore").read())
-
-print(json.dumps({
-    "cluster_status": "VERIFIED",
-    "named_tunnel_connected": tunnel_ok,
-    "nodes": results
-}, indent=2))
-PY
+for P in 8091 8092 8093 8102 8182; do
+    URL="http://127.0.0.1:${P}/"
+    echo "=== PORT ${P} ==="
+    curl -sS --max-time 3 "$URL" | jq -c '{seq_id, driver, agent, trust_state, region: (.telemetry.region // .grid_enhancement_payload.region // "N/A")}' 2>/dev/null || echo "OFFLINE"
+done

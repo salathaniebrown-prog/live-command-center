@@ -97,6 +97,16 @@ try:
 except Exception:
     _astro_scan = None
 
+# === ALSTRA VISION TELEMETRY STATE ===
+import time as _vtime
+VISION_TELEMETRY = {
+    "active": False,
+    "fps": 0,
+    "latency_ms": 0,
+    "detections": [],
+    "last_update": 0
+}
+
 def _astra_v400_router(path):
     if not _astro_scan:
         return None
@@ -115,17 +125,9 @@ def _astra_v400_router(path):
     if path.startswith("/api/quantum/live"):
         import json, urllib.request
 
-# === ALSTRA VISION TELEMETRY STATE ===
-import time as _vtime
-VISION_TELEMETRY = {
-    "active": False,
-    "fps": 0,
-    "latency_ms": 0,
-    "detections": [],
-    "last_update": 0
-}
-
-with urllib.request.urlopen("http://127.0.0.1:8135/api/rf-spine/telemetry", timeout=1.5) as resp:
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8135/api/rf-spine/telemetry", timeout=1.5) as resp:
+                pass
             d = json.loads(resp.read().decode("utf-8", errors="ignore"))
             return {
                 "ok": True,
