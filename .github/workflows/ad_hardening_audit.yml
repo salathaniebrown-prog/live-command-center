@@ -1,0 +1,17 @@
+name: AD Kerberos & gMSA Defensive Policy Check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/ad_kerberos_audit.ps1'
+      - 'mcp-servers/plugins_v623/ad_kerberos_watcher.py'
+
+jobs:
+  validate-defensive-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Python Telemetry Watcher
+        run: python3 -m py_compile mcp-servers/plugins_v623/ad_kerberos_watcher.py
+      - name: Verify AES256 & 30-Day gMSA Policy
+        run: grep -q "KerberosEncryptionType AES256" scripts/ad_kerberos_audit.ps1

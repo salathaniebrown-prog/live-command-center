@@ -19,12 +19,12 @@ def speak_notification(text: str):
     print(f"[*] Verbalizing Status: \"{text}\"")
     try:
         subprocess.Popen(
-            ["termux-tts-speak", text],
+            pass # MUTED_TTS: ["termux-tts-speak", text],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL
         )
     except FileNotFoundError:
-        print("[!] Warning: termux-tts-speak engine binary not accessible.")
+        pass # MUTED_TTS: print("[!] Warning: termux-tts-speak engine binary not accessible.")
 
 def gather_latest_payload_summary() -> str:
     """Extracts tracking state from the zero-latency structural ledger."""

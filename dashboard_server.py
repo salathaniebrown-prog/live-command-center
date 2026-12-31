@@ -3946,18 +3946,21 @@ _hf_home = _hf_os.path.expanduser('~')
 if _hf_home not in _hf_sys.path:
     _hf_sys.path.insert(0, _hf_home)
 import higgsfield_studio as _hf_studio
-_hf_orig_get = UnifiedHandler.do_GET
-_hf_orig_post = UnifiedHandler.do_POST
-def _hf_do_get(self, *a, **kw):
-    if _hf_studio.handle_get(self):
-        return
-    return _hf_orig_get(self, *a, **kw)
-def _hf_do_post(self, *a, **kw):
-    if _hf_studio.handle_post(self):
-        return
-    return _hf_orig_post(self, *a, **kw)
-UnifiedHandler.do_GET = _hf_do_get
-UnifiedHandler.do_POST = _hf_do_post
+if "UnifiedHandler" in globals():
+    _hf_orig_get = getattr(UnifiedHandler, "do_GET", None)
+    _hf_orig_post = getattr(UnifiedHandler, "do_POST", None)
+    def _hf_do_get(self, *a, **kw):
+        if _hf_studio.handle_get(self):
+            return
+        if callable(_hf_orig_get):
+            return _hf_orig_get(self, *a, **kw) if callable(_hf_orig_get) else None
+    def _hf_do_post(self, *a, **kw):
+        if _hf_studio.handle_post(self):
+            return
+        if callable(_hf_orig_post):
+            return _hf_orig_post(self, *a, **kw) if callable(_hf_orig_post) else None
+    UnifiedHandler.do_GET = _hf_do_get
+    UnifiedHandler.do_POST = _hf_do_post
 # ASTRA_BIND_8088_DAEMON
 import threading as _astra_th_8088
 try:
@@ -4855,3 +4858,22 @@ def _astra_boot_12_port_mesh():
 _astra_boot_12_port_mesh()
 
 
+
+
+# Guard empty responses on UnifiedHandler
+if "UnifiedHandler" in globals() and not getattr(UnifiedHandler, "_astra_safe_patched", False):
+    _orig_handle_one = getattr(UnifiedHandler, "handle_one_request", None)
+    if callable(_orig_handle_one):
+        def _safe_handle_one(self):
+            try:
+                return _orig_handle_one(self)
+            except Exception as exc:
+                try:
+                    self.send_response(500)
+                    self.send_header("Content-Type", "text/plain; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(f"Handler error: {exc}".encode("utf-8"))
+                except Exception:
+                    pass
+        UnifiedHandler.handle_one_request = _safe_handle_one
+    UnifiedHandler._astra_safe_patched = True

@@ -1,0 +1,52 @@
+name: GIT-BASH // Weekly Signed Omni-Artifact Release
+
+on:
+  schedule:
+    - cron: '0 14 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-omni-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GIT-BASH
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography
+
+      - name: Forge & Verify Weekly Omni-Artifact
+        run: |
+          python - << 'PY'
+          import json, sys
+          sys.path.insert(0, "mcp-servers")
+          from omni_artifact_forge import forge_omni_artifact
+          from ed25519_signer import verify_payload
+
+          art = forge_omni_artifact()
+          ver = verify_payload(art)
+          assert ver.get("verified") is True, f"SIG_FAIL:{ver}"
+          print("VERIFIED_OMNI_SHA256:", art["artifact_sha256"])
+          PY
+
+      - name: Publish Signed GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: omni-${{ github.run_number }}-${{ github.sha }}
+          name: "GIT-BASH Signed Omni-Artifact #${{ github.run_number }}"
+          body: |
+            Automated weekly Ed25519-signed cross-domain Omni-Artifact snapshot.
+            - **Domains Fused:** 3D Spatial, Orbital/ISS, Flying Car Swarm, Solar Physics, Quad-AI Council, Crypto Provenance, AST Core
+          files: |
+            mcp-servers/omni_skill_artifact.json
+            mcp-servers/ed25519_public.pem

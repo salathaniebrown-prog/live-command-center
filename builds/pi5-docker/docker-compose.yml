@@ -1,0 +1,61 @@
+services:
+  kiwix-serve:
+    image: ghcr.io/kiwix/kiwix-serve:latest
+    container_name: salathanie-kiwix
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./kiwix:/data:ro
+    command: ["-k", "*.zim"]
+    networks:
+      - salathanie-mesh
+
+  kolibri:
+    image: learningequality/kolibri:latest
+    container_name: salathanie-kolibri
+    restart: unless-stopped
+    ports:
+      - "8088:8080"
+    volumes:
+      - kolibri_data:/root/.kolibri
+    networks:
+      - salathanie-mesh
+
+  salathanie-core:
+    build:
+      context: ../..
+      dockerfile: builds/pi5-docker/Dockerfile.salathanie
+    container_name: salathanie-core
+    restart: unless-stopped
+    ports:
+      - "8125:8125"
+    environment:
+      - KIWIX_URL=http://kiwix-serve:8080
+      - SALATHANIE_ZIM_DIR=/data/kiwix
+    volumes:
+      - ./kiwix:/data/kiwix:ro
+      - salathanie_state:/app/builds
+    depends_on:
+      - kiwix-serve
+    networks:
+      - salathanie-mesh
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: salathanie-pi5-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --protocol http2 --http-host-header 127.0.0.1 --url http://salathanie-core:8125
+    depends_on:
+      - salathanie-core
+    networks:
+      - salathanie-mesh
+
+networks:
+  salathanie-mesh:
+    driver: bridge
+
+volumes:
+  kolibri_data:
+  salathanie_state:

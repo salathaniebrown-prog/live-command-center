@@ -1,0 +1,8 @@
+name: Istio-Telemetry-API-AWS-Lambda-Extension-and-W3C-Tracing
+# Upstream patterns: istio/istio (telemetry.istio.io/v1alpha1), aws-samples/aws-lambda-extensions, open-telemetry/opentelemetry-python
+on: [workflow_dispatch]
+jobs:
+  verify-mesh-lambda-tracing:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/mesh_lambda_otel_telemetry.py

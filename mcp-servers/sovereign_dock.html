@@ -1,0 +1,97 @@
+<!-- ASTRA_SOVEREIGN_DOCK_START -->
+<div id="astraSovereignDock" style="background:linear-gradient(90deg,#05131f,#0b2538,#05131f);border:1px solid #00ff88;border-radius:8px;padding:8px 10px;margin:6px 0 8px 0;font-family:monospace;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+    <span style="color:#00ff88;font-weight:bold;font-size:12px;">CRYPTO // GIT-BASH SOVEREIGN PLATFORM — SALATHANIEL S A BROWN SR</span>
+    <span style="color:#67e8f9;font-size:10.5px;">VERTIV COOLLOOP • COOLCENTER IMMERSION • 3.42GW NUCLEAR SMR • 64 RACKS</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;">
+    <button onclick="openVertivModal()" style="background:#06281e;color:#34d399;border:1px solid #10b981;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">VERTIV / MODULAR AI</button>
+    <button onclick="openSmrModal()" style="background:#062330;color:#67e8f9;border:1px solid #22d3ee;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">NUCLEAR SMR / FTM</button>
+    <button onclick="openPivotModal()" style="background:#2b0b22;color:#f472b6;border:1px solid #ec4899;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">CRYPTO -&gt; AI PIVOT</button>
+    <button onclick="openSubFeedsModal()" style="background:#261f06;color:#fde047;border:1px solid #facc15;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">SUBSTATION FEEDS</button>
+    <button onclick="openChroniclesModal()" style="background:#082032;color:#7dd3fc;border:1px solid #38bdf8;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">CHRONICLES &amp; CLAIM</button>
+    <button onclick="openCryptoGitbashModal()" style="background:#07261a;color:#00ff88;border:1px solid #00ff88;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">CRYPTO / GIT-BASH</button>
+    <button onclick="openSunstoneModal()" style="background:#1e0d36;color:#d8b4fe;border:1px solid #a855f7;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">SUNSTONE / ONE</button>
+    <button onclick="openPveModal()" style="background:#2b1406;color:#fdba74;border:1px solid #f97316;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">PVE / CEPH</button>
+    <button onclick="openVsanModal()" style="background:#072233;color:#00e5ff;border:1px solid #00e5ff;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">VSAN / TRUENAS</button>
+    <button onclick="openFabricModal()" style="background:#261b05;color:#ffb300;border:1px solid #ffb300;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">SPINE-LEAF / VXC</button>
+    <button id="vrStreamBtn" onclick="toggleVrStream()" style="background:#062618;color:#00ff88;border:1px solid #00ff88;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">STREAM VR VIEW</button>
+    <button id="sbsStereoBtn" onclick="toggleSbsStereo()" style="background:#062230;color:#00e5ff;border:1px solid #00e5ff;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:bold;cursor:pointer;">SBS STEREO: OFF</button>
+  </div>
+</div>
+<div id="vertivModal" style="display:none;position:fixed;inset:0;background:rgba(4,10,18,0.93);z-index:9999;padding:12px;overflow:auto;font-family:monospace;color:#d1fae5;">
+  <div style="max-width:780px;margin:12px auto;background:#051c16;border:1px solid #10b981;border-radius:8px;padding:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #065f46;padding-bottom:8px;">
+      <strong>VERTIV COOLING INNOVATION &amp; NUCLEAR MODULAR AI DATA CENTERS</strong>
+      <div>
+        <button onclick="upgradeVisualScene3D()" style="background:#10b981;color:#041018;border:none;padding:4px 8px;border-radius:4px;font-weight:bold;margin-right:6px;">ENHANCE 3D</button>
+        <button onclick="document.getElementById('vertivModal').style.display='none'" style="background:#ff3b5c;color:#fff;border:none;padding:4px 10px;border-radius:4px;">X</button>
+      </div>
+    </div>
+    <div id="vertivBody" style="margin-top:10px;font-size:11.5px;line-height:1.45;">Loading Vertiv Telemetry...</div>
+  </div>
+</div>
+<script>
+async function vertivAction(m, params={}) {
+  await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params})});
+  openVertivModal();
+}
+async function openVertivModal() {
+  document.getElementById('vertivModal').style.display = 'block';
+  const r = await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'vertiv.status',params:{}})});
+  const d = (await r.json()).result;
+  const trim = d.vertiv_coolloop_trim, cc = d.vertiv_coolcenter_immersion, mod = d.modular_ai_datacenters, nuc = mod.nuclear_commercial_outlook;
+  const btn = (lbl, fn) => `<button onclick="${fn}" style="background:#063729;color:#6ee7b7;border:1px solid #10b981;padding:2px 7px;margin-left:5px;border-radius:3px;font-size:10px;cursor:pointer;">${lbl}</button>`;
+  let out = `<div style="background:#062e23;border:1px solid #10b981;padding:6px 10px;border-radius:5px;margin-bottom:8px;"><b>${d.title}</b> — Operator: <span style="color:#00ff88;">${d.operator}</span></div>`;
+  out += `<b>1. VERTIV COOLLOOP TRIM COOLER:</b><ul style="margin:4px 0 8px 16px;"><li><b>Mode:</b> <b style="color:#00ff88;">${trim.rejection_mode}</b> | ${trim.high_density_kw_rack} kW/rack | Supply ${trim.coolant_supply_c}&deg;C | Saves <b>${trim.water_saved_mgy} MGY Water</b> ${btn('TOGGLE TRIM', "vertivAction('vertiv.toggle_trim')")}</li></ul>`;
+  out += `<b>2. VERTIV COOLCENTER IMMERSION COOLING:</b><ul style="margin:4px 0 8px 16px;"><li><b>Pods:</b> <b style="color:#00ff88;">${cc.active_pods} Pods</b> @ ${cc.kw_per_pod} kW/pod | PUE <b style="color:#00ff88;">${cc.pue}</b> ${btn('+2 PODS', "vertivAction('vertiv.scale_pods',{delta:2})")}</li><li>${cc.fluid}</li></ul>`;
+  out += `<b>3. MODULAR AI DATA CENTERS &amp; NUCLEAR OUTLOOK:</b><ul style="margin:4px 0 0 16px;"><li>${mod.architecture} — <b>${mod.deployment_speed}</b> (${mod.skids_online})</li><li><b>Nuclear PPA:</b> ${nuc.ppa_structure} | <b>$${nuc.levelized_power_cost_mwh}/MWh</b> | ${nuc.grid_bottleneck_status}</li></ul>`;
+  document.getElementById('vertivBody').innerHTML = out;
+  upgradeVisualScene3D();
+}
+</script>
+<script>
+function makeSpriteLabel(text, colorHex) {
+  const c = document.createElement('canvas'); c.width = 320; c.height = 56;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = 'rgba(4,16,28,0.85)'; ctx.fillRect(4, 6, 312, 44);
+  ctx.strokeStyle = colorHex; ctx.lineWidth = 2; ctx.strokeRect(4, 6, 312, 44);
+  ctx.fillStyle = colorHex; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'center';
+  ctx.fillText(text, 160, 34);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true}));
+  sp.scale.set(3.2, 0.56, 1); return sp;
+}
+function upgradeVisualScene3D() {
+  if (!window.THREE) return;
+  const sceneObj = window.scene || Object.values(window).find(v => v && v.isScene);
+  if (!sceneObj) return;
+  const old = sceneObj.getObjectByName("ASTRA_ENHANCED_VISUAL_SHOWCASE");
+  if (old) sceneObj.remove(old);
+  const grp = new THREE.Group(); grp.name = "ASTRA_ENHANCED_VISUAL_SHOWCASE";
+  const grid = new THREE.GridHelper(18, 24, 0x00ff88, 0x0e3a53); grid.position.y = 0.01; grp.add(grid);
+  for (let i = 0; i < 4; i++) {
+    const z = -3.6 + i * 2.4;
+    const solid = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.9, 0.9), new THREE.MeshBasicMaterial({color: 0x059669, transparent: true, opacity: 0.35}));
+    solid.position.set(-7.2, 0.95, z);
+    const wire = new THREE.Mesh(new THREE.BoxGeometry(0.94, 1.94, 0.94), new THREE.MeshBasicMaterial({color: 0x34d399, wireframe: true}));
+    wire.position.copy(solid.position); grp.add(solid, wire);
+  }
+  const l1 = makeSpriteLabel("VERTIV COOLLOOP TRIM [WATER-FREE]", "#34d399"); l1.position.set(-7.2, 2.5, 0); grp.add(l1);
+  for (let i = 0; i < 4; i++) {
+    const x = -2.4 + i * 1.6;
+    const tank = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.85, 1.35), new THREE.MeshBasicMaterial({color: 0x00e5ff, transparent: true, opacity: 0.42}));
+    tank.position.set(x, 0.45, 4.4);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.9, 1.4), new THREE.MeshBasicMaterial({color: 0x67e8f9, wireframe: true}));
+    frame.position.copy(tank.position); grp.add(tank, frame);
+  }
+  const l2 = makeSpriteLabel("COOLCENTER IMMERSION [PUE 1.022]", "#00e5ff"); l2.position.set(0, 1.65, 4.4); grp.add(l2);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 2.4, 16), new THREE.MeshBasicMaterial({color: 0x22d3ee, transparent: true, opacity: 0.38}));
+  core.position.set(7.0, 1.2, -1.2);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.06, 8, 32), new THREE.MeshBasicMaterial({color: 0x00ff88}));
+  halo.rotation.x = Math.PI / 2; halo.position.set(7.0, 2.2, -1.2); grp.add(core, halo);
+  const l3 = makeSpriteLabel("3.42GW NUCLEAR SMR // 16x OKLO + TALEN", "#67e8f9"); l3.position.set(7.0, 3.1, -1.2); grp.add(l3);
+  sceneObj.add(grp);
+}
+window.addEventListener("load", () => { setTimeout(upgradeVisualScene3D, 1200); });
+</script>
+<!-- ASTRA_SOVEREIGN_DOCK_END -->

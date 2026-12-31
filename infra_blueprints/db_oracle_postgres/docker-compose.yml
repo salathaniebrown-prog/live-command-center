@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: salathanie
+      POSTGRES_PASSWORD: ${PG_PASS:-ChangeMeStrong19}
+      POSTGRES_DB: telemetry_core
+    ports: ['5432:5432']
+    volumes: ['pg19_data:/var/lib/postgresql/data']
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DB_HOST: postgres
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+    ports: ['6432:5432']
+  oracle-free:
+    image: container-registry.oracle.com/database/free:latest
+    environment:
+      ORACLE_PWD: ${ORA_PASS:-ChangeMeOra2026}
+    ports: ['1521:1521']
+volumes:
+  pg19_data:

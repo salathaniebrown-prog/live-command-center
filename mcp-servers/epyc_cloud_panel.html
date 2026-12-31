@@ -1,0 +1,40 @@
+<div id="epycModal" style="display:none;position:fixed;inset:0;background:rgba(4,10,18,0.93);z-index:9999;padding:12px;overflow:auto;font-family:monospace;color:#e0e7ff;">
+  <div style="max-width:800px;margin:12px auto;background:#0a1026;border:1px solid #818cf8;border-radius:8px;padding:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+      <strong>5TH GEN AMD EPYC COMPUTE // SSL/IPv6, PITR DB, SPACES/NFS &amp; PYDO/MCP SDKs</strong>
+      <div>
+        <button onclick="epycAction('epyc.rotate_ssl')" style="background:#818cf8;color:#041018;border:none;padding:4px 8px;border-radius:4px;font-weight:bold;margin-right:6px;">RENEW SSL 1.3</button>
+        <button onclick="document.getElementById('epycModal').style.display='none'" style="background:#ff3b5c;color:#fff;border:none;padding:4px 10px;border-radius:4px;">X</button>
+      </div>
+    </div>
+    <div id="epycBody" style="margin-top:10px;font-size:11.5px;line-height:1.45;">Loading 5th Gen AMD EPYC &amp; Cloud Storage Telemetry...</div>
+  </div>
+</div>
+<script>
+async function epycAction(m, params={}) {
+  await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params})});
+  openEpycModal();
+}
+async function openEpycModal() {
+  document.getElementById('epycModal').style.display = 'block';
+  const r = await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'epyc.status',params:{}})});
+  const d = (await r.json()).result;
+  const s = d.ssl_and_ipv6, c = d.epyc_compute, db = d.scalable_database, sdk = d.container_cli_sdks;
+  const btn = (lbl, fn) => `<button onclick="${fn}" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #818cf8;padding:2px 7px;margin-left:5px;border-radius:3px;font-size:10px;cursor:pointer;">${lbl}</button>`;
+
+  let out = `<div style="background:#151c3b;border:1px solid #818cf8;padding:6px 10px;border-radius:5px;margin-bottom:8px;"><b>SSL &amp; NATIVE IPv6 SECURITY:</b> ${s.tls_profile} (${s.cert_expiry_days}d valid)<br/>Public IPv6: <code style="color:#00ff88;">${s.ipv6_address}</code> | ${s.privacy_auth}</div>`;
+  out += `<b>1. 5TH GEN AMD EPYC WORKLOAD-OPTIMIZED COMPUTE:</b><ul style="margin:4px 0 8px 16px;">` +
+         `<li><b>Processor:</b> ${c.cpu_arch} (${c.workload_profile})</li>` +
+         `<li><b>Sizing &amp; Boot Disk:</b> <b style="color:#00ff88;">${c.vcpu_allocated} vCPU / ${c.memory_gb} GB RAM</b> | <b>${c.boot_disk}</b> ${btn('+16 vCPU / +64GB', "epycAction('epyc.scale_compute',{vcpu:16,ram:64})")}</li></ul>`;
+  out += `<b>2. SCALABLE MANAGED DATABASE CLUSTER (PITR + ZERO-DOWNTIME HA):</b><ul style="margin:4px 0 8px 16px;">` +
+         `<li><b>Cluster:</b> ${db.engine} | <b>${db.backups_pitr}</b></li>` +
+         `<li><b>HA &amp; Security:</b> ${db.scaling_ha} | ${db.encryption}</li></ul>`;
+  out += `<b>3. MULTI-TIER CLOUD STORAGE (SPACES S3, NVMe BLOCK &amp; NFS):</b><ul style="margin:4px 0 8px 16px;">` +
+         d.storage_tiers.map(t => `<li><b>${t.tier}</b> [${t.protocol}] — <b>${t.capacity}</b> <span style="color:#00ff88;">[${t.status}]</span></li>`).join('') + `</ul>`;
+  out += `<b>4. CONTAINERS, IMAGES &amp; AUTO-INSTALLED CLI/SDK/MCP STACK:</b><ul style="margin:4px 0 0 16px;">` +
+         `<li><b>Containers &amp; Images:</b> ${sdk.containers_images}</li>` +
+         `<li><b>CLIs &amp; Libraries:</b> ${sdk.godo_cli} | ${sdk.doctl_engine}</li>` +
+         `<li><b>Paperspace &amp; PyDo MCP:</b> ${sdk.paperspace_stack} | <b style="color:#00ff88;">${sdk.pydo_mcp}</b></li></ul>`;
+  document.getElementById('epycBody').innerHTML = out;
+}
+</script>

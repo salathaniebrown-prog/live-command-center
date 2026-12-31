@@ -39,7 +39,7 @@ class VirtualRobotVisualModel:
         # Trigger Android TTS voice output
         speech_text = "Virtual assistant life-model robot visual matrix fully online and synchronized."
         try:
-            subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

@@ -25,9 +25,9 @@ def check_drift():
     STATE["cyber"]["threat_level"] = ("DRIFT ALERT: " + ",".join(stalled)) if stalled else "NOMINAL"
     cur_set = set(stalled)
     if cur_set and cur_set != LAST_STALL_SET:
-        subprocess.Popen(["termux-notification", "--id", "nexus-drift-guard", "--title", "ASTRA NEXUS DRIFT ALERT", "--content", "FEED STALL: " + ", ".join(stalled), "--priority", "max", "--sound", "--vibrate", "300,150,300,150,500"])
+        pass # SILENCED: pass # SILENCED: subprocess.Popen(["termux-notification", "--id", "nexus-drift-guard", "--title", "ASTRA NEXUS DRIFT ALERT", "--content", "FEED STALL: " + ", ".join(stalled), "--priority", "max", "--sound", "--vibrate", "300,150,300,150,500"])
     elif not cur_set and LAST_STALL_SET:
-        subprocess.Popen(["termux-notification", "--id", "nexus-drift-guard", "--title", "ASTRA NEXUS RESTORED", "--content", "All telemetry feeds resynced NOMINAL."])
+        pass # SILENCED: pass # SILENCED: subprocess.Popen(["termux-notification", "--id", "nexus-drift-guard", "--title", "ASTRA NEXUS RESTORED", "--content", "All telemetry feeds resynced NOMINAL."])
     LAST_STALL_SET = cur_set
 
 def fetch_url(url, timeout=5, max_bytes=131072):

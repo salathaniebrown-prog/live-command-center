@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/infra_blueprints/nvidia_error43_fixer.ps1

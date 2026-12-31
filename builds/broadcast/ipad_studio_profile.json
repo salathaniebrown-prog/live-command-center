@@ -1,0 +1,15 @@
+{
+  "ts": 1795820112,
+  "studio": "SalathanieAI iPad Broadcast Studio",
+  "show_title": "SALATHANIE A.I LIVE // COMMUNITY MESH & TECH LAB",
+  "ticker": "OFFLINE WIKIPEDIA ACTIVE \u2022 RASPBERRY PI 5 MESH \u2022 ZERO-DATA CLASSROOM ACCESS \u2022 SALATHANIE AI",
+  "ipad_lan_url": "http://192.168.1.68:8125/broadcast",
+  "obs_browser_source_url": "http://192.168.1.68:8125/broadcast",
+  "rtmp_endpoint": "rtmp://127.0.0.1:1935/live/salathanie",
+  "video_spec": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "audio_khz": 48
+  }
+}

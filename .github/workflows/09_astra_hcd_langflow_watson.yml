@@ -1,0 +1,8 @@
+name: AstraDB-HCD-Vector-Langflow-to-Watsonx-Governed-Pipeline
+# Upstream patterns: datastax/astra-db-python, langflow-ai/langflow, IBM/watsonx-ai-python-sdk
+on: [workflow_dispatch]
+jobs:
+  hcd-vector-and-watson-governance:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/astra_hcd_langflow_pipeline.py

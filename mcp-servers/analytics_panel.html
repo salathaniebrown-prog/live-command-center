@@ -1,0 +1,32 @@
+<div id="analyticsModal" style="display:none;position:fixed;inset:0;background:rgba(4,10,18,0.93);z-index:9999;padding:12px;overflow:auto;font-family:monospace;color:#e0f2fe;">
+  <div style="max-width:800px;margin:12px auto;background:#071324;border:1px solid #38bdf8;border-radius:8px;padding:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a5f;padding-bottom:8px;">
+      <strong>REAL-TIME CRYPTO ANALYTICS // TOKENOMICS, OTEL, DUNE SQL &amp; VIRTUAL AI AGENTS</strong>
+      <div>
+        <button onclick="simLiveSwap()" style="background:#00ff88;color:#041018;border:none;padding:4px 8px;border-radius:4px;font-weight:bold;margin-right:6px;">+ SIM WS SWAP</button>
+        <button onclick="document.getElementById('analyticsModal').style.display='none'" style="background:#ff3b5c;color:#fff;border:none;padding:4px 10px;border-radius:4px;">X</button>
+      </div>
+    </div>
+    <div id="analyticsBody" style="margin-top:10px;font-size:11.5px;line-height:1.45;">Loading Real-Time Crypto &amp; OTEL Telemetry...</div>
+  </div>
+</div>
+<script>
+async function simLiveSwap() {
+  await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'analytics.sim_swap',params:{}})});
+  openAnalyticsModal();
+}
+async function openAnalyticsModal() {
+  document.getElementById('analyticsModal').style.display = 'block';
+  const r = await fetch('/rpc', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'analytics.status',params:{}})});
+  const d = (await r.json()).result;
+  const tk = d.tokenomics, ot = d.otel_collector;
+  let out = `<div style="background:#0c223d;border:1px solid #38bdf8;padding:6px 10px;border-radius:5px;margin-bottom:8px;"><b>${d.title}</b> | Live BTC Spot: <b style="color:#00ff88;">$${Number(d.btc_spot_usd).toLocaleString()}</b></div>`;
+  out += `<b>1. TOKENOMICS &amp; WEB3 API HOOKS:</b><ul style="margin:4px 0 8px 16px;"><li><b>${tk.token}:</b> Circulating <b>${tk.circulating_supply.toLocaleString()}</b> / ${tk.total_supply.toLocaleString()} | Staked PoPC: <b>${tk.staked_popc_pct}%</b> | FDV: <b>$${(tk.fdv_usd/1e6).toFixed(0)}M</b></li><li><b>Frontend Hooks:</b> ${tk.api_hooks}</li></ul>`;
+  out += `<b>2. OPENTELEMETRY (OTEL) WEB3 NODE COLLECTOR:</b><ul style="margin:4px 0 8px 16px;"><li>Endpoint <code>${ot.endpoint}</code> | Service <b>${ot.service_name}</b> | RPC p99: <b style="color:#00ff88;">${ot.rpc_p99_ms} ms</b> | Peers: <b>${ot.peer_count}</b> | Ingest: <b>${ot.mempool_ingest_rate}</b></li></ul>`;
+  out += `<b>3. DUNE ANALYTICS SQL QUERIES:</b><ul style="margin:4px 0 8px 16px;">` + d.dune_sql_queries.map(q => `<li style="margin-bottom:4px;"><b>[${q.id}] ${q.title}:</b> <span style="color:#00ff88;">${q.last_result}</span><br/><code style="font-size:10px;color:#93c5fd;">${q.sql}</code></li>`).join('') + `</ul>`;
+  out += `<b>4. REAL-TIME TOKEN SWAP FEED &amp; VIRTUAL ECOSYSTEM AI AGENTS:</b><ul style="margin:4px 0 0 16px;">` +
+         d.recent_swaps.slice(0,3).map(s => `<li>[SWAP] <b>${s.pair}</b> <span style="color:${s.side==='BUY'?'#00ff88':'#f472b6'};">${s.side}</span> ${s.amount} @ ${s.price} (${s.venue})</li>`).join('') +
+         d.virtual_ai_agents.map(a => `<li>[AI AGENT] <b>${a.agent}</b> (${a.ecosystem}) — ${a.protocol} [${a.actions_hr} ops/hr]</li>`).join('') + `</ul>`;
+  document.getElementById('analyticsBody').innerHTML = out;
+}
+</script>

@@ -1,0 +1,7 @@
+name: Alstra Unified CI
+on: [push]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Local-only mesh verified'

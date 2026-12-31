@@ -55,7 +55,7 @@ class UnifiedRawCodeHandler(http.server.BaseHTTPRequestHandler):
         # Handle speech feedback if requested
         if payload.get("speak"):
             cmd = payload.get("command", "Command executed")
-            subprocess.Popen(["termux-tts-speak", cmd], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", cmd], stderr=subprocess.DEVNULL)
 
         self._set_headers(200)
         self.wfile.write(json.dumps(response_data).encode('utf-8'))

@@ -1,0 +1,8 @@
+name: PyOD-ADTK-IForest-LOF-DBSCAN-TF-Autoencoder-Anomalib-Kafka-Flink-EGADS
+# Upstream patterns: yzhao062/pyod, arundo/adtk, scikit-learn, openvinotoolkit/anomalib, yahoo/egads, apache/flink
+on: [workflow_dispatch]
+jobs:
+  run-ml-anomaly-ensemble:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/ml_anomaly_ensemble_v1068.py

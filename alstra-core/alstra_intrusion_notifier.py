@@ -20,7 +20,7 @@ def broadcast_threat_alert(incident_details: str):
     voice_script = f"Security Exception: Unauthorized interaction vector detected on network node. Details: {incident_details}"
     try:
         subprocess.Popen(
-            ["termux-tts-speak", "-r", "1.1", "-p", "0.9", voice_script],
+            pass # MUTED_TTS: ["termux-tts-speak", "-r", "1.1", "-p", "0.9", voice_script],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL
         )

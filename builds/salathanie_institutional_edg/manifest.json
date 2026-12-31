@@ -1,0 +1,14 @@
+{
+  "title": "Salathanie Institutional Edge Platform",
+  "slug": "salathanie_institutional_edg",
+  "source_type": "inline_text",
+  "chapters": [
+    "Module 1: Salathanie Institutional Edge Platform"
+  ],
+  "files": [
+    "app.py",
+    "README.md",
+    "manifest.json"
+  ],
+  "created_ts": 1795820484
+}

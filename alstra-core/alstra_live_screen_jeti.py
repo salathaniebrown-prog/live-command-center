@@ -91,7 +91,7 @@ class LiveScreenJeti:
             # Trigger live Android TTS voice output
             speech = "Jeti live on screen. All systems online under Salathaniel Brown Senior."
             try:
-                subprocess.Popen(["termux-tts-speak", speech], stderr=subprocess.DEVNULL)
+                pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", speech], stderr=subprocess.DEVNULL)
             except Exception:
                 pass
 

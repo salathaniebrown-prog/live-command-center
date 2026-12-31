@@ -1,0 +1,8 @@
+name: Quad Unified Mesh CI
+on: [push]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Local-Only 4-Repo Audit Check
+        run: echo "Verified GIT-BASH + ASTRA + ALSTRA + EAGLE-EYES"

@@ -1,0 +1,91 @@
+{
+  "wf_id": "WF-313018",
+  "brief": "Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio",
+  "style": "Cinematic 8K",
+  "nodes": [
+    {
+      "id": "N1_scenario_style",
+      "step": 1,
+      "model_key": "scenario_style",
+      "model_name": "Scenario Custom Style Engine",
+      "modality": "style_orchestrator",
+      "provider": "scenario",
+      "endpoint": "https://api.cloud.scenario.com/v1/models",
+      "depends_on": null,
+      "est_cost_usd": 0.03,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N2_seedream_5_pro",
+      "step": 2,
+      "model_key": "seedream_5_pro",
+      "model_name": "Seedream 5.0 Pro",
+      "modality": "image",
+      "provider": "fal",
+      "endpoint": "bytedance/seedream/v5/pro/text-to-image",
+      "depends_on": "N1_scenario_style",
+      "est_cost_usd": 0.045,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N3_meshy_7_1",
+      "step": 3,
+      "model_key": "meshy_7_1",
+      "model_name": "Meshy 7.1",
+      "modality": "3d",
+      "provider": "fal",
+      "endpoint": "meshy/v7.1/multi-image-to-3d",
+      "depends_on": "N2_seedream_5_pro",
+      "est_cost_usd": 0.25,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N4_sperid_idol_max",
+      "step": 4,
+      "model_key": "sperid_idol_max",
+      "model_name": "Sperid Labs Idol Max",
+      "modality": "3d",
+      "provider": "sperid",
+      "endpoint": "speridlabs/idol",
+      "depends_on": "N3_meshy_7_1",
+      "est_cost_usd": 0.15,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N5_kling_v4_i2v",
+      "step": 5,
+      "model_key": "kling_v4_i2v",
+      "model_name": "Kling V4 (4.0 Image-to-Video)",
+      "modality": "video",
+      "provider": "fal",
+      "endpoint": "kling/v4/image-to-video",
+      "depends_on": "N4_sperid_idol_max",
+      "est_cost_usd": 1.175,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N6_minimax_h3",
+      "step": 6,
+      "model_key": "minimax_h3",
+      "model_name": "MiniMax H3 (HD/2K)",
+      "modality": "video_audio",
+      "provider": "minimax",
+      "endpoint": "https://api.minimax.io/v1/video_generation",
+      "depends_on": "N5_kling_v4_i2v",
+      "est_cost_usd": 0.4,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    },
+    {
+      "id": "N7_pruna_p_video_2_pro",
+      "step": 7,
+      "model_key": "pruna_p_video_2_pro",
+      "model_name": "Pruna AI P-Video-2-Pro",
+      "modality": "video_audio",
+      "provider": "pruna",
+      "endpoint": "p-video-2-pro",
+      "depends_on": "N6_minimax_h3",
+      "est_cost_usd": 0.1,
+      "prompt": "[Cinematic 8K] Luxury diamond sneaker 3D asset and 5s Kling V4 commercial with native audio"
+    }
+  ]
+}

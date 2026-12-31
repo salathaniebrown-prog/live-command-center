@@ -92,7 +92,7 @@ class EnterpriseJetiNexus:
 
             speech = "Gemini Enterprise Active Jeti online. Virtual robot and lab environment synchronized for Salathaniel Brown Senior."
             try:
-                subprocess.Popen(["termux-tts-speak", speech], stderr=subprocess.DEVNULL)
+                pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", speech], stderr=subprocess.DEVNULL)
             except Exception:
                 pass
 

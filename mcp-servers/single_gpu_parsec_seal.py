@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/mcp-servers/single_gpu_parsec_seal.py

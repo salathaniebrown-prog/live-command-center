@@ -1,0 +1,18 @@
+services:
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-8.0-latest
+    ports: ['10051:10051']
+  opensearch:
+    image: opensearchproject/opensearch:3.10.0
+    environment: ['discovery.type=single-node', 'OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g']
+    ports: ['9200:9200']
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment: ['discovery.type=single-node', 'ES_JAVA_OPTS=-Xms1g -Xmx1g']
+    ports: ['9201:9200']
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    ports: ['5601:5601']
+  grafana:
+    image: grafana/grafana-oss:latest
+    ports: ['3000:3000']

@@ -1,0 +1,8 @@
+name: Public-Reference-Datacenter-GPU-and-K8s-Mesh
+# Upstream patterns: NVIDIA/gpu-operator, kubernetes/kubernetes, cilium/cilium, tailscale/tailscale
+on: [workflow_dispatch]
+jobs:
+  provision-gpu-mesh:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Verify Spine-Leaf ECMP routes, NVIDIA CUDA/vLLM workers & WireGuard mesh"

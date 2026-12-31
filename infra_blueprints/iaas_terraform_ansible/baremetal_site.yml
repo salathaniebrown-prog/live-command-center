@@ -1,0 +1,14 @@
+---
+- name: Salathanie Bare-Metal & Cloud UNIX Provisioning
+  hosts: all
+  become: true
+  tasks:
+    - name: Install core UNIX, Docker, HAProxy, Firewall & WireGuard packages
+      package:
+        name: [docker.io, haproxy, wireguard, ufw, fail2ban, htop, tcpdump]
+        state: present
+    - name: Enforce UFW default deny & allow SSH/HTTPS/WireGuard
+      shell: |
+        ufw default deny incoming
+        ufw allow 22/tcp && ufw allow 443/tcp && ufw allow 51820/udp
+        ufw --force enable

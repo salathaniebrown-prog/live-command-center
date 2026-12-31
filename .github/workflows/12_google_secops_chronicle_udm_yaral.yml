@@ -1,0 +1,8 @@
+name: Google-SecOps-Chronicle-OTel-UDM-YARAL-and-SOAR-Mesh
+# Upstream patterns: google/secops-wrapper, observIQ/bindplane-agent, open-telemetry/opamp-spec, chronicle/detection-rules
+on: [workflow_dispatch]
+jobs:
+  chronicle-udm-yaral-soar:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/google_secops_chronicle_v1066.py

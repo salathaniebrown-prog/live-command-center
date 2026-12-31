@@ -80,7 +80,7 @@ class MasterOrchestrator:
     async def launch_dashboard(self):
         gc.collect()
         try:
-            subprocess.Popen(["termux-tts-speak", "All Alstra sovereign subsystems online and active."], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", "All Alstra sovereign subsystems online and active."], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

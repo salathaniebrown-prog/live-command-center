@@ -1,0 +1,8 @@
+name: Public-Reference-Server-Telemetry-Prometheus-eBPF
+# Upstream patterns: prometheus/prometheus, grafana/grafana, netdata/netdata, pixie-io/pixie
+on: [workflow_dispatch]
+jobs:
+  scrape-telemetry:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Collect /proc htop, thermal/solar array kW, disk fsync latency & port metrics"

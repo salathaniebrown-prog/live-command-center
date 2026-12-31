@@ -1,0 +1,26 @@
+name: Termux Full Datacenter Hub & Crypto Enclave Upgrade
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mcp-servers/plugins_v623/**'
+      - 'scripts/**'
+      - 'static/**'
+
+jobs:
+  verify-dc-hub-stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile All Python Datacenter & AD Telemetry Plugins
+        run: |
+          python3 -m py_compile mcp-servers/plugins_v623/unified_telemetry_8335.py
+          python3 -m py_compile mcp-servers/plugins_v623/dc_crypto_interconnect_v1101.py
+          python3 -m py_compile mcp-servers/plugins_v623/dc_beta_receiver_8336.py
+      - name: Validate Bash Scripts & AD Hardening Policies
+        run: |
+          bash -n scripts/rotate_xfrm_spi.sh
+          bash -n scripts/guard_8335_hook.sh
+          bash -n scripts/run_dc_hub_workflow.sh
+          grep -q "KerberosEncryptionType AES256" scripts/ad_kerberos_audit.ps1
+          grep -q "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2" scripts/ad_kerberos_audit.ps1

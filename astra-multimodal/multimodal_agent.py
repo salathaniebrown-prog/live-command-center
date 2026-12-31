@@ -39,7 +39,7 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(int(self.headers.get("Content-Length",0))) or "{}")
         txt = data.get("text") or sh("termux-speech-to-text") or "Voice/Text prompt received"
         ans = analyze("VOICE_TEXT", txt)
-        if data.get("speak"): sh(f"termux-tts-speak {json.dumps(ans)}")
+        pass # MUTED_TTS: if data.get("speak"): sh(f"termux-tts-speak {json.dumps(ans)}")
         conn = sqlite3.connect(DB); conn.execute("INSERT INTO events(kind,content,analysis,ts) VALUES(?,?,?,?)", ("VOICE_TEXT", txt, ans, time.time())); conn.commit(); conn.close()
         self._j({"status":"OK","input":txt,"response":ans})
 threading.Thread(target=watcher, daemon=True).start()

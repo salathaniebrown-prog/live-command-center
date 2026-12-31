@@ -102,7 +102,7 @@ class ActiveJetiEngine:
         # Invoke the Termux TTS capability to speak the activation confirmation
         speech_text = "Omni memory converged. Salathaniel Brown Senior authority recognized. Jeti active and online."
         try:
-            subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
         except Exception:
             pass # Handle devices without TTS or non-standard Termux installations
 

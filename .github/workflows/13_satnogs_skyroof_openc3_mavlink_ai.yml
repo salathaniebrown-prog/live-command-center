@@ -1,0 +1,8 @@
+name: SkyRoof-SDR-SatNOGS-Gpredict-OpenC3-COSMOS-MAVLink-SatGuard-AI
+# Upstream patterns: MihajloNesic/SkyRoof, libre-space-foundation/satnogs-client, csete/gpredict, OpenC3/cosmos, ArduPilot/mavlink
+on: [workflow_dispatch]
+jobs:
+  satcom-doppler-and-ai-anomaly:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/sat_ground_station_sdr_v1067.py

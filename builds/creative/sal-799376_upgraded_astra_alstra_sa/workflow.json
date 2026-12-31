@@ -1,0 +1,99 @@
+{
+  "wf_id": "SAL-799376",
+  "brain": "SalathanieAI (Astra+Alstra)",
+  "brief": "Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio",
+  "style": "Royal Diamond Gold Edition",
+  "nodes": [
+    {
+      "id": "N1_salathanie_style_brain",
+      "step": 1,
+      "model_key": "salathanie_style_brain",
+      "model_name": "SalathanieAI Style Core",
+      "modality": "style_orchestrator",
+      "provider": "local_sovereign",
+      "cloud_adapter": "scenario",
+      "endpoint": "salathanie/v1/style-orchestrator",
+      "depends_on": null,
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N2_salathanie_prism_image",
+      "step": 2,
+      "model_key": "salathanie_prism_image",
+      "model_name": "SalathanieAI Prism-5 Image",
+      "modality": "image",
+      "provider": "local_sovereign",
+      "cloud_adapter": "fal",
+      "endpoint": "salathanie/v1/prism-image-2k",
+      "depends_on": "N1_salathanie_style_brain",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N3_salathanie_forge_3d",
+      "step": 3,
+      "model_key": "salathanie_forge_3d",
+      "model_name": "SalathanieAI Forge-3D",
+      "modality": "3d",
+      "provider": "local_sovereign",
+      "cloud_adapter": "meshy",
+      "endpoint": "salathanie/v1/forge-3d-mesh",
+      "depends_on": "N2_salathanie_prism_image",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N4_salathanie_rig_splat",
+      "step": 4,
+      "model_key": "salathanie_rig_splat",
+      "model_name": "SalathanieAI Rig-Splat",
+      "modality": "3d",
+      "provider": "local_sovereign",
+      "cloud_adapter": "sperid",
+      "endpoint": "salathanie/v1/rig-splat-core",
+      "depends_on": "N3_salathanie_forge_3d",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N5_salathanie_motion_v4",
+      "step": 5,
+      "model_key": "salathanie_motion_v4",
+      "model_name": "SalathanieAI Motion-V4 (Code2Vid)",
+      "modality": "video",
+      "provider": "local_sovereign",
+      "cloud_adapter": "fal",
+      "endpoint": "salathanie/v1/motion-v4-i2v",
+      "depends_on": "N4_salathanie_rig_splat",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N6_salathanie_cine_hd",
+      "step": 6,
+      "model_key": "salathanie_cine_hd",
+      "model_name": "SalathanieAI Cine-HD Audio",
+      "modality": "video_audio",
+      "provider": "local_sovereign",
+      "cloud_adapter": "minimax",
+      "endpoint": "salathanie/v1/cine-hd-av",
+      "depends_on": "N5_salathanie_motion_v4",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    },
+    {
+      "id": "N7_salathanie_turbo_pro",
+      "step": 7,
+      "model_key": "salathanie_turbo_pro",
+      "model_name": "SalathanieAI Turbo-Pro",
+      "modality": "video_audio",
+      "provider": "local_sovereign",
+      "cloud_adapter": "pruna",
+      "endpoint": "salathanie/v1/turbo-pro-accel",
+      "depends_on": "N6_salathanie_cine_hd",
+      "est_cost_usd": 0.0,
+      "prompt": "[Royal Diamond Gold Edition] Upgraded Astra + Alstra = SalathanieAI Stealth Core Jet: 2K layered poster, shaded 3D OBJ fighter mesh, and 5s orbital launch video with turbine synth audio"
+    }
+  ]
+}

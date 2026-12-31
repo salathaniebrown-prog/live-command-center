@@ -1,0 +1,449 @@
+{
+  "exported_at": "2026-12-28 06:41:08",
+  "metrics": {
+    "load": 2.07,
+    "mem_pct": 76.9,
+    "online_nodes": 2,
+    "total_nodes": 6
+  },
+  "forensic_model_audit": {
+    "worker_count": 35,
+    "total_worker_ram_mb": 207.5,
+    "workers": [
+      {
+        "pid": 6080,
+        "cpu_pct": 0.1,
+        "rss_mb": 10.9,
+        "uptime_sec": 3609,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/projects/GIT-BASH/mcp-ser"
+      },
+      {
+        "pid": 6328,
+        "cpu_pct": 0.3,
+        "rss_mb": 12.3,
+        "uptime_sec": 3602,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/live-command-center/pc_se"
+      },
+      {
+        "pid": 8877,
+        "cpu_pct": 0.1,
+        "rss_mb": 16.8,
+        "uptime_sec": 35413,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 server.py --ports 8311,8355,8088,8501"
+      },
+      {
+        "pid": 10194,
+        "cpu_pct": 0.1,
+        "rss_mb": 2.3,
+        "uptime_sec": 48787,
+        "cmd": "/system/bin/linker64 /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/.termux/boot/st"
+      },
+      {
+        "pid": 10271,
+        "cpu_pct": 0.1,
+        "rss_mb": 7.3,
+        "uptime_sec": 3487,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/projects/GIT-BASH/mcp-ser"
+      },
+      {
+        "pid": 10520,
+        "cpu_pct": 0.0,
+        "rss_mb": 1.6,
+        "uptime_sec": 48782,
+        "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv alstra_frpc"
+      },
+      {
+        "pid": 10530,
+        "cpu_pct": 0.0,
+        "rss_mb": 1.4,
+        "uptime_sec": 48782,
+        "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv alstra_self_healer"
+      },
+      {
+        "pid": 10562,
+        "cpu_pct": 0.0,
+        "rss_mb": 1.4,
+        "uptime_sec": 48782,
+        "cmd": "svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/alstra_self_h"
+      },
+      {
+        "pid": 11049,
+        "cpu_pct": 0.0,
+        "rss_mb": 0.5,
+        "uptime_sec": 48775,
+        "cmd": "/system/bin/linker64 /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/.termux/boot/as"
+      },
+      {
+        "pid": 11053,
+        "cpu_pct": 0.0,
+        "rss_mb": 2.2,
+        "uptime_sec": 48775,
+        "cmd": "/data/data/com.termux/files/home/projects/GIT-BASH/astra_autostart_guard.sh /data/data/com.termux/files/usr/bi"
+      },
+      {
+        "pid": 11656,
+        "cpu_pct": 0.2,
+        "rss_mb": 12.5,
+        "uptime_sec": 48769,
+        "cmd": "python3 /data/data/com.termux/files/usr/bin/python3 -u astra_lean_master.py"
+      },
+      {
+        "pid": 14399,
+        "cpu_pct": 0.0,
+        "rss_mb": 2.4,
+        "uptime_sec": 48734,
+        "cmd": "bash /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/projects/GIT-BASH/mcp-servers/a"
+      }
+    ],
+    "silicon": {
+      "peak_temp_c": 43.0,
+      "peak_zone": "cpu-1-2",
+      "gpu_clk": "N/A",
+      "gpu_busy": "N/A",
+      "cpu_max_mhz": "1324MHz"
+    },
+    "integrity_sha256": {
+      "pc_core.py": "4838205cdef1336c",
+      "pc_server.py": "6775f0f9b86ce814",
+      "command_center_pc.json": "5e8a2d68e419001f"
+    }
+  },
+  "nodes": [
+    {
+      "id": "p-8088",
+      "name": "ALSTRA CORE",
+      "host": "127.0.0.1",
+      "port": 8088,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 3.3
+    },
+    {
+      "id": "p-8090",
+      "name": "ASTRA NEXUS",
+      "host": "127.0.0.1",
+      "port": 8090,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    },
+    {
+      "id": "p-8152",
+      "name": "PC HUD",
+      "host": "127.0.0.1",
+      "port": 8152,
+      "path": "",
+      "http": 0,
+      "online": true,
+      "ms": 3.9
+    },
+    {
+      "id": "p-8220",
+      "name": "MESH ALPHA",
+      "host": "127.0.0.1",
+      "port": 8220,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    },
+    {
+      "id": "p-8240",
+      "name": "MESH BETA",
+      "host": "127.0.0.1",
+      "port": 8240,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    },
+    {
+      "id": "p-8766",
+      "name": "EAGLE EYES",
+      "host": "127.0.0.1",
+      "port": 8766,
+      "path": "",
+      "http": 0,
+      "online": false,
+      "ms": -1
+    }
+  ],
+  "telemetry_history": [
+    {
+      "t": "06:27:56",
+      "load": 2.39,
+      "mem": 75.4,
+      "nodes": 2
+    },
+    {
+      "t": "06:28:17",
+      "load": 2.27,
+      "mem": 74.8,
+      "nodes": 2
+    },
+    {
+      "t": "06:28:38",
+      "load": 2.16,
+      "mem": 75.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:28:59",
+      "load": 1.74,
+      "mem": 75.5,
+      "nodes": 2
+    },
+    {
+      "t": "06:29:20",
+      "load": 1.66,
+      "mem": 76.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:29:41",
+      "load": 1.75,
+      "mem": 74.8,
+      "nodes": 2
+    },
+    {
+      "t": "06:30:03",
+      "load": 2.03,
+      "mem": 75.5,
+      "nodes": 2
+    },
+    {
+      "t": "06:30:24",
+      "load": 2.59,
+      "mem": 74.9,
+      "nodes": 2
+    },
+    {
+      "t": "06:30:45",
+      "load": 2.41,
+      "mem": 74.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:31:06",
+      "load": 2.14,
+      "mem": 75.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:31:28",
+      "load": 3.13,
+      "mem": 75.9,
+      "nodes": 2
+    },
+    {
+      "t": "06:31:49",
+      "load": 2.71,
+      "mem": 76.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:32:10",
+      "load": 2.8,
+      "mem": 75.3,
+      "nodes": 2
+    },
+    {
+      "t": "06:32:32",
+      "load": 2.39,
+      "mem": 75.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:32:53",
+      "load": 2.7,
+      "mem": 76.2,
+      "nodes": 2
+    },
+    {
+      "t": "06:33:15",
+      "load": 2.09,
+      "mem": 76.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:33:36",
+      "load": 2.19,
+      "mem": 75.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:33:57",
+      "load": 2.41,
+      "mem": 76.3,
+      "nodes": 2
+    },
+    {
+      "t": "06:34:18",
+      "load": 2.72,
+      "mem": 76.6,
+      "nodes": 2
+    },
+    {
+      "t": "06:34:40",
+      "load": 3.27,
+      "mem": 76.3,
+      "nodes": 2
+    },
+    {
+      "t": "06:35:01",
+      "load": 3.02,
+      "mem": 76.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:35:22",
+      "load": 2.38,
+      "mem": 77.4,
+      "nodes": 2
+    },
+    {
+      "t": "06:35:43",
+      "load": 3.26,
+      "mem": 75.9,
+      "nodes": 2
+    },
+    {
+      "t": "06:36:04",
+      "load": 3.42,
+      "mem": 75.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:36:26",
+      "load": 2.51,
+      "mem": 75.4,
+      "nodes": 2
+    },
+    {
+      "t": "06:36:47",
+      "load": 2.78,
+      "mem": 75.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:37:09",
+      "load": 2.26,
+      "mem": 75.2,
+      "nodes": 2
+    },
+    {
+      "t": "06:37:30",
+      "load": 2.08,
+      "mem": 76.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:37:51",
+      "load": 2.63,
+      "mem": 76.0,
+      "nodes": 2
+    },
+    {
+      "t": "06:38:12",
+      "load": 2.95,
+      "mem": 75.3,
+      "nodes": 2
+    },
+    {
+      "t": "06:38:33",
+      "load": 3.62,
+      "mem": 75.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:38:55",
+      "load": 2.89,
+      "mem": 76.8,
+      "nodes": 2
+    },
+    {
+      "t": "06:39:16",
+      "load": 2.29,
+      "mem": 76.6,
+      "nodes": 2
+    },
+    {
+      "t": "06:39:37",
+      "load": 1.71,
+      "mem": 76.7,
+      "nodes": 2
+    },
+    {
+      "t": "06:39:59",
+      "load": 1.86,
+      "mem": 77.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:40:20",
+      "load": 2.4,
+      "mem": 76.1,
+      "nodes": 2
+    },
+    {
+      "t": "06:40:41",
+      "load": 1.93,
+      "mem": 74.9,
+      "nodes": 2
+    },
+    {
+      "t": "06:41:03",
+      "load": 2.08,
+      "mem": 76.8,
+      "nodes": 2
+    },
+    {
+      "t": "06:41:08",
+      "load": 2.07,
+      "mem": 76.9,
+      "nodes": 2
+    },
+    {
+      "t": "06:41:08",
+      "load": 2.07,
+      "mem": 76.9,
+      "nodes": 2
+    }
+  ],
+  "thresholds": {
+    "max_load": 4.0,
+    "max_mem": 85.0,
+    "min_nodes": 1,
+    "notify": true,
+    "auto_heal": true
+  },
+  "recent_events": [
+    "[06:41:08] FORENSIC SNAP: snap_20261228_064108.json (35 workers, 207.0MB)",
+    "[06:18:42] ALERT: HIGH LOAD: 4.5",
+    "[06:11:08] FORENSIC SNAP: snap_20261228_061107.json (35 workers, 206.5MB)",
+    "[06:11:08] FORENSIC SNAP: snap_20261228_061107.json (35 workers, 206.2MB)",
+    "[05:53:32] ALERT: HIGH LOAD: 4.01",
+    "[05:49:17] ALERT: HIGH LOAD: 4.08",
+    "[05:41:07] Full telemetry + auto-heal HUD online",
+    "[05:34:46] Full telemetry + auto-heal HUD online",
+    "[05:23:29] Full telemetry + auto-heal HUD online",
+    "[05:22:46] Full telemetry + auto-heal HUD online",
+    "[05:22:04] Full telemetry + auto-heal HUD online",
+    "[05:16:45] Full telemetry + auto-heal HUD online",
+    "[05:12:08] ALERT: HIGH LOAD: 4.27",
+    "[05:11:47] ALERT: HIGH LOAD: 4.89",
+    "[05:11:26] Full telemetry + auto-heal HUD online",
+    "[05:10:42] ALERT: HIGH LOAD: 4.1",
+    "[05:05:00] Full telemetry + auto-heal HUD online",
+    "[04:45:13] Full telemetry + auto-heal HUD online",
+    "[04:39:55] Full telemetry + auto-heal HUD online",
+    "[04:37:27] Full telemetry + auto-heal HUD online",
+    "[04:02:10] Full telemetry + auto-heal HUD online",
+    "[04:00:45] Full telemetry + auto-heal HUD online",
+    "[03:55:07] Full telemetry + auto-heal HUD online",
+    "[03:52:38] Full telemetry + auto-heal HUD online",
+    "[03:51:13] Full telemetry + auto-heal HUD online"
+  ]
+}

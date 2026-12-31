@@ -1,0 +1,28 @@
+name: Sovereign Build & AST/WAL Audit
+
+on:
+  push:
+    branches: ["release/**"]
+  pull_request:
+    branches: ["main", "release/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ast-and-schema-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Python AST & SQLite Schema Integrity
+        run: |
+          python3 - << 'PY'
+          import ast, pathlib
+          for f in pathlib.Path("mcp-servers").glob("*.py"):
+              ast.parse(f.read_text(encoding="utf-8"))
+              print("AST OK:", f.name)
+          PY

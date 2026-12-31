@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/scripts/deploy_powerhouse_platform.sh

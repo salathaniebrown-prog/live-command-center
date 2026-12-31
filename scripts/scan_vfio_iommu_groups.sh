@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/scripts/scan_vfio_iommu_groups.sh

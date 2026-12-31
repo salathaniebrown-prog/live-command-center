@@ -1,0 +1,42 @@
+name: ASTRA Core3D CI & Chaos Regression
+
+on:
+  push:
+    branches: [ main, master ]
+    paths: [ 'core3d/**', '.github/workflows/astra-core3d-ci.yml' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  validate-and-chaos-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax & Schema Alignment Check
+        run: |
+          python3 -m py_compile core3d/astra_shm_schema.py core3d/astra_ingress_8088.py core3d/astra_chaos_bench.py
+          bash -n core3d/astra_rt_bootstrap.sh
+          bash -n core3d/launch_core3d_cockpit.sh
+          test -s core3d/index.html
+
+      - name: Start :8088 Lock-Free Ingress Daemon & Run Chaos Benchmark
+        run: |
+          cp core3d/astra_shm_schema.py core3d/astra_ingress_8088.py core3d/astra_chaos_bench.py "$HOME/"
+          PYTHONPATH="$PWD:$HOME" python3 "$HOME/astra_ingress_8088.py" &
+          PID=$!
+          for i in $(seq 1 20); do python3 -c "import socket; s=socket.socket(); s.settimeout(0.2); exit(0 if s.connect_ex(('127.0.0.1',8088))==0 else 1)" 2>/dev/null && break; sleep 0.25; done
+          PYTHONPATH="$PWD:$HOME" python3 "$HOME/astra_chaos_bench.py" --burst 150 --starve-sec 0 --ci
+          kill $PID || true
+
+      - name: Upload Core3D Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astra-core3d-bundle
+          path: core3d/

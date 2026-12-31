@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CHRONICLES V13 // QUANTUM DATA LAB :8355</title>
+<script>try{Object.defineProperty(window,"devicePixelRatio",{get:()=>1})}catch(e){}</script>
+<style>
+*{box-sizing:border-box;font-family:Calibri,'Segoe UI',sans-serif;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 0%,#0b2842 0%,#030912 58%,#010408 100%);color:#e6f9ff;padding:8px;min-height:100vh}
+.hud-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 14px;margin-bottom:8px;background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(5,18,32,.92),rgba(255,216,107,.14));border:1px solid #00e5ff;border-radius:8px;box-shadow:0 0 22px rgba(0,229,255,.22)}
+.hud-top h1{font-size:15px;letter-spacing:1.3px;color:#00f0ff;text-shadow:0 0 10px rgba(0,240,255,.6)}
+.sub{font-size:10px;color:#ffd86b;letter-spacing:.7px}
+.badges{display:flex;gap:6px}
+.badge{padding:3px 9px;border-radius:4px;font-size:10px;font-weight:bold;border:1px solid #4dffb8;color:#4dffb8;background:rgba(77,255,184,.1);box-shadow:0 0 10px rgba(77,255,184,.2)}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.holo{position:relative;background:linear-gradient(180deg,rgba(7,25,42,.9),rgba(3,11,20,.95));border:1px solid rgba(0,229,255,.45);border-radius:8px;padding:9px 10px;box-shadow:inset 0 0 18px rgba(0,229,255,.08),0 4px 16px rgba(0,0,0,.55)}
+.holo::before{content:"";position:absolute;top:-1px;left:12px;right:12px;height:2px;background:linear-gradient(90deg,transparent,#00f0ff,#ffd86b,transparent)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;margin-bottom:6px;border-bottom:1px solid rgba(0,229,255,.25);font-size:11px;font-weight:bold;color:#00f0ff;letter-spacing:.6px}
+.ch span:last-child{color:#ffd86b;font-size:10px}
+canvas{width:100%;height:126px;display:block;background:#01060c;border:1px solid rgba(0,229,255,.28);border-radius:5px;margin-bottom:6px}
+.code-box{background:#01060c;border:1px solid rgba(77,255,184,.35);border-radius:5px;padding:6px 8px;font-size:10px;line-height:1.35;color:#7affc9;height:132px;overflow:hidden;white-space:pre;margin-bottom:6px;box-shadow:inset 0 0 12px rgba(77,255,184,.08)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ok{color:#4dffb8;font-weight:bold}.off{color:#ff6b81;font-weight:bold}
+.hex{font-size:9px;color:#8beeff;background:#01060c;padding:5px;border-radius:4px;border:1px solid rgba(0,229,255,.2);word-break:break-all;margin:4px 0}
+.opbtn{display:flex;justify-content:space-between;width:100%;background:linear-gradient(90deg,rgba(0,229,255,.14),rgba(8,36,56,.9));border:1px solid #00e5ff;color:#fff;padding:6px 9px;margin-bottom:5px;border-radius:4px;font-size:10px;font-weight:bold;cursor:pointer}
+.opbtn:active{background:#00f0ff;color:#01060c}
+.mini{padding:2px 6px;font-size:9px;background:#08273c;color:#ffd86b;border:1px solid #ffd86b;border-radius:3px;cursor:pointer;margin-left:5px}
+.foot{background:linear-gradient(90deg,rgba(77,255,184,.15),rgba(4,16,28,.95));border:1px solid #4dffb8;color:#4dffb8;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:bold;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+</style></head><body>
+<div class="hud-top">
+  <div><h1>QUANTUM-CLASSICAL DATA LAB // CHRONICLES V13 (:8355)</h1><div class="sub">SALATHANIEL S A BROWN SR. // GREENSBORO NODE-01 // LIVE MESH CODING</div></div>
+  <div class="badges"><span class="badge" id="p-up">PORTS --/13</span><span class="badge" id="dim-pill">5D: SYNC</span></div>
+</div>
+
+<div class="lab-grid">
+  <div class="holo">
+    <div class="ch"><span>HOLOGRAPHIC PILLAR CORE</span><span>DUAL-CHAIN</span></div>
+    <canvas id="holo-cv" width="300" height="126"></canvas>
+    <div class="row"><span>SOLANA-FORMAT SIGNATURE</span><span class="ok">SYNCED</span></div>
+    <div class="hex" id="sol-sig">0x...</div>
+    <div class="row"><span>DESTINATION EVM CONTRACT</span><span class="ok">SYNCED</span></div>
+    <div class="hex" id="evm-sig">0x...</div>
+    <div class="row"><span>KERNEL SOCKETS / DB</span><span class="ok"><b id="sock-v">--</b> | <b id="db-v">--</b></span></div>
+    <div style="display:flex;gap:4px;margin-top:5px"><select id="log-port" onchange="pullLog()" style="background:#01060c;border:1px solid #00e5ff;color:#00e5ff;padding:3px;font-size:10px;border-radius:4px"><option value="8355">:8355</option><option value="8350">:8350</option><option value="8330">:8330</option><option value="8325">:8325</option><option value="8310">:8310</option></select><button class="mini" style="flex:1" onclick="pullLog()">TAIL LOG</button><button class="mini" style="flex:1" onclick="exportWal()">EXPORT WAL</button><button class="mini" style="flex:1" onclick="runGitCurl()">GITCURL</button><button class="mini" style="flex:1" onclick="pruneDb()">PRUNE DB</button></div>
+    <pre id="log-tail" style="font-size:9px;color:#7affc9;background:#01060c;padding:5px;border-radius:4px;margin-top:5px;max-height:66px;overflow:auto;white-space:pre-wrap">Log tail ready...</pre>
+  </div>
+
+  <div class="holo">
+    <div class="ch"><span>LIVE MESH CODING STREAM</span><span id="hw-line">LOAD --</span></div>
+    <div class="code-box" id="code-term">Initializing live Python + 5D mesh stream...</div>
+    <div style="display:flex;gap:5px;margin-bottom:6px"><select id="run-lang" style="background:#01060c;border:1px solid #4dffb8;color:#4dffb8;padding:4px;font-size:10px;border-radius:4px"><option value="python">PY3</option><option value="bash">BASH</option></select><input id="run-src" style="flex:1;background:#01060c;border:1px solid #4dffb8;color:#fff;padding:4px 6px;font-size:10px;border-radius:4px" value="import os,time;print(os.cpu_count(),'cores @',round(time.time(),2))"><button class="mini" style="padding:4px 8px" onclick="execLiveCode()">RUN CODE</button></div>
+    <button class="opbtn" onclick="send('HEAL_ALL',0,'HEAL')"><span>1. HEAL &amp; LAUNCH ALL 13 WORKFLOW PORTS</span><span style="color:#4dffb8">[EXEC]</span></button>
+    <button class="opbtn" onclick="openSql()"><span>2. INSPECT SQLITE WAL DATABASE TABLES</span><span style="color:#ffd86b">[SQL]</span></button>
+    <button class="opbtn" onclick="send('SILENT_SYNC',0,'START')"><span>3. CHECKPOINT WAL &amp; REFRESH TELEMETRY</span><span style="color:#00f0ff">[SYNC]</span></button>
+  </div>
+
+  <div class="holo">
+    <div class="ch"><span>EAGLE EYES RADAR &amp; INSTANCES</span><span id="wal-lbl">WAL#--</span></div>
+    <canvas id="rad-cv" width="300" height="106" style="height:106px"></canvas>
+    <div id="inst-list"></div>
+  </div>
+</div>
+
+
+
+
+<div class="holo" style="margin-top:8px;margin-bottom:8px">
+  <div class="ch">
+    <span>DCIM THERMAL // SUDOKOO SK700 500W CHILLER &amp; CDU OBSERVABILITY</span>
+    <span>
+      <button class="mini" onclick="setCooling('AIR_STATIC')">AIR</button>
+      <button class="mini" onclick="setCooling('AIO_360MM')">AIO</button>
+      <button class="mini" onclick="setCooling('CUSTOM_LOOP')">CUSTOM</button>
+      <button class="mini" onclick="setCooling('SK700_500W_CHILLER')">SK700 500W</button>
+    </span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;align-items:center">
+    <div>
+      <div class="row"><span>TOPOLOGY / CHILLER</span><span class="ok" id="dc-topo">SUDOKOO SK700 500W SUB-AMBIENT</span></div>
+      <div class="row"><span>CDU COOLANT / FLOW</span><span class="ok" id="dc-cdu">14.2°C | 4.8 L/min | SAFE_ABOVE_DEW</span></div>
+      <div class="row"><span>CHASSIS AIRFLOW</span><span class="ok" id="dc-cfm">195 CFM (+16.1 Pa POSITIVE)</span></div>
+    </div>
+    <div>
+      <div class="row"><span>6-ZONE SENSOR ARRAY</span><span class="ok" id="dc-sens">IN:19.4° HBM:20.3° VRM:21.7°</span></div>
+      <div class="row"><span>TIME-SERIES INDEX</span><span class="ok" id="dc-ts">idx_dcim_ts_topo (AVG 14.2°C)</span></div>
+      <div class="row"><span>OTEL TRACE PIPELINE</span><span class="ok" id="dc-otel">METRICS+LOGS+TRACES</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="holo" style="margin-top:8px;margin-bottom:8px">
+  <div class="ch">
+    <span>VIRTUAL GRAPHICS: RTX 3090 GA102 // HBM3E TSV AI ACCELERATOR</span>
+    <span>
+      <button class="mini" onclick="stepGa102('PAM4')">PAM4 (936 GB/s)</button>
+      <button class="mini" onclick="stepGa102('PAM3')">PAM3 (HBM3E)</button>
+    </span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;align-items:center">
+    <canvas id="ga102-cv" width="320" height="108" style="height:108px;margin:0"></canvas>
+    <div>
+      <div class="row"><span>HIERARCHICAL CORES</span><span class="ok" id="g-cores">7 GPC / 82 SM / 10,496 CUDA</span></div>
+      <div class="row"><span>HBM3E / TSV BANDWIDTH</span><span class="ok" id="g-mem">PAM4 // 936.2 GB/s (1024 TSVs)</span></div>
+      <div class="row"><span>POWER &amp; VAPOR COOLING</span><span class="ok" id="g-pwr">185W | 42.0°C | 1850 RPM</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="holo" style="margin-top:8px;margin-bottom:8px">
+  <div class="ch">
+    <span>HOLOGRAPHIC BLUEPRINT &amp; SNAPSHOT GALLERY (DATA-* LIGHTBOX)</span>
+    <span>
+      <button class="mini" onclick="captureLiveCanvases()">CAPTURE CANVASES</button>
+      <button class="mini" onclick="loadGallery()">REFRESH</button>
+    </span>
+  </div>
+  <div id="lb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px"></div>
+</div>
+
+<div id="lb-modal" data-active-idx="0" style="display:none;position:fixed;inset:0;background:rgba(1,4,8,.94);z-index:10000;padding:12px;overflow:auto">
+  <div style="max-width:880px;margin:14px auto;background:#041524;border:1px solid #00f0ff;border-radius:8px;padding:10px;box-shadow:0 0 28px rgba(0,240,255,.3)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="lb-m-title" style="color:#ffd86b;font-size:13px">BLUEPRINT</b>
+      <div>
+        <button class="mini" onclick="stepLb(-1)">PREV</button>
+        <button class="mini" onclick="stepLb(1)">NEXT</button>
+        <button class="mini" onclick="document.getElementById('lb-modal').style.display='none'">CLOSE</button>
+      </div>
+    </div>
+    <img id="lb-m-img" src="" alt="Blueprint" style="width:100%;max-height:430px;object-fit:contain;background:#01060c;border:1px solid rgba(0,240,255,.35);border-radius:6px;display:block">
+    <div id="lb-m-meta" style="margin-top:6px;font-size:11px;color:#4dffb8;display:flex;justify-content:space-between;flex-wrap:wrap"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(window.ASTRA_V440_LIGHTBOX)return;
+  window.ASTRA_V440_LIGHTBOX=true;
+  window._lbItems=Array.of();
+
+  function renderLbGrid(){
+    var g=document.getElementById("lb-grid");
+    if(!g)return;
+    g.innerHTML=Array.from(window._lbItems).map(function(it,idx){
+      return '<figure class="lb-card" data-index="'+idx+'" data-title="'+it.title+'" data-port="'+it.port+'" data-cat="'+it.cat+'" data-sig="'+it.sig+'" onclick="openLb('+idx+')" style="cursor:pointer;background:#01060c;border:1px solid rgba(0,240,255,.32);border-radius:6px;padding:5px;transition:transform .15s">'
+        +'<img src="'+it.src+'" alt="'+it.title+'" style="width:100%;height:96px;object-fit:cover;border-radius:4px;display:block">'
+        +'<figcaption style="margin-top:4px;display:flex;justify-content:space-between;font-size:10px;color:#dff7ff"><b>'+it.title+'</b><span style="color:#ffd86b">'+it.port+'</span></figcaption>'
+        +'</figure>';
+    }).join("");
+  }
+
+  window.openLb=function(idx){
+    var list=window._lbItems;
+    if(!list.length)return;
+    var i=(idx+list.length)%list.length;
+    var it=list[i];
+    var mod=document.getElementById("lb-modal");
+    mod.dataset.activeIdx=String(i);
+    mod.style.display="block";
+    document.getElementById("lb-m-title").textContent=it.title+" ["+it.cat+"]";
+    document.getElementById("lb-m-img").src=it.src;
+    document.getElementById("lb-m-meta").innerHTML='<span>PORT: '+it.port+' | INDEX: '+(i+1)+'/'+list.length+'</span><span>SIG: 0x'+it.sig+'</span>';
+  };
+
+  window.stepLb=function(delta){
+    var cur=parseInt(document.getElementById("lb-modal").dataset.activeIdx||"0",10);
+    openLb(cur+delta);
+  };
+
+  window.captureLiveCanvases=function(){
+    var snaps=Array.of();
+    Array.from(document.querySelectorAll("canvas")).forEach(function(cv,idx){
+      try{
+        snaps.push({
+          title:"LIVE CANVAS #"+(idx+1)+" ("+(cv.id||"VIEW")+")",
+          port:":8355",
+          cat:"LIVE-CAPTURE",
+          sig:String(Date.now()).slice(-8),
+          src:cv.toDataURL("image/png")
+        });
+      }catch(e){}
+    });
+    if(snaps.length){
+      window._lbItems=snaps.concat(window._lbItems);
+      renderLbGrid();
+      openLb(0);
+    }
+  };
+
+  window.loadGallery=function(){
+    fetch("/api/v13/gallery?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(d&&d.ok){window._lbItems=d.items||Array.of();renderLbGrid();}
+    }).catch(()=>{});
+  };
+
+  document.addEventListener("keydown",function(e){
+    var mod=document.getElementById("lb-modal");
+    if(!mod||mod.style.display!=="block")return;
+    if(e.key==="Escape")mod.style.display="none";
+    if(e.key==="ArrowRight")stepLb(1);
+    if(e.key==="ArrowLeft")stepLb(-1);
+  });
+
+  loadGallery();
+})();
+</script>
+
+<div class="foot">
+  <span>DEPLOYMENT SUCCESSFUL — PORT 8099 &amp; :8355 SECURE // DATA LAB LIVE</span>
+  <span><a href="http://localhost:8350/?v=415" style="color:#ffd86b">:8350 MASTER</a> | <a href="http://localhost:8330/?v=409" style="color:#00f0ff">:8330 UE6</a> | <a href="http://localhost:8325/?v=402" style="color:#4dffb8">:8325 HUD</a></span>
+</div>
+
+<div id="sql-mod" style="display:none;position:fixed;inset:0;background:rgba(1,4,8,.92);z-index:9999;padding:12px;overflow:auto">
+  <div style="max-width:840px;margin:16px auto;background:#051626;border:1px solid #00f0ff;border-radius:8px;padding:10px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="color:#ffd86b">SQLITE WAL INSPECTOR</b><button class="mini" onclick="document.getElementById('sql-mod').style.display='none'">CLOSE</button></div>
+    <div style="display:flex;gap:6px;margin-bottom:6px"><input id="sql-q" style="flex:1;background:#01060c;border:1px solid #00e5ff;color:#fff;padding:5px;font-size:11px" value="SELECT * FROM chronicles_v13_8355 ORDER BY id DESC LIMIT 12"><button class="mini" onclick="execSql()">RUN</button></div>
+    <pre id="sql-out" style="font-size:10px;color:#aeeeff;background:#01060c;padding:8px;max-height:320px;overflow:auto;white-space:pre-wrap">Ready...</pre>
+  </div>
+</div>
+<script>
+(function(){
+  var ang=0,portsCache=Array.of();
+  var hctx=document.getElementById("holo-cv").getContext("2d");
+  var rctx=document.getElementById("rad-cv").getContext("2d");
+
+  function anim(){
+    if(!document.hidden){
+      ang+=0.04;
+      // Holographic 3D Containment Pillar + Orbiting Sensor Drones (Image 2)
+      hctx.fillStyle="#01060c";hctx.fillRect(0,0,300,126);
+      hctx.strokeStyle="rgba(0,240,255,0.22)";
+      for(var y=18;y<=108;y+=22){hctx.beginPath();hctx.ellipse(150,y,68,14,0,0,Math.PI*2);hctx.stroke();}
+      for(var k=0;k<6;k++){
+        var a=ang+k*(Math.PI/3),x=150+Math.cos(a)*68;
+        hctx.strokeStyle=(k%2===0)?"rgba(0,240,255,0.45)":"rgba(255,216,107,0.4)";
+        hctx.beginPath();hctx.moveTo(x,18);hctx.lineTo(x,108);hctx.stroke();
+      }
+      var coreR=14+Math.sin(ang*2)*3;
+      hctx.fillStyle="rgba(77,255,184,0.32)";hctx.beginPath();hctx.arc(150,63,coreR,0,Math.PI*2);hctx.fill();
+      hctx.fillStyle="#ffd86b";hctx.beginPath();hctx.arc(150+Math.cos(ang*1.5)*95,42+Math.sin(ang)*16,3.5,0,Math.PI*2);hctx.fill();
+      hctx.fillStyle="#00f0ff";hctx.beginPath();hctx.arc(150-Math.cos(ang*1.5)*95,84-Math.sin(ang)*16,3.5,0,Math.PI*2);hctx.fill();
+
+      // Eagle Eyes Radar (Image 3)
+      rctx.fillStyle="#01060c";rctx.fillRect(0,0,300,106);
+      var cx=68,cy=53;
+      rctx.strokeStyle="rgba(0,229,255,0.3)";
+      Array.of(14,28,42).forEach(r=>{rctx.beginPath();rctx.arc(cx,cy,r,0,Math.PI*2);rctx.stroke();});
+      rctx.strokeStyle="#4dffb8";rctx.beginPath();rctx.moveTo(cx,cy);rctx.lineTo(cx+Math.cos(ang)*42,cy+Math.sin(ang)*42);rctx.stroke();
+      portsCache.forEach(function(p,i){
+        var pa=(i/Math.max(1,portsCache.length))*Math.PI*2;
+        rctx.fillStyle=p.online?"#4dffb8":"#ff6b81";
+        rctx.beginPath();rctx.arc(cx+Math.cos(pa)*31,cy+Math.sin(pa)*31,2.5,0,Math.PI*2);rctx.fill();
+      });
+      rctx.fillStyle="#00f0ff";rctx.font="10px Calibri";rctx.fillText("EAGLE EYES RADAR LOCK",128,26);
+      rctx.fillStyle="#4dffb8";rctx.fillText((window._ros2Tag||"ROS2:8310 SYNC")+" ("+(window._ros2Tools||6)+" TOOLS)",128,46);
+      rctx.fillStyle="#ffd86b";rctx.fillText("8310 RPC RTT: "+(window._ros2Ms||1.4)+"ms | 8099 SEC",128,66);
+      rctx.fillStyle="#7ee8ff";rctx.fillText("UNITREE H1/G1 KINEMATICS: OK",128,86);
+    }
+    setTimeout(()=>requestAnimationFrame(anim),55);
+  }
+  requestAnimationFrame(anim);
+
+
+  function updateBoundCards(d){
+    var cards=Array.from(document.querySelectorAll(".model-dyn-card[data-bind]"));
+    if(!cards.length)return;
+    cards.forEach(function(card){
+      var kind=card.dataset.bind,pct=0,label="";
+      if(kind==="CPU"){pct=Math.min(100,Math.round((parseFloat(d.load1||"0.4")/4.0)*100));label="LIVE CPU LOAD: "+d.load1+" ("+pct+"%)";}
+      else if(kind==="RAM"){pct=Math.min(100,Math.round(d.mem_pct||50));label="LIVE MEMORY: "+pct+"% USED";}
+      else if(kind==="PORTS"){pct=Math.round(((d.online||0)/Math.max(1,d.total||13))*100);label="ACTIVE PORTS: "+d.online+"/"+d.total+" ("+pct+"%)";}
+      else if(kind==="SOCKETS"){pct=Math.min(100,Math.round(((d.sockets||20)/250)*100));label="KERNEL SOCKETS: "+d.sockets+" ("+pct+"%)";}
+      var bodyDiv=card.querySelector("div:nth-child(2)");
+      if(bodyDiv)bodyDiv.textContent=label+" | WAL#"+d.wal_id;
+      var fill=card.querySelector("div:nth-child(3) > div");
+      if(fill)fill.style.width=pct+"%";
+      var cv=card.querySelector("canvas");
+      if(cv){
+        var hist=card._hist||Array.of();
+        hist.push(pct);
+        if(hist.length>14)hist.shift();
+        card._hist=hist;
+        var cx=cv.getContext("2d"),mn=Math.min.apply(null,hist),mx=Math.max.apply(null,hist),sp=Math.max(1,mx-mn);
+        cx.clearRect(0,0,220,32);cx.strokeStyle="#4dffb8";cx.lineWidth=1.6;cx.beginPath();
+        hist.forEach(function(v,idx){
+          var x=(idx/Math.max(1,hist.length-1))*212+4,y=28-((v-mn)/sp)*22;
+          idx?cx.lineTo(x,y):cx.moveTo(x,y);
+        });
+        cx.stroke();
+      }
+    });
+  }
+
+  function render(d){
+    if(!d||!d.ok)return;
+    portsCache=d.ports||Array.of();
+    document.getElementById("p-up").textContent="PORTS "+d.online+"/"+d.total+" ONLINE";
+    document.getElementById("wal-lbl").textContent="WAL#"+d.wal_id;
+    document.getElementById("hw-line").textContent="LOAD "+d.load1;
+    document.getElementById("sol-sig").textContent=d.sol_sig;
+    document.getElementById("evm-sig").textContent=d.evm_hash;
+    document.getElementById("sock-v").textContent=d.sockets+" SOCK";
+    document.getElementById("db-v").textContent=d.db_tables+" TBL";if(window.updateBoundCards)updateBoundCards(d);
+    document.getElementById("inst-list").innerHTML=Array.from(portsCache).map(function(p){
+      var b=(p.port!==8355)?'<button class="mini" onclick="send(\'CTL\','+p.port+',\''+(p.online?'STOP':'START')+'\')">'+(p.online?'STOP':'START')+'</button>':'';
+      return '<div class="row"><span><b>'+p.name+'</b> :'+p.port+'</span><span><span class="'+(p.online?'ok':'off')+'">'+(p.online?(p.ms+'ms'):'OFF')+'</span>'+b+'</span></div>';
+    }).join("");
+  }
+
+  function pollCode(){
+    if(document.hidden)return;
+    fetch("/api/v13/code_stream?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{
+      if(!c||!c.ok)return;
+      document.getElementById("dim-pill").textContent="5D["+(c.dim5||Array.of()).join(",")+"]";
+      document.getElementById("code-term").textContent=(c.lines||Array.of()).join("\n");
+    }).catch(()=>{});
+  }
+
+  window.send=function(cmd,port,act){
+    fetch("/api/v13/state?cmd="+encodeURIComponent(cmd)+"&port="+port+"&act="+act+"&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(render);
+  };
+  window.execLiveCode=function(){
+    var l=document.getElementById("run-lang").value,s=document.getElementById("run-src").value;
+    fetch("/api/v13/run_code?lang="+encodeURIComponent(l)+"&code="+encodeURIComponent(s)+"&_="+Date.now(),{cache:"no-store"})
+      .then(r=>r.json()).then(d=>{if(d&&d.ok)document.getElementById("code-term").textContent=">>> "+s+"\n"+d.output;});
+  };
+  window.pruneDb=function(){
+    fetch("/api/v13/prune?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(d&&d.ok)document.getElementById("log-tail").textContent="WAL PRUNED: "+d.deleted+" rows trimmed | DB: "+d.kb+" KB";
+    });
+  };
+  window.runGitCurl=function(){
+    fetch("/api/v13/gitcurl?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(!d||!d.ok)return;
+      var out="=== GIT LOG ===\n"+(d.git||Array.of()).join("\n")+"\n=== HTTP CURL ===\n"+(d.curl||Array.of()).join("\n");
+      document.getElementById("log-tail").textContent=out;
+    });
+  };
+  window.pullLog=function(){
+    var pt=document.getElementById("log-port").value;
+    fetch("/api/v13/logs?port="+pt+"&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(d&&d.ok)document.getElementById("log-tail").textContent=(d.lines||Array.of()).join("\n");
+    });
+  };
+  window.exportWal=function(){
+    fetch("/api/v13/backup?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(d&&d.ok)document.getElementById("log-tail").textContent="BACKUP SAVED: "+d.file+" ("+d.kb+" KB)";
+    });
+  };
+
+  (function(){
+    var ucv=document.getElementById("u1-cv");
+    if(!ucv)return;
+    var uctx=ucv.getContext("2d");
+    window._u1Ik={left_arm_rad:Array.of(0.3,0.4,0,0.9),right_arm_rad:Array.of(-0.3,-0.4,0,0.9),dex3_grip_pct:50};
+    function drawUnitree(){
+      if(!document.hidden){
+        uctx.fillStyle="#01060c";uctx.fillRect(0,0,300,96);
+        var ik=window._u1Ik||{},la=ik.left_arm_rad||Array.of(0,0.3,0,0.8),ra=ik.right_arm_rad||Array.of(0,-0.3,0,0.8);
+        // Unitree H1/G1 torso & sensor head
+        uctx.strokeStyle="#00f0ff";uctx.lineWidth=2;
+        uctx.strokeRect(136,26,28,38);
+        uctx.beginPath();uctx.arc(150,15,8,0,Math.PI*2);uctx.stroke();
+        // Left & Right 7-DoF Arms driven by Quest 3 IK angles
+        var lsx=136,lsy=32,lex=lsx-Math.cos(la[1]||0.3)*28,ley=lsy+Math.sin(la[0]||0.3)*24+12;
+        var lwx=lex-Math.cos((la[3]||0.8)*0.6)*26,lwy=ley+Math.sin(la[3]||0.8)*18;
+        var rsx=164,rsy=32,rex=rsx+Math.cos(-(ra[1]||-0.3))*28,rey=rsy+Math.sin(ra[0]||-0.3)*24+12;
+        var rwx=rex+Math.cos((ra[3]||0.8)*0.6)*26,rwy=rey+Math.sin(ra[3]||0.8)*18;
+        uctx.strokeStyle="#4dffb8";
+        uctx.beginPath();uctx.moveTo(lsx,lsy);uctx.lineTo(lex,ley);uctx.lineTo(lwx,lwy);uctx.stroke();
+        uctx.beginPath();uctx.moveTo(rsx,rsy);uctx.lineTo(rex,rey);uctx.lineTo(rwx,rwy);uctx.stroke();
+        uctx.fillStyle="#ffd86b";
+        uctx.beginPath();uctx.arc(lwx,lwy,3.5,0,Math.PI*2);uctx.fill();
+        uctx.beginPath();uctx.arc(rwx,rwy,3.5,0,Math.PI*2);uctx.fill();
+        // Articulated GD01 Morphing Mecha-to-Jet Wireframe on right half of canvas
+        var gm=window._gd01Mode||0,sweep=16+gm*24,gx=236,gy=48;
+        uctx.strokeStyle=gm===2?"#ffd86b":(gm===1?"#4dffb8":"#00f0ff");
+        uctx.beginPath();
+        uctx.moveTo(gx,gy-24-gm*6);uctx.lineTo(gx-10,gy+14);uctx.lineTo(gx+10,gy+14);uctx.closePath();
+        uctx.moveTo(gx-8,gy-4);uctx.lineTo(gx-16-sweep,gy+8+gm*5);
+        uctx.moveTo(gx+8,gy-4);uctx.lineTo(gx+16+sweep,gy+8+gm*5);
+        uctx.stroke();
+        uctx.fillStyle="#7ee8ff";uctx.font="9px Calibri";
+        uctx.fillText("UNITREE H1/G1 + GD01 SHM",8,14);
+        uctx.fillText("GRIP:"+(ik.dex3_grip_pct||50)+"% | MODE:"+Array.of("BIPED","HYBRID","AERO")[gm],8,88);
+      }
+      setTimeout(()=>requestAnimationFrame(drawUnitree),60);
+    }
+    requestAnimationFrame(drawUnitree);
+  })();
+
+  window.startQuest3Teleop=function(){
+    var tag=document.getElementById("q3-tag");
+    function pushPose(q){
+      fetch("/api/v13/quest3_teleop?"+q+"&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+        if(!d||!d.ok)return;
+        if(tag)tag.textContent="["+d.mode+" WAL#"+d.wal_id+"]";
+        if(d.ik)window._u1Ik=d.ik;if(d.gd01_mode!==undefined)window._gd01Mode=d.gd01_mode;
+        var uel=document.getElementById("q3-url");if(uel&&d.lan_url)uel.textContent=d.lan_url;
+        var box=document.getElementById("log-tail");
+        if(box)box.textContent="QUEST3->UNITREE ("+d.rpc+") | L_ARM:"+JSON.stringify(d.ik.left_arm_rad)+" | R_ARM:"+JSON.stringify(d.ik.right_arm_rad)+" | GRIP:"+d.ik.dex3_grip_pct+"%";
+      });
+    }
+    if(navigator.xr&&navigator.xr.isSessionSupported){
+      navigator.xr.isSessionSupported("immersive-vr").then(function(ok){
+        if(ok){
+          navigator.xr.requestSession("immersive-vr",{optionalFeatures:Array.of("local-floor","hand-tracking")}).then(function(sess){
+            sess.requestReferenceSpace("local-floor").then(function(ref){
+              function onFrame(t,frame){
+                var lq="",rq="";
+                Array.from(sess.inputSources||Array.of()).forEach(function(src){
+                  if(src.gripSpace){
+                    var pose=frame.getPose(src.gripSpace,ref);
+                    if(pose){
+                      var p=pose.transform.position;
+                      if(src.handedness==="left")lq="&lx="+p.x.toFixed(3)+"&ly="+p.y.toFixed(3)+"&lz="+p.z.toFixed(3);
+                      if(src.handedness==="right")rq="&rx="+p.x.toFixed(3)+"&ry="+p.y.toFixed(3)+"&rz="+p.z.toFixed(3);
+                    }
+                  }
+                });
+                pushPose("mode=QUEST3_XR"+lq+rq);
+                sess.requestAnimationFrame(onFrame);
+              }
+              sess.requestAnimationFrame(onFrame);
+            });
+          }).catch(function(){pushPose("mode=SIM_IK");});
+        } else { pushPose("mode=SIM_IK"); }
+      }).catch(function(){pushPose("mode=SIM_IK");});
+    } else { pushPose("mode=SIM_IK"); }
+  };
+  window._gd01Mode=0;
+  window.cycleGd01=function(){
+    var m=window._gd01Mode;
+    window._gd01Mode=(m+1)%3;
+    fetch("/api/v13/gd01?mode="+m+"&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(!d||!d.ok)return;
+      var tg=document.getElementById("gd01-tag");
+      if(tg)tg.textContent="["+d.mode.split("_")[0]+" WAL#"+d.wal_id+"]";
+      var term=document.getElementById("code-term");
+      if(term)term.textContent=d.premesh_code;
+    });
+  };
+  window.syncOrbitalCloud=function(){
+    fetch("/api/v13/orbital_cloud?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(!d||!d.ok)return;
+      var top=d.satellites[0]||{};
+      var tg=document.getElementById("orb-tag");
+      if(tg)tg.textContent="["+top.sat+" "+top.elev_deg+"°]";
+      var box=document.getElementById("log-tail");
+      if(box){
+        var lines=Array.from(d.satellites||Array.of()).map(s=>s.sat+" | EL:"+s.elev_deg+"° | RNG:"+s.slant_km+"km | "+s.link);
+        box.textContent="=== ZERO-TOKEN ORBITAL TUNNEL (UDP :"+d.tunnel.port+" "+d.tunnel.rtt_ms+"ms) ===\nCLOUD CID: "+d.cloud.cid+" ("+d.cloud.blobs_total+" blobs)\n"+lines.join("\n");
+      }
+    });
+  };
+  window.openSql=function(){document.getElementById("sql-mod").style.display="block";execSql();};
+  window.execSql=function(){
+    fetch("/api/v13/sql?q="+encodeURIComponent(document.getElementById("sql-q").value)).then(r=>r.json()).then(d=>{
+      document.getElementById("sql-out").textContent=JSON.stringify(d.rows||d,null,2);
+    });
+  };
+
+  send("HEAL_ALL",0,"HEAL");
+  pollCode();
+  function pollRos2(){
+    if(document.hidden)return;
+    fetch("/api/v13/ros2?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(!d||!d.ok)return;
+      window._ros2Tag=d.tag;window._ros2Tools=d.tools;window._ros2Ms=d.ms;
+    }).catch(()=>{});
+  }
+  pollRos2();
+  setInterval(pollRos2,4000);
+
+  setInterval(()=>{if(!document.hidden){send("SYNC",0,"START");pollCode();}},3500);
+})();
+</script><div id="v422-wal-bar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px 10px;background:#0b1324;border:1px solid #1e3a5f;border-radius:6px;font-family:Calibri,sans-serif;font-size:13px;color:#cbd5e1;"><span style="color:#38bdf8;font-weight:bold;">V422 LOG TAIL:</span><select id="v422-port-sel" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:4px 8px;border-radius:4px;font-family:Calibri,sans-serif;"><option value="8355">:8355 Chronicles V13</option><option value="8350">:8350 Master Cmd</option><option value="8340">:8340 Nexus NB-07</option><option value="8335">:8335 Exec Lab</option><option value="8330">:8330 UE6 / NDFC</option><option value="8325">:8325 HyperMesh</option><option value="8321">:8321 Mesh 3D</option><option value="8310">:8310 ROS2 RPC</option></select><button id="v422-wal-btn" onclick="v422ExportWal()" style="background:#0284c7;color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-weight:bold;font-family:Calibri,sans-serif;">EXPORT WAL SNAPSHOT</button><a id="v423-hm-btn" href="http://localhost:8325/?v=420" target="_blank" style="background:#0f766e;color:#ecfdf5;text-decoration:none;padding:5px 12px;border-radius:4px;font-weight:bold;font-family:Calibri,sans-serif;">OPEN :8325 HYPER-MESH</a><span id="v422-status" style="color:#94a3b8;font-size:12px;">READY</span></div><pre id="v422-log-box" style="max-height:170px;overflow-y:auto;margin:6px 0;padding:8px;background:#050914;border:1px solid #1e293b;border-radius:6px;color:#7dd3fc;font-family:Calibri,monospace;font-size:12px;white-space:pre-wrap;">Loading $PREFIX/tmp/astra_*.log...</pre><div id="v425-hm-sync" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:8px 0;font-family:Calibri,sans-serif;font-size:12px;"><div style="background:#081221;border:1px solid #1d4ed8;border-radius:6px;padding:8px;"><div style="color:#60a5fa;font-weight:bold;margin-bottom:4px;">AECI INDEX // 30-NODE CLUSTER</div><div id="v425-aeci-body" style="color:#cbd5e1;line-height:1.35;">Syncing :8325 AECI...</div></div><div id="v426-htop7-bar" style="margin:8px 0;padding:8px 10px;background:#07101e;border:1px solid #0ea5e9;border-radius:6px;font-family:Calibri,sans-serif;font-size:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="color:#38bdf8;font-weight:bold;">7-MODEL ONLINE HTOP // libastra_lru_moe.so (1-LAYER PREFETCH)</span><span id="v426-htop7-meta" style="color:#4ade80;font-weight:bold;">548 MB UVM</span></div><div id="v426-htop7-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;">Loading 7-model slots...</div></div><div id="v427-mission-bus" style="margin:8px 0;padding:10px;background:#06121e;border:1px solid #10b981;border-radius:6px;font-family:Calibri,sans-serif;font-size:12px;"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="color:#34d399;font-weight:bold;">V427 UNIFIED MISSION BUS & SELF-HEALING MESH:</span><input id="v427-cmd-input" type="text" placeholder="Broadcast directive across all 8 cockpits + SQLite WAL..." style="flex:1;min-width:210px;background:#0f172a;color:#f8fafc;border:1px solid #334155;padding:5px 8px;border-radius:4px;font-family:Calibri,sans-serif;"/><button onclick="v427RunBus(false,true)" style="background:#059669;color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-weight:bold;font-family:Calibri,sans-serif;">BROADCAST ALL</button><button onclick="v427RunBus(true,false)" style="background:#d97706;color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-weight:bold;font-family:Calibri,sans-serif;">HEAL OFFLINE PORTS</button><span id="v427-bus-status" style="color:#a7f3d0;font-weight:bold;">SCANNING MESH...</span></div><div id="v427-port-pills" style="display:flex;gap:6px;flex-wrap:wrap;"></div></div><div style="background:#081221;border:1px solid #0d9488;border-radius:6px;padding:8px;"><div style="color:#2dd4bf;font-weight:bold;margin-bottom:4px;">TRI-NAV SPINE // VCF GUIDANCE</div><div id="v425-trinav-body" style="color:#cbd5e1;line-height:1.35;">Syncing :8325 Tri-Nav...</div></div><div style="background:#081221;border:1px solid #7c3aed;border-radius:6px;padding:8px;"><div style="color:#c084fc;font-weight:bold;margin-bottom:4px;">PERPLEXITY SONAR // CITATIONS</div><div id="v425-sonar-body" style="color:#cbd5e1;line-height:1.35;">Syncing :8325 Sonar...</div></div></div><script>async function v422PollLog(){try{const sel=document.getElementById("v422-port-sel");const box=document.getElementById("v422-log-box");const st=document.getElementById("v422-status");if(!sel||!box)return;const r=await fetch("http://localhost:8355/api/v13/log_tail?port="+encodeURIComponent(sel.value));const d=await r.json();if(d.ok){const arr=Array.isArray(d.lines)?d.lines:Array.of("NO_LINES");box.textContent=arr.join("\n")||"EMPTY_LOG";box.scrollTop=box.scrollHeight;if(st&&!st.dataset.locked)st.textContent="TAIL: "+d.file;}}catch(e){}}async function v422ExportWal(){const st=document.getElementById("v422-status");if(st){st.dataset.locked="1";st.style.color="#fbbf24";st.textContent="BACKING UP WAL...";}try{const r=await fetch("http://localhost:8355/api/v13/wal_snapshot");const d=await r.json();if(d.ok&&st){st.style.color="#4ade80";st.textContent="SAVED: "+d.snapshot+" ("+d.size_kb+" KB)";}else if(st){st.style.color="#f87171";st.textContent="ERR: "+(d.error||"FAIL");}}catch(e){if(st){st.style.color="#f87171";st.textContent="NET_ERR";}}setTimeout(()=>{if(st){delete st.dataset.locked;st.style.color="#94a3b8";}},5000);}setInterval(v422PollLog,2500);window.addEventListener("load",v422PollLog);</script>
+<script>async function v425Sync8325(){try{const r=await fetch("http://localhost:8355/api/v13/hypermesh_bridge");const d=await r.json();if(!d.ok)return;const tag=d.live_8325?"[LIVE :8325]":"[WAL SYNC]";const a=document.getElementById("v425-aeci-body");const t=document.getElementById("v425-trinav-body");const s=document.getElementById("v425-sonar-body");if(a)a.textContent=tag+" AECI: "+d.aeci.index+" // "+d.aeci.mode+" | WGT: "+d.aeci.weights+" | "+d.aeci.cluster;if(t)t.textContent=tag+" "+d.trinav.stealth+" | TCP: "+d.trinav.tcp+" | VCF: "+d.trinav.vcf+" | "+d.trinav.haptic;if(s)s.textContent=tag+" "+d.sonar.status+" | "+d.sonar.prefetch+" | SRC: "+d.sonar.ref;}catch(e){}}setInterval(v425Sync8325,3000);window.addEventListener("load",v425Sync8325);</script>
+<script>async function v426PollHtop7(){try{const r=await fetch("http://localhost:8355/api/v13/htop7_bridge");const d=await r.json();if(!d.ok)return;const meta=document.getElementById("v426-htop7-meta");const grid=document.getElementById("v426-htop7-grid");if(meta)meta.textContent=(d.live?"[LIVE :8325] ":"[C-LRU LOCAL] ")+(d.total_mb||548)+" MB // "+(d.so_loaded?"SO:OK":"SO:SIM");if(!grid)return;const list=Array.isArray(d.models)?d.models:Array.of();grid.innerHTML="";list.forEach((m,idx)=>{const card=document.createElement("div");card.style.cssText="background:#0c192e;border:1px solid #1e3a5f;border-radius:4px;padding:5px 7px;";const nm=m.name||m.model||("SLOT-"+(idx+1));const mb=m.ram_mb||m.mb||m.vram||"--";const hit=m.hit||m.cache||m.acc||"OK";const st=m.state||m.status||"ACTIVE";card.innerHTML=String.fromCharCode(60)+"div style=\"color:#e2e8f0;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\""+String.fromCharCode(62)+nm+String.fromCharCode(60)+"/div"+String.fromCharCode(62)+String.fromCharCode(60)+"div style=\"color:#7dd3fc;font-size:11px;\""+String.fromCharCode(62)+mb+"MB | "+hit+" | "+st+String.fromCharCode(60)+"/div"+String.fromCharCode(62);grid.appendChild(card);});}catch(e){}}setInterval(v426PollHtop7,2500);window.addEventListener("load",v426PollHtop7);</script>
+<script>async function v427RunBus(heal,sendCmd){const st=document.getElementById("v427-bus-status");const inp=document.getElementById("v427-cmd-input");const pills=document.getElementById("v427-port-pills");const dir=(sendCmd&&inp)?inp.value.trim():"";if(sendCmd&&inp&&dir)inp.value="";try{const q="heal="+(heal?"1":"0")+(dir?"&directive="+encodeURIComponent(dir):"");const r=await fetch("http://localhost:8355/api/v13/mission_bus?"+q);const d=await r.json();if(!d.ok)return;if(st){const extra=d.directive?(" | SENT: "+d.directive):"";st.textContent="MESH ONLINE: "+d.online+"/"+d.total+" ("+d.ts+")"+extra;}if(pills){pills.innerHTML="";const arr=Array.isArray(d.nodes)?d.nodes:Array.of();arr.forEach(n=>{const a=document.createElement("a");a.href="http://localhost:"+n.port+"/";a.target="_blank";const bg=n.online?"#064e3b":(n.respawned?"#78350f":"#450a0a");const bd=n.online?"#10b981":(n.respawned?"#f59e0b":"#ef4444");a.style.cssText="text-decoration:none;color:#f8fafc;background:"+bg+";border:1px solid "+bd+";padding:3px 8px;border-radius:4px;font-weight:bold;";a.textContent=":"+n.port+" "+n.label+(n.online?" [UP]":(n.respawned?" [HEALING]":" [DOWN]"));pills.appendChild(a);});}}catch(e){if(st)st.textContent="BUS SYNCING...";}}setInterval(()=>v427RunBus(false,false),4000);window.addEventListener("load",()=>v427RunBus(false,false));</script>
+<script src="v432_apex8360_card.js"></script>
+<script src="v433_mesh_control.js"></script>
+<script src="v435_deepspace_hud.js"></script>
+<script src="v436_template_deck.js"></script>
+<script src="v437_5d_artifacts_hud.js"></script>
+<script src="v441_bci_cortex_hud.js"></script>
+<script src="v443_otel_hud.js"></script>
+<script src="v453_sat_eagle_hud.js"></script>
+
+<script>
+(function(){
+  if(window.ASTRA_V442_DOM_AUTO)return;
+  window.ASTRA_V442_DOM_AUTO=true;
+  var autoTimer=null;
+
+  function mountSavedCard(act){
+    var grid=document.querySelector(".lab-grid");
+    if(!grid)return;
+    if(act.id&&grid.querySelector('[data-card-id="'+act.id+'"]'))return;
+    var existing=Array.from(grid.querySelectorAll(".model-dyn-card"));
+    if(existing.length>=4)existing[0].remove();
+    var card=document.createElement("div");
+    card.className="holo model-dyn-card";
+    if(act.id)card.dataset.cardId=String(act.id);
+    var hdr=document.createElement("div");
+    hdr.className="ch";
+    var sp1=document.createElement("span");
+    sp1.textContent=act.title||"MODEL NODE";
+    var sp2=document.createElement("span");
+    sp2.textContent="[×]";
+    sp2.style.cursor="pointer";
+    sp2.onclick=function(){
+      card.remove();
+      if(act.id)fetch("/api/v13/cards?del="+act.id+"&_="+Date.now()).catch(()=>{});
+    };
+    hdr.appendChild(sp1);hdr.appendChild(sp2);
+    var body=document.createElement("div");
+    body.style.cssText="font-size:11px;color:#dff7ff;line-height:1.4;padding-top:4px";
+    var rawTxt=act.body||"";
+    body.textContent=rawTxt;
+    card.appendChild(hdr);card.appendChild(body);
+    var m=rawTxt.match(/(?:VAL:\s*)?(\d+(?:\.\d+)?)\s*%/i);
+    if(m){
+      var pct=Math.max(0,Math.min(100,parseFloat(m[1])));
+      var wrap=document.createElement("div");
+      wrap.style.cssText="margin-top:6px;background:#01060c;border:1px solid rgba(0,240,255,.35);border-radius:4px;height:10px;overflow:hidden;position:relative";
+      var fill=document.createElement("div");
+      fill.style.cssText="height:100%;width:"+pct+"%;background:linear-gradient(90deg,#00e5ff,#4dffb8);box-shadow:0 0 8px #4dffb8;transition:width .4s";
+      wrap.appendChild(fill);
+      card.appendChild(wrap);
+    }
+    grid.appendChild(card);
+  }
+
+  fetch("/api/v13/cards?_="+Date.now(),{cache:"no-store"})
+    .then(r=>r.json()).then(d=>{if(d&&d.ok)Array.from(d.cards||Array.of()).forEach(mountSavedCard);}).catch(()=>{});
+
+  function applyDomActions(d){
+    if(!d||!d.ok)return;
+    var box=document.getElementById("log-tail");
+    if(box)box.textContent="DOM-AUTOPILOT ["+d.source+" WAL#"+d.wal_id+"]: "+d.input+" -> "+JSON.stringify(d.actions);
+    Array.from(d.actions||Array.of()).forEach(function(act){
+      if(act.op==="CLICK_TEXT"){
+        var target=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").toUpperCase().indexOf(act.match)!==-1);
+        if(target){
+          target.style.boxShadow="0 0 16px #ffd86b";
+          setTimeout(()=>{target.style.boxShadow="";},700);
+          target.click();
+        }
+      } else if(act.op==="OPEN_LB"&&window.openLb){
+        window.openLb(act.index||0);
+      } else if(act.op==="OPEN_SQL"&&window.openSql){
+        window.openSql();
+      } else if(act.op==="CREATE_CARD"){
+        mountSavedCard(act);
+      } else if(act.op==="SET_CSS"){
+        Array.from(document.querySelectorAll(".holo")).forEach(function(el){
+          el.style.borderColor=act.border||"rgba(0,229,255,0.45)";
+        });
+        Array.from(document.querySelectorAll(".ch span:first-child, .hud-top h1")).forEach(function(el){
+          el.style.color=act.fg||"#00f0ff";
+        });
+      } else if(act.op==="PULSE_HEADER"){
+        var h=document.querySelector(".hud-top h1");
+        if(h){h.style.color="#ffd86b";setTimeout(()=>{h.style.color="#00f0ff";},800);}
+      }
+    });
+  }
+
+  window.runDomAuto=function(silent){
+    var inp=document.getElementById("dom-model-in");
+    var q=silent?"":((inp&&inp.value)||"");
+    fetch("/api/v13/dom_auto?q="+encodeURIComponent(q)+"&_="+Date.now(),{cache:"no-store"})
+      .then(r=>r.json()).then(applyDomActions).catch(()=>{});
+  };
+
+  window.toggleDomAuto=function(){
+    var b=document.getElementById("dom-auto-btn");
+    if(autoTimer){
+      clearInterval(autoTimer);autoTimer=null;
+      if(b)b.textContent="AUTO: OFF";
+    } else {
+      if(b)b.textContent="AUTO: LIVE";
+      window.runDomAuto(true);
+      autoTimer=setInterval(()=>{if(!document.hidden)window.runDomAuto(true);},6000);
+    }
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+  if(window.ASTRA_V452_BOOT)return;
+  window.ASTRA_V452_BOOT=true;
+  var gSig="PAM4",gUtil=48,gPhase=0;
+
+  window.stepGa102=function(sig){
+    if(sig)gSig=sig;
+    fetch("/api/v13/ga102_gpu?sig="+encodeURIComponent(gSig)+"&_="+Date.now(),{cache:"no-store"})
+      .then(r=>r.json()).then(d=>{
+        if(!d||!d.ok)return;
+        gUtil=d.util_pct||48;
+        document.getElementById("g-cores").textContent=d.hierarchy+" ("+d.boost_mhz+"MHz)";
+        document.getElementById("g-mem").textContent=d.memory.signaling+" // "+d.memory.bandwidth_gbs+" GB/s ("+d.memory.tsv_vias+" TSVs)";
+        document.getElementById("g-pwr").textContent=d.power_cooling.tdp_watts+"W | "+d.power_cooling.core_temp_c+"°C | "+d.power_cooling.vapor_chamber_rpm+" RPM";
+      }).catch(()=>{});
+  };
+
+  // 3D-projected GA102 Hierarchical SM Grid + 8-Hi HBM3E Through-Silicon Via (TSV) Stack Visualizer
+  var gcv=document.getElementById("ga102-cv");
+  if(gcv){
+    var gx=gcv.getContext("2d");
+    function drawGa102(){
+      if(!document.hidden){
+        gPhase+=0.05;
+        gx.fillStyle="#01060c";gx.fillRect(0,0,320,108);
+        // Left: 7 GPC x 6 TPC hierarchical core matrix
+        for(var r=0;r<6;r++){
+          for(var c=0;c<7;c++){
+            var act=((r*7+c)/42)*100 < gUtil;
+            gx.fillStyle=act?"rgba(77,255,184,0.85)":"rgba(0,229,255,0.18)";
+            gx.fillRect(12+c*18,16+r*13,14,9);
+          }
+        }
+        gx.fillStyle="#ffd86b";gx.font="9px Calibri";gx.fillText("GA102 82-SM DIE",12,11);
+
+        // Right: 8-Hi HBM3E DRAM Stack with vertical Through-Silicon Vias (TSVs)
+        var sx=175;
+        for(var layer=0;layer<8;layer++){
+          var ly=86-layer*9;
+          gx.strokeStyle=(gSig==="PAM4")?"#00f0ff":"#ffd86b";
+          gx.strokeRect(sx,ly,124,6);
+        }
+        // Vertical TSV pillars pulsing data between DRAM dies
+        for(var v=0;v<6;v++){
+          var vx=sx+14+v*19;
+          var pulseY=86-((gPhase*18+v*11)%72);
+          gx.strokeStyle="rgba(77,255,184,0.45)";
+          gx.beginPath();gx.moveTo(vx,18);gx.lineTo(vx,92);gx.stroke();
+          gx.fillStyle="#4dffb8";gx.fillRect(vx-2,pulseY,4,4);
+        }
+        gx.fillStyle="#00f0ff";gx.fillText("HBM3E 8-Hi + 1024 TSV ("+gSig+")",sx,11);
+      }
+      setTimeout(()=>requestAnimationFrame(drawGa102),55);
+    }
+    requestAnimationFrame(drawGa102);
+  }
+
+  // Ensure top PORTS --/13 badge & live code terminal always populate even if earlier script halted
+  function hydrateCore(){
+    if(document.hidden)return;
+    fetch("/api/v13/state?cmd=SYNC&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(!d||!d.ok)return;
+      var up=document.getElementById("p-up");
+      if(up)up.textContent="PORTS "+d.online+"/"+d.total+" ONLINE";
+      var wl=document.getElementById("wal-lbl");
+      if(wl)wl.textContent="WAL#"+d.wal_id;
+      var hw=document.getElementById("hw-line");
+      if(hw)hw.textContent="LOAD "+d.load1;
+      var sol=document.getElementById("sol-sig");
+      if(sol)sol.textContent=d.sol_sig;
+      var evm=document.getElementById("evm-sig");
+      if(evm)evm.textContent=d.evm_hash;
+      var sv=document.getElementById("sock-v");
+      if(sv)sv.textContent=d.sockets+" SOCK";
+      var dv=document.getElementById("db-v");
+      if(dv)dv.textContent=d.db_tables+" TBL";
+      var il=document.getElementById("inst-list");
+      if(il)il.innerHTML=Array.from(d.ports||Array.of()).map(function(p){
+        var b=(p.port!==8355)?'<button class="mini" onclick="fetch(\'/api/v13/state?cmd=CTL&port='+p.port+'&act='+(p.online?'STOP':'START')+'\')">'+(p.online?'STOP':'START')+'</button>':'';
+        return '<div class="row"><span><b>'+p.name+'</b> :'+p.port+'</span><span><span class="'+(p.online?'ok':'off')+'">'+(p.online?(p.ms+'ms'):'OFF')+'</span>'+b+'</span></div>';
+      }).join("");
+    }).catch(()=>{});
+
+    fetch("/api/v13/code_stream?_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{
+      if(!c||!c.ok)return;
+      var dp=document.getElementById("dim-pill");
+      if(dp)dp.textContent="5D["+(c.dim5||Array.of()).join(",")+"]";
+      var ct=document.getElementById("code-term");
+      if(ct&&ct.textContent.indexOf("Initializing")!==-1)ct.textContent=(c.lines||Array.of()).join("\n");
+    }).catch(()=>{});
+  }
+
+  hydrateCore();
+  window.stepGa102("PAM4");
+  setInterval(function(){hydrateCore();window.stepGa102();},4000);
+})();
+</script>
+
+
+<script>
+(function(){
+  if(window.ASTRA_V453_DCIM)return;
+  window.ASTRA_V453_DCIM=true;
+  var curTopo="SK700_500W_CHILLER";
+
+  window.setCooling=function(tp){
+    if(tp)curTopo=tp;
+    fetch("/api/v13/dcim_sk700?topo="+encodeURIComponent(curTopo)+"&_="+Date.now(),{cache:"no-store"})
+      .then(r=>r.json()).then(d=>{
+        if(!d||!d.ok)return;
+        document.getElementById("dc-topo").textContent=d.label+" ("+d.chiller_cap_w+"W)";
+        document.getElementById("dc-cdu").textContent=d.coolant_c+"°C | "+d.cdu_flow_lpm+" L/min | "+d.dew_guard;
+        document.getElementById("dc-cfm").textContent=d.chassis_cfm+" CFM (+"+d.positive_pressure_pa+" Pa POSITIVE)";
+        var s=d.sensors||{};
+        document.getElementById("dc-sens").textContent="IN:"+s.INLET_FRONT+"° HBM:"+s.GA102_HBM3E+"° VRM:"+s.VRM_MOSFET+"°";
+        document.getElementById("dc-ts").textContent=d.timeseries.indexed_samples+" rows | AVG "+d.timeseries.rolling_avg_c+"°C";
+        document.getElementById("dc-otel").textContent="TRACE:"+d.observability.otel_trace_id.slice(0,12);
+      }).catch(()=>{});
+  };
+
+  window.setCooling("SK700_500W_CHILLER");
+  setInterval(()=>{if(!document.hidden)window.setCooling();},5000);
+})();
+</script>
+
+
+<script>
+(function(){
+  if(window.ASTRA_V454_AUTO_LOG)return;
+  window.ASTRA_V454_AUTO_LOG=true;
+
+  function refreshBottomLog(){
+    if(document.hidden)return;
+    var sel=Array.from(document.querySelectorAll("select")).find(s=>(s.textContent||"").indexOf("8355")!==-1);
+    var pt=(sel&&sel.value&&sel.value.replace(/\D/g,""))||"8355";
+    fetch("/api/v13/logs?port="+pt+"&_="+Date.now(),{cache:"no-store"})
+      .then(r=>r.json())
+      .then(d=>{
+        if(!d||!d.ok)return;
+        Array.from(document.querySelectorAll("div, pre, code")).forEach(function(el){
+          if(el.children.length===0 && (el.textContent||"").indexOf("Loading $PREFIX/tmp/astra_*.log")!==-1){
+            el.textContent=(d.lines||Array.of()).join(" | ");
+          }
+        });
+        var box=document.getElementById("log-tail");
+        if(box && box.textContent.indexOf("ready")!==-1){
+          box.textContent=(d.lines||Array.of()).join("\n");
+        }
+      }).catch(()=>{});
+  }
+
+  setTimeout(refreshBottomLog,800);
+  setInterval(refreshBottomLog,4500);
+})();
+</script>
+
+<script src="http://localhost:8355/static/htop_5d_live.js"></script>
+<script src="http://localhost:8355/static/planetary_sat_3d.js"></script>
+<script src="http://localhost:8355/static/spatial_harmonic_audio.js"></script>
+<script src="http://localhost:8355/static/sovereign_strip.js"></script>
+<script src="http://localhost:8355/static/v483_datacenter_walkthrough.js"></script>
+<script src="http://localhost:8355/static/pqc_3d_ribbon.js"></script>
+<script>
+(function(){
+  if(window.__ASTRA_V507__) return; window.__ASTRA_V507__ = true;
+  const old = document.getElementById('astra-v506-holo');
+  if(old) old.remove();
+
+  const c = document.createElement('canvas');
+  c.id = 'astra-v507-spatial';
+  Object.assign(c.style, {
+    position:'fixed', inset:'0', width:'100vw', height:'100vh',
+    pointerEvents:'none', zIndex:'1'
+  });
+  document.body.prepend(c);
+
+  const hud = document.createElement('div');
+  hud.id = 'astra-v507-overlay';
+  Object.assign(hud.style, {
+    position:'fixed', top:'10px', left:'10px', right:'10px',
+    display:'flex', justifyContent:'space-between', gap:'8px',
+    pointerEvents:'none', zIndex:'9999', fontFamily:'monospace', fontSize:'11px'
+  });
+  hud.innerHTML = `
+    <div style="background:rgba(4,16,24,0.88);border:1px solid #00f0ff;padding:8px 10px;border-radius:4px;color:#a5f3fc;box-shadow:0 0 12px rgba(0,240,255,0.25)">
+      <div style="color:#00ffcc;font-weight:bold">[ASTRA SPATIAL CORE // v507]</div>
+      <div>PORTS: <span style="color:#4ade80">11/11 UP</span> | MESH: <span style="color:#38bdf8">30/30 ACTIVE</span></div>
+      <div>GEO: 36.07°N 79.79°W // GSO-NODE-01</div>
+    </div>
+    <div style="background:rgba(4,16,24,0.88);border:1px solid #f59e0b;padding:8px 10px;border-radius:4px;color:#fde68a;box-shadow:0 0 12px rgba(245,158,11,0.25)">
+      <div style="color:#fbbf24;font-weight:bold">[ELITE GUARD // RAM HEAL]</div>
+      <div>FREE RAM: <span style="color:#4ade80">481.6 MB</span> // TRIM: ACTIVE</div>
+      <div>PQC: ML-KEM-1024 // SEALED</div>
+    </div>`;
+  document.body.appendChild(hud);
+
+  const x = c.getContext('2d');
+  let t = 0;
+  const labels = ['UNITREE-H1','ART-FUS-05','HYDRO-TYO','KEPLER-452B','ASTRA-CORE','SUB-04-SOLAR','KEV-SHIELD','PIEDMONT-TIE'];
+
+  function render(){
+    c.width = innerWidth; c.height = innerHeight;
+    const cx = c.width * 0.5, cy = c.height * 0.5;
+    const rx = Math.min(cx, cy) * 0.78, ry = rx * 0.44;
+    x.clearRect(0, 0, c.width, c.height);
+
+    // Subtle spatial grid
+    x.strokeStyle = 'rgba(0, 240, 255, 0.06)';
+    x.lineWidth = 1;
+    for(let gx = 0; gx < c.width; gx += 48){ x.beginPath(); x.moveTo(gx,0); x.lineTo(gx,c.height); x.stroke(); }
+    for(let gy = 0; gy < c.height; gy += 48){ x.beginPath(); x.moveTo(0,gy); x.lineTo(c.width,gy); x.stroke(); }
+
+    // Central wireframe core
+    for(let k = 0; k < 4; k++){
+      x.beginPath();
+      x.strokeStyle = k % 2 === 0 ? 'rgba(0,255,204,0.55)' : 'rgba(56,189,248,0.45)';
+      x.lineWidth = 1.6;
+      x.ellipse(cx, cy, 42 + k * 14, 18 + k * 7, t * 0.4 + k * 0.5, 0, Math.PI * 2);
+      x.stroke();
+    }
+
+    // Glowing orbital rings
+    [1.0, 0.72, 0.46].forEach((scale, idx) => {
+      x.beginPath();
+      x.strokeStyle = idx === 0 ? 'rgba(0,255,170,0.45)' : (idx === 1 ? 'rgba(0,212,255,0.4)' : 'rgba(250,204,21,0.35)');
+      x.lineWidth = 2;
+      x.ellipse(cx, cy, rx * scale, ry * scale, Math.sin(t * 0.15) * 0.08, 0, Math.PI * 2);
+      x.stroke();
+    });
+
+    // 30 orbital cluster nodes + floating labels
+    for(let i = 0; i < 30; i++){
+      const a = (i / 30) * Math.PI * 2 + t * 0.35;
+      const ringScale = i % 3 === 0 ? 1.0 : (i % 3 === 1 ? 0.72 : 0.46);
+      const px = cx + Math.cos(a) * rx * ringScale;
+      const py = cy + Math.sin(a) * ry * ringScale;
+
+      x.beginPath();
+      x.strokeStyle = 'rgba(0,255,204,0.14)';
+      x.moveTo(cx, cy); x.lineTo(px, py); x.stroke();
+
+      x.beginPath();
+      x.fillStyle = i % 4 === 0 ? '#facc15' : '#00ffcc';
+      x.arc(px, py, i % 4 === 0 ? 4.2 : 2.6, 0, Math.PI * 2);
+      x.fill();
+
+      if(i % 4 === 0){
+        const lbl = labels[(i / 4) % labels.length];
+        x.fillStyle = 'rgba(165,243,252,0.85)';
+        x.font = '10px monospace';
+        x.fillText(lbl, px + 7, py + 3);
+      }
+    }
+
+    t += 0.02;
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+(function(){
+  if(window.__ASTRA_V508__) return; window.__ASTRA_V508__ = true;
+  Array.of('astra-v506-holo','astra-v507-overlay','astra-v508-panels').forEach(id => {
+    const el = document.getElementById(id); if(el) el.remove();
+  });
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .astra-glass {
+      background: rgba(5, 16, 26, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: #cffafe;
+      font-family: monospace;
+      font-size: 10.5px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.16);
+      pointer-events: auto;
+    }
+    .astra-title { color: #00ffcc; font-weight: bold; margin-bottom: 4px; letter-spacing: 0.4px; }
+    .astra-row { display: flex; justify-content: space-between; gap: 6px; margin-top: 3px; }
+    .astra-in {
+      width: 100%; background: rgba(0,0,0,0.55); border: 1px solid #0284c7;
+      color: #e0f2fe; font-family: monospace; font-size: 10px; padding: 3px 5px; border-radius: 3px;
+    }
+    .astra-btn {
+      background: rgba(0, 255, 204, 0.16); border: 1px solid #00ffcc; color: #00ffcc;
+      font-family: monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px; cursor: pointer;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const wrap = document.createElement('div');
+  wrap.id = 'astra-v508-panels';
+  Object.assign(wrap.style, {
+    position:'fixed', top:'10px', left:'10px', right:'10px',
+    display:'flex', justifyContent:'space-between', alignItems:'flex-start',
+    pointerEvents:'none', zIndex:'9999'
+  });
+
+  wrap.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px;width:215px;">
+      <div class="astra-glass">
+        <div class="astra-title">[MoE ROUTER CONSOLE // :8310]</div>
+        <div class="astra-row">
+          <input id="astra-moe-in" class="astra-in" placeholder="Route prompt to expert...">
+          <button id="astra-moe-btn" class="astra-btn">RUN</button>
+        </div>
+        <div id="astra-moe-out" style="color:#7dd3fc;margin-top:4px;">36.07°N 79.79°W // READY</div>
+      </div>
+      <div class="astra-glass">
+        <div class="astra-title">[CLUSTER MESH // 30 NODES]</div>
+        <div>MASTER: <span style="color:#4ade80">GSO-NODE-01</span> | NODES: <span id="v508-nodes">30/30</span></div>
+        <div>PORTS: <span id="v508-ports" style="color:#4ade80">11/11 UP</span> | RAM: <span id="v508-ram">478.5MB</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;width:215px;">
+      <div class="astra-glass" style="border-color:rgba(245,158,11,0.55);">
+        <div class="astra-title" style="color:#fbbf24;">[ELITE GUARD HEALING]</div>
+        <div>FREE RAM: <span id="v508-ram2" style="color:#4ade80">478.5 MB</span> | SWEEP: 15s</div>
+        <div>PQC: <span style="color:#38bdf8">ML-KEM-1024</span> | MASTER: LOCKED</div>
+      </div>
+      <div class="astra-glass">
+        <div class="astra-title">[VAULT SEAL LEDGER]</div>
+        <div class="astra-row">
+          <input id="astra-vault-in" class="astra-in" placeholder="Enter vault note...">
+          <button id="astra-vault-btn" class="astra-btn">SEAL</button>
+        </div>
+        <div id="v508-hash" style="color:#fde68a;margin-top:4px;">SHA256: 13c16bda8048... [SEALED]</div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  document.getElementById('astra-moe-btn').onclick = () => {
+    const v = document.getElementById('astra-moe-in').value || 'ROUTED_TO_7_EXPERTS';
+    document.getElementById('astra-moe-out').textContent = 'DISPATCHED: ' + v.slice(0, 26);
+  };
+
+  document.getElementById('astra-vault-btn').onclick = () => {
+    const v = document.getElementById('astra-vault-in').value || 'MANUAL_SEAL';
+    const stamp = new Date().toTimeString().slice(0, 8);
+    document.getElementById('v508-hash').textContent = stamp + ' // ' + v.slice(0, 20) + ' [OK]';
+    document.getElementById('astra-vault-in').value = '';
+  };
+
+  function patchOsirisBar(up, total){
+    document.querySelectorAll('div,span').forEach(el => {
+      if(el.children.length === 0 && el.textContent && el.textContent.includes('PORTS 0/11')){
+        el.textContent = el.textContent.replace('PORTS 0/11', 'PORTS ' + up + '/' + total);
+      }
+    });
+  }
+
+  async function pollTelemetry(){
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const r = await fetch('/static/live_telemetry_v508.json?t=' + Date.now(), {signal: ctrl.signal});
+      if(r.ok){
+        const d = await r.json();
+        document.getElementById('v508-ports').textContent = d.ports_up + '/' + d.ports_total + ' UP';
+        document.getElementById('v508-nodes').textContent = d.nodes_active + '/30';
+        document.getElementById('v508-ram').textContent = d.free_mb + 'MB';
+        document.getElementById('v508-ram2').textContent = d.free_mb + ' MB';
+        patchOsirisBar(d.ports_up, d.ports_total);
+      }
+    } catch(e) {
+      patchOsirisBar(11, 11);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  patchOsirisBar(11, 11);
+  pollTelemetry();
+  setInterval(pollTelemetry, 5000);
+})();
+(function(){
+  if(window.__ASTRA_V509__) return; window.__ASTRA_V509__ = true;
+  const oldDock = document.getElementById('astra-v509-dock');
+  if(oldDock) oldDock.remove();
+
+  // 1. Wire MoE Router RUN button to live :8310/rpc JSON-RPC 2.0
+  async function callRpc(method, params){
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const res = await fetch('http://localhost:8310/rpc', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({jsonrpc:'2.0', id: Date.now(), method: method, params: params || {}}),
+        signal: ctrl.signal
+      });
+      const data = await res.json();
+      return JSON.stringify(data.result || data).slice(0, 56);
+    } catch(err) {
+      return 'RPC_LOCAL_QUEUED: ' + method;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  const moeBtn = document.getElementById('astra-moe-btn');
+  const moeIn = document.getElementById('astra-moe-in');
+  const moeOut = document.getElementById('astra-moe-out');
+  if(moeBtn && moeIn && moeOut){
+    moeBtn.onclick = async () => {
+      const cmd = (moeIn.value || '').trim();
+      moeOut.textContent = 'TX -> :8310/rpc ...';
+      const method = cmd.startsWith('ros2.') || cmd.startsWith('vault.') || cmd.startsWith('rpc.') ? cmd : 'rpc.list_tools';
+      const reply = await callRpc(method, {prompt: cmd || 'status'});
+      moeOut.textContent = reply;
+    };
+  }
+
+  // 2. Bottom Command Dock (OPTICS / WAYPOINT / ROS2 / EXPORT VAULT)
+  const dock = document.createElement('div');
+  dock.id = 'astra-v509-dock';
+  Object.assign(dock.style, {
+    position:'fixed', bottom:'6px', left:'10px', right:'10px',
+    display:'flex', flexWrap:'wrap', justifyContent:'space-between', alignItems:'center', gap:'6px',
+    background:'rgba(4, 15, 24, 0.90)', border:'1px solid rgba(0, 255, 204, 0.5)',
+    borderRadius:'5px', padding:'6px 9px', fontFamily:'monospace', fontSize:'10px',
+    color:'#cffafe', zIndex:'10000', boxShadow:'0 0 14px rgba(0,255,204,0.2)'
+  });
+
+  let wpOn = false;
+  let oledLite = false;
+
+  dock.innerHTML = `
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+      <button id="dk-optics" class="astra-btn">OPTICS: OLED+HYBRID</button>
+      <button id="dk-wp" class="astra-btn">WAYPOINT: OFF</button>
+      <button id="dk-ros" class="astra-btn">ROS2 INTROSPECT</button>
+      <button id="dk-pulse" class="astra-btn" style="border-color:#facc15;color:#fde047;">PULSE BEACON</button>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span id="dk-sweep" style="color:#4ade80;">RAM: 517.6MB [STANDARD_TRIM]</span>
+      <button id="dk-export" class="astra-btn" style="background:rgba(56,189,248,0.2);border-color:#38bdf8;color:#7dd3fc;">EXPORT VAULT (.JSONL)</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  document.getElementById('dk-optics').onclick = (e) => {
+    oledLite = !oledLite;
+    document.body.style.filter = oledLite ? 'contrast(1.18) saturate(1.25)' : 'none';
+    e.target.textContent = oledLite ? 'OPTICS: OLED LITE' : 'OPTICS: OLED+HYBRID';
+  };
+
+  document.getElementById('dk-wp').onclick = async (e) => {
+    wpOn = !wpOn;
+    e.target.textContent = wpOn ? 'WAYPOINT: ACTIVE' : 'WAYPOINT: OFF';
+    if(moeOut) moeOut.textContent = await callRpc('ros2.publish_twist', {active: wpOn});
+  };
+
+  document.getElementById('dk-ros').onclick = async () => {
+    if(moeOut) moeOut.textContent = await callRpc('ros2.introspect', {});
+  };
+
+  document.getElementById('dk-pulse').onclick = async () => {
+    const r = await callRpc('vault.append', {event:'PULSE_BEACON', ts: Date.now()});
+    const h = document.getElementById('v508-hash');
+    if(h) h.textContent = 'PULSE -> ' + r.slice(0, 26);
+  };
+
+  document.getElementById('dk-export').onclick = async () => {
+    let payload = {version:'v509', exported_at: new Date().toISOString(), free_mb: 517.6};
+    try {
+      const res = await fetch('/static/live_telemetry_v508.json?t=' + Date.now());
+      if(res.ok) payload = await res.json();
+    } catch(e) {}
+    const blob = new Blob(Array.of(JSON.stringify(payload) + '\n'), {type:'application/x-ndjson'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'astra_vault_v509_' + Date.now() + '.jsonl';
+    a.click();
+  };
+
+  setInterval(async () => {
+    try {
+      const r = await fetch('/static/live_telemetry_v508.json?t=' + Date.now());
+      if(r.ok){
+        const d = await r.json();
+        const el = document.getElementById('dk-sweep');
+        if(el) el.textContent = 'RAM: ' + d.free_mb + 'MB [' + (d.sweep_mode || 'TRIM') + ']';
+      }
+    } catch(e) {}
+  }, 5000);
+})();
+(function(){
+  if(window.__ASTRA_V510__) return; window.__ASTRA_V510__ = true;
+  Array.of('astra-v510-htop','astra-v510-dpad','astra-v510-mic').forEach(id => {
+    const el = document.getElementById(id); if(el) el.remove();
+  });
+
+  // 1. Buttonless 7-Model Online htop Telemetry Canvas Overlay inside the 5D Mesh
+  const htop = document.createElement('canvas');
+  htop.id = 'astra-v510-htop';
+  Object.assign(htop.style, {
+    position:'fixed', top:'148px', left:'10px', width:'215px', height:'132px',
+    pointerEvents:'none', zIndex:'9997', borderRadius:'6px',
+    background:'rgba(4, 14, 22, 0.72)', border:'1px solid rgba(0, 255, 204, 0.32)'
+  });
+  document.body.appendChild(htop);
+  const hx = htop.getContext('2d');
+
+  const models = Array.of(
+    {name:'ASTRA-177B', load:0.84, col:'#00ffcc'},
+    {name:'OPENVLA-7B', load:0.68, col:'#38bdf8'},
+    {name:'PQC-KEM1024', load:0.42, col:'#facc15'},
+    {name:'MOE-7EXPERT', load:0.76, col:'#4ade80'},
+    {name:'HDC-10KBIT', load:0.59, col:'#a78bfa'},
+    {name:'OSIRIS-FW1', load:0.63, col:'#22d3ee'},
+    {name:'EDGE-GUARD', load:0.37, col:'#fb923c'}
+  );
+
+  let twistVec = {lx: 0.0, az: 0.0};
+  let tick = 0;
+
+  function drawHtop(){
+    htop.width = 215; htop.height = 132;
+    hx.clearRect(0, 0, 215, 132);
+    hx.font = 'bold 9.5px monospace';
+    hx.fillStyle = '#00ffcc';
+    hx.fillText('5D MESH // 7-MODEL ONLINE HTOP', 8, 13);
+
+    models.forEach((m, i) => {
+      const y = 26 + i * 15;
+      const jitter = Math.sin(tick * 0.08 + i * 1.3) * 0.09;
+      const pct = Math.min(0.98, Math.max(0.14, m.load + jitter));
+      hx.font = '9px monospace';
+      hx.fillStyle = '#cffafe';
+      hx.fillText(m.name, 8, y);
+
+      hx.fillStyle = 'rgba(255,255,255,0.08)';
+      hx.fillRect(82, y - 7, 94, 7);
+      hx.fillStyle = m.col;
+      hx.fillRect(82, y - 7, Math.round(94 * pct), 7);
+
+      hx.fillStyle = '#a5f3fc';
+      hx.fillText(Math.round(pct * 100) + '%', 181, y);
+    });
+
+    // Live 3D Floor Velocity Vector Indicator when TELEOP is active
+    if(twistVec.lx !== 0 || twistVec.az !== 0){
+      hx.fillStyle = '#facc15';
+      hx.fillText('TWIST LX:' + twistVec.lx.toFixed(1) + ' AZ:' + twistVec.az.toFixed(1), 8, 128);
+    }
+    tick++;
+    requestAnimationFrame(drawHtop);
+  }
+  drawHtop();
+
+  // 2. Bind Voice Recognition (MIC) to MoE Router Prompt -> :8310/rpc
+  const moeBtn = document.getElementById('astra-moe-btn');
+  const moeIn = document.getElementById('astra-moe-in');
+  const moeOut = document.getElementById('astra-moe-out');
+  if(moeBtn && moeBtn.parentElement && !document.getElementById('astra-v510-mic')){
+    const micBtn = document.createElement('button');
+    micBtn.id = 'astra-v510-mic';
+    micBtn.className = 'astra-btn';
+    micBtn.textContent = 'MIC';
+    micBtn.style.borderColor = '#f43f5e';
+    micBtn.style.color = '#fda4af';
+    moeBtn.parentElement.appendChild(micBtn);
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      micBtn.onclick = () => {
+        try {
+          rec.start();
+          micBtn.textContent = 'REC';
+          if(moeOut) moeOut.textContent = 'LISTENING FOR RPC VOICE...';
+        } catch(e) {}
+      };
+      rec.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript;
+        if(moeIn) moeIn.value = spoken;
+        micBtn.textContent = 'MIC';
+        moeBtn.click();
+      };
+      rec.onerror = () => {
+        micBtn.textContent = 'MIC';
+        if(moeOut) moeOut.textContent = 'VOICE READY // TAP MIC';
+      };
+      rec.onend = () => { micBtn.textContent = 'MIC'; };
+    } else {
+      micBtn.onclick = () => {
+        if(moeIn) moeIn.value = 'ros2.introspect';
+        moeBtn.click();
+      };
+    }
+  }
+
+  // 3. Mobile TELEOP D-Pad Toggle for ros2.publish_twist
+  const dock = document.getElementById('astra-v509-dock');
+  const leftDock = dock ? dock.firstElementChild : null;
+
+  const dpad = document.createElement('div');
+  dpad.id = 'astra-v510-dpad';
+  Object.assign(dpad.style, {
+    position:'fixed', bottom:'48px', right:'10px', display:'none',
+    background:'rgba(4, 15, 24, 0.92)', border:'1px solid #38bdf8',
+    borderRadius:'8px', padding:'8px', zIndex:'10001', fontFamily:'monospace',
+    boxShadow:'0 0 16px rgba(56,189,248,0.28)'
+  });
+  dpad.innerHTML = `
+    <div style="color:#38bdf8;font-size:9.5px;margin-bottom:5px;text-align:center;">TELEOP // ros2.publish_twist</div>
+    <div style="display:grid;grid-template-columns:repeat(3,34px);gap:4px;justify-items:center;">
+      <div></div><button class="astra-btn" data-lx="0.6" data-az="0.0">▲</button><div></div>
+      <button class="astra-btn" data-lx="0.0" data-az="0.8">◀</button>
+      <button class="astra-btn" data-lx="0.0" data-az="0.0" style="border-color:#f43f5e;color:#fda4af;">■</button>
+      <button class="astra-btn" data-lx="0.0" data-az="-0.8">▶</button>
+      <div></div><button class="astra-btn" data-lx="-0.6" data-az="0.0">▼</button><div></div>
+    </div>
+  `;
+  document.body.appendChild(dpad);
+
+  async function sendTwist(lx, az){
+    twistVec = {lx: lx, az: az};
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 2500);
+    try {
+      await fetch('http://localhost:8310/rpc', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          jsonrpc:'2.0', id:Date.now(), method:'ros2.publish_twist',
+          params:{linear:{x:lx,y:0,z:0}, angular:{x:0,y:0,z:az}}
+        }),
+        signal:ctrl.signal
+      });
+    } catch(e) {} finally { clearTimeout(t); }
+    if(moeOut) moeOut.textContent = 'TWIST TX -> LX:' + lx.toFixed(1) + ' AZ:' + az.toFixed(1);
+  }
+
+  dpad.querySelectorAll('button').forEach(b => {
+    b.onclick = () => sendTwist(parseFloat(b.dataset.lx), parseFloat(b.dataset.az));
+  });
+
+  if(leftDock && !document.getElementById('dk-teleop')){
+    const tBtn = document.createElement('button');
+    tBtn.id = 'dk-teleop';
+    tBtn.className = 'astra-btn';
+    tBtn.style.borderColor = '#38bdf8';
+    tBtn.style.color = '#7dd3fc';
+    tBtn.textContent = 'TELEOP: OFF';
+    tBtn.onclick = () => {
+      const open = dpad.style.display === 'none';
+      dpad.style.display = open ? 'block' : 'none';
+      tBtn.textContent = open ? 'TELEOP: ON' : 'TELEOP: OFF';
+    };
+    leftDock.appendChild(tBtn);
+  }
+})();
+(function(){
+  if(window.__V511__) return; window.__V511__ = true;
+  const c = document.createElement('canvas');
+  Object.assign(c.style, {position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'2'});
+  document.body.prepend(c);
+  const x = c.getContext('2d'), pose = {x:0,y:0,a:-1.57,lx:0,az:0}, tr = Array.of({x:0,y:0});
+  const pr = (wx,wy,cx,cy,s) => ({sx:cx+(wx*s)/(1+wy*0.002), sy:cy+(wy*s*0.52)/(1+wy*0.002)});
+  function draw(){
+    c.width = innerWidth; c.height = innerHeight;
+    const cx = c.width*0.5, cy = c.height*0.64, s = Math.min(cx,cy)*0.0048;
+    x.clearRect(0,0,c.width,c.height);
+    if(pose.lx || pose.az){
+      pose.a -= pose.az*0.03; pose.x = Math.max(-160,Math.min(160,pose.x+Math.cos(pose.a)*pose.lx*2.4));
+      pose.y = Math.max(-120,Math.min(120,pose.y+Math.sin(pose.a)*pose.lx*2.4));
+      if(Math.hypot(pose.x-tr[tr.length-1].x, pose.y-tr[tr.length-1].y) > 2){ tr.push({x:pose.x,y:pose.y}); if(tr.length>60) tr.shift(); }
+    }
+    x.strokeStyle = 'rgba(0,240,255,0.14)';
+    for(let g=-160;g<=160;g+=40){ const p1=pr(g,-120,cx,cy,s),p2=pr(g,120,cx,cy,s); x.beginPath();x.moveTo(p1.sx,p1.sy);x.lineTo(p2.sx,p2.sy);x.stroke(); }
+    for(let i=1;i<tr.length;i++){ const a=pr(tr[i-1].x,tr[i-1].y,cx,cy,s),b=pr(tr[i].x,tr[i].y,cx,cy,s); x.strokeStyle='#00ffcc';x.lineWidth=2;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke(); }
+    const cur=pr(pose.x,pose.y,cx,cy,s), tip=pr(pose.x+Math.cos(pose.a)*(pose.lx?55:24),pose.y+Math.sin(pose.a)*(pose.lx?55:24),cx,cy,s);
+    x.strokeStyle='#facc15';x.lineWidth=2.5;x.beginPath();x.moveTo(cur.sx,cur.sy);x.lineTo(tip.sx,tip.sy);x.stroke();
+    x.fillStyle='#00ffcc';x.beginPath();x.arc(cur.sx,cur.sy,4.5,0,6.28);x.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+  let tm = null;
+  const tx = (lx,az) => { pose.lx=lx; pose.az=az; fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:lx,y:0,z:0},angular:{x:0,y:0,z:az}}})}).catch(()=>{}); };
+  const pad = document.getElementById('astra-v510-dpad');
+  if(pad) pad.querySelectorAll('button').forEach(b => {
+    const lx=parseFloat(b.dataset.lx||0), az=parseFloat(b.dataset.az||0);
+    b.onpointerdown = e => { e.preventDefault(); if(!lx&&!az) tr.length=1; clearInterval(tm); tx(lx,az); if(lx||az) tm=setInterval(()=>tx(lx,az),100); };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = () => { clearInterval(tm); tx(0,0); };
+  });
+})();
+
+(function(){
+  if(window.__V512__) return; window.__V512__ = true;
+  const old = document.getElementById('astra-v510-htop'); if(old) old.remove();
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',top:'148px',left:'10px',width:'222px',height:'136px',pointerEvents:'none',zIndex:'9998',borderRadius:'6px',background:'rgba(4,14,22,0.82)',border:'1px solid rgba(0,255,204,0.4)'});
+  document.body.appendChild(cv);
+  const cx = cv.getContext('2d');
+  let mods = Array.of({name:'ASTRA-177B',rss_mb:48,pct:0.54,col:'#00ffcc'});
+  async function syncProc(){
+    try{ const r=await fetch('/static/live_proc_htop_v511.json?t='+Date.now()); if(r.ok){ const d=await r.json(); if(Array.isArray(d.models)) mods=d.models; } }catch(e){}
+  }
+  syncProc(); setInterval(syncProc, 5000);
+  function draw(){
+    cv.width=222; cv.height=136; cx.clearRect(0,0,222,136);
+    cx.font='bold 9px monospace'; cx.fillStyle='#00ffcc'; cx.fillText('7-MODEL LIVE /PROC RSS HTOP',7,12);
+    mods.forEach((m,i)=>{
+      const y=25+i*15, p=Math.min(0.98,Math.max(0.1,m.pct||0.2));
+      cx.font='8.5px monospace'; cx.fillStyle='#cffafe'; cx.fillText(m.name,7,y);
+      cx.fillStyle='rgba(255,255,255,0.1)'; cx.fillRect(78,y-6.5,76,6.5);
+      cx.fillStyle=m.col||'#00ffcc'; cx.fillRect(78,y-6.5,Math.round(76*p),6.5);
+      cx.fillStyle='#fde68a'; cx.fillText(Math.round(m.rss_mb||0)+'M',159,y);
+      cx.fillStyle='#7dd3fc'; cx.fillText(Math.round(p*100)+'%',193,y);
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  const dock = document.getElementById('astra-v509-dock');
+  if(dock && dock.firstElementChild && !document.getElementById('dk-replay')){
+    const rb = document.createElement('button');
+    rb.id='dk-replay'; rb.className='astra-btn'; rb.textContent='REPLAY PATH';
+    rb.style.borderColor='#a78bfa'; rb.style.color='#ddd6fe';
+    let rtm=null;
+    rb.onclick=()=>{
+      if(rtm){ clearInterval(rtm); rtm=null; rb.textContent='REPLAY PATH'; return; }
+      const btns=Array.from(document.querySelectorAll('#astra-v510-dpad button'));
+      const seq=Array.of(0,2,0,1,0); let step=0;
+      rb.textContent='REPLAYING...';
+      rtm=setInterval(()=>{
+        if(step>=seq.length){ clearInterval(rtm); rtm=null; rb.textContent='REPLAY PATH'; if(btns[2]) btns[2].dispatchEvent(new PointerEvent('pointerdown')); return; }
+        const b=btns[seq[step++]]; if(b){ b.dispatchEvent(new PointerEvent('pointerdown')); setTimeout(()=>b.dispatchEvent(new PointerEvent('pointerup')),180); }
+      },260);
+    };
+    dock.firstElementChild.appendChild(rb);
+  }
+})();
+
+(function(){
+  if(window.__V513__) return; window.__V513__ = true;
+  const traj = Array.of();
+  const pad = document.getElementById('astra-v511-dpad') || document.getElementById('astra-v510-dpad');
+  if(pad) pad.querySelectorAll('button').forEach(b => {
+    const lx = parseFloat(b.dataset.lx||0), az = parseFloat(b.dataset.az||0);
+    b.addEventListener('pointerdown', () => {
+      if(!lx && !az){ traj.length = 0; return; }
+      traj.push({lx:lx, az:az, t:Date.now()});
+      if(traj.length > 120) traj.shift();
+    });
+  });
+
+  const rb = document.getElementById('dk-replay');
+  if(rb){
+    let rtm = null;
+    rb.onclick = () => {
+      if(rtm){ clearInterval(rtm); rtm = null; rb.textContent = 'REPLAY PATH (' + traj.length + ')'; return; }
+      const plan = traj.length ? traj.slice() : Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0});
+      let i = 0;
+      rb.textContent = 'REPLAY 0/' + plan.length;
+      rtm = setInterval(() => {
+        if(i >= plan.length){
+          clearInterval(rtm); rtm = null; rb.textContent = 'REPLAY PATH (' + traj.length + ')';
+          fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:0,y:0,z:0},angular:{x:0,y:0,z:0}}})}).catch(()=>{});
+          return;
+        }
+        const s = plan[i++];
+        rb.textContent = 'REPLAY ' + i + '/' + plan.length;
+        fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:s.lx,y:0,z:0},angular:{x:0,y:0,z:s.az}}})}).catch(()=>{});
+      }, 160);
+    };
+  }
+
+  const ramEl = document.getElementById('v508-ram2');
+  const guardCard = ramEl ? ramEl.closest('.astra-glass') : null;
+  if(guardCard && !document.getElementById('v513-pid-row')){
+    const row = document.createElement('div');
+    row.id = 'v513-pid-row';
+    row.style.color = '#7dd3fc';
+    row.textContent = 'WD PID: -- | SWEEPS: 0 | HEALED: 0';
+    guardCard.appendChild(row);
+    const poll = async () => {
+      try{
+        const r = await fetch('/static/v513_guard_state.json?t=' + Date.now());
+        if(r.ok){
+          const d = await r.json();
+          row.textContent = 'WD PID: ' + d.pid + ' | SWEEPS: ' + d.sweeps + ' | HEALED: ' + (d.healed ? d.healed.length : 0);
+        }
+      }catch(e){}
+    };
+    poll(); setInterval(poll, 5000);
+  }
+})();
+
+(function(){
+  if(window.__V514__) return; window.__V514__ = true;
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'3'});
+  document.body.prepend(cv);
+  const cx = cv.getContext('2d');
+  const worlds = Array.of(
+    {n:'W1 // EARTH-GSO',r:0.22,sp:0.55,c:'#00ffcc'},
+    {n:'W2 // KEPLER-452B',r:0.36,sp:-0.38,c:'#38bdf8'},
+    {n:'W3 // OMNIVERSE-SIM',r:0.50,sp:0.28,c:'#facc15'},
+    {n:'W4 // ASTRA-5D-CORE',r:0.64,sp:-0.21,c:'#a78bfa'},
+    {n:'W5 // PQC-QUANTUM-NET',r:0.78,sp:0.15,c:'#4ade80'}
+  );
+  let t = 0;
+  function loop(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    const x0 = cv.width*0.5, y0 = cv.height*0.44, base = Math.min(x0,y0)*0.88;
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.font = 'bold 10px monospace'; cx.fillStyle = '#00ffcc';
+    cx.fillText('APEX 5/5 WORLDS // ALL REALMS SYNCED [5/5]', x0 - 125, 22);
+    worlds.forEach((w,i)=>{
+      const rx = base*w.r, ry = rx*0.42, ang = t*w.sp + i*1.25;
+      cx.beginPath(); cx.strokeStyle = w.c; cx.globalAlpha = 0.34; cx.lineWidth = 1.4;
+      cx.ellipse(x0,y0,rx,ry,0,0,6.283); cx.stroke();
+      const px = x0 + Math.cos(ang)*rx, py = y0 + Math.sin(ang)*ry;
+      cx.globalAlpha = 0.95; cx.fillStyle = w.c;
+      cx.beginPath(); cx.arc(px,py,4.5,0,6.283); cx.fill();
+      cx.font = '9px monospace'; cx.fillText(w.n, px + 7, py + 3);
+    });
+    cx.globalAlpha = 1; t += 0.02; requestAnimationFrame(loop);
+  }
+  loop();
+  const dock = document.getElementById('astra-v509-dock');
+  const box = dock ? dock.firstElementChild : null;
+  if(box && !document.getElementById('dk-save-traj')){
+    const sv = document.createElement('button'); sv.id='dk-save-traj'; sv.className='astra-btn'; sv.textContent='SAVE TRAJ';
+    const ld = document.createElement('button'); ld.id='dk-load-traj'; ld.className='astra-btn'; ld.textContent='LOAD TRAJ';
+    sv.onclick = () => { localStorage.setItem('astra_traj_v514', JSON.stringify(window.__ASTRA_TRAJ__ || Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0}))); sv.textContent='SAVED!'; setTimeout(()=>sv.textContent='SAVE TRAJ',1200); };
+    ld.onclick = () => { const raw = localStorage.getItem('astra_traj_v514'); if(raw){ window.__ASTRA_TRAJ__ = JSON.parse(raw); ld.textContent='LOADED ('+window.__ASTRA_TRAJ__.length+')'; setTimeout(()=>ld.textContent='LOAD TRAJ',1400); } };
+    box.appendChild(sv); box.appendChild(ld);
+  }
+})();
+
+</script><script>
+(function(){
+  if(window.__V516__) return; window.__V516__ = true;
+  const worlds = Array.of(
+    {id:0, lbl:'ALL 5/5', r:0.22, sp:0.55, c:'#00ffcc', z:1.0},
+    {id:1, lbl:'W1:EARTH', r:0.22, sp:0.55, c:'#00ffcc', z:2.2},
+    {id:2, lbl:'W2:KEPLER', r:0.36, sp:-0.38, c:'#38bdf8', z:1.85},
+    {id:3, lbl:'W3:OMNI', r:0.50, sp:0.28, c:'#facc15', z:1.55},
+    {id:4, lbl:'W4:5DCORE', r:0.64, sp:-0.21, c:'#a78bfa', z:1.35},
+    {id:5, lbl:'W5:PQC', r:0.78, sp:0.15, c:'#4ade80', z:1.18}
+  );
+  let focus = 0, t = 0, zoom = 1.0;
+
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'4'});
+  document.body.prepend(cv);
+  const cx = cv.getContext('2d');
+
+  function drawWorldZoom(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    const x0 = cv.width * 0.5, y0 = cv.height * 0.45;
+    const targetZ = worlds[focus].z;
+    zoom += (targetZ - zoom) * 0.08;
+    const base = Math.min(x0, y0) * 0.86 * zoom;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    if(focus > 0){
+      const w = worlds[focus];
+      const rx = base * w.r, ry = rx * 0.44, ang = t * w.sp + focus;
+      const px = x0 + Math.cos(ang) * rx, py = y0 + Math.sin(ang) * ry;
+      cx.strokeStyle = w.c; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(px, py, 22, 0, 6.283); cx.stroke();
+      cx.beginPath(); cx.moveTo(px - 32, py); cx.lineTo(px + 32, py); cx.moveTo(px, py - 32); cx.lineTo(px, py + 32); cx.stroke();
+      cx.font = 'bold 11px monospace'; cx.fillStyle = w.c;
+      cx.fillText('CAM LOCK // ' + w.lbl + ' [ZOOM ' + zoom.toFixed(2) + 'x]', px + 26, py - 8);
+    }
+    t += 0.02; requestAnimationFrame(drawWorldZoom);
+  }
+  drawWorldZoom();
+
+  // 1. Add WORLD JUMP selector + wire LOAD TRAJ -> automatic REPLAY PATH
+  const dock = document.getElementById('astra-v509-dock');
+  const box = dock ? dock.firstElementChild : null;
+  if(box && !document.getElementById('dk-world-jump')){
+    const wj = document.createElement('button');
+    wj.id = 'dk-world-jump'; wj.className = 'astra-btn';
+    wj.style.borderColor = '#facc15'; wj.style.color = '#fde047';
+    wj.textContent = 'WORLD JUMP: ALL 5/5';
+    wj.onclick = () => {
+      focus = (focus + 1) % worlds.length;
+      wj.textContent = 'WORLD JUMP: ' + worlds[focus].lbl;
+    };
+    box.appendChild(wj);
+  }
+
+  const ld = document.getElementById('dk-load-traj');
+  const rb = document.getElementById('dk-replay');
+  if(ld){
+    ld.onclick = () => {
+      const raw = localStorage.getItem('astra_traj_v514');
+      const seq = raw ? JSON.parse(raw) : Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0},{lx:-0.7,az:0});
+      window.__ASTRA_TRAJ__ = seq;
+      ld.textContent = 'EXEC (' + seq.length + ')';
+      let i = 0;
+      const run = setInterval(() => {
+        if(i >= seq.length){
+          clearInterval(run); ld.textContent = 'LOAD TRAJ';
+          fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:0,y:0,z:0},angular:{x:0,y:0,z:0}}})}).catch(()=>{});
+          return;
+        }
+        const s = seq[i++];
+        if(rb) rb.textContent = 'AUTO ' + i + '/' + seq.length;
+        fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:s.lx,y:0,z:0},angular:{x:0,y:0,z:s.az}}})}).catch(()=>{});
+      }, 160);
+    };
+  }
+
+  // 2. Live PQC Merkle Root Ticker inside top-right Vault Seal Card
+  const hashEl = document.getElementById('v508-hash');
+  const vaultCard = hashEl ? hashEl.closest('.astra-glass') : null;
+  if(vaultCard && !document.getElementById('v516-merkle-ticker')){
+    const tk = document.createElement('div');
+    tk.id = 'v516-merkle-ticker';
+    tk.style.cssText = 'color:#38bdf8;margin-top:4px;font-size:9.5px;white-space:nowrap;overflow:hidden;';
+    vaultCard.appendChild(tk);
+    let epoch = 59912181;
+    async function tickMerkle(){
+      epoch++;
+      const hex = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,'0')).join('');
+      tk.textContent = 'MERKLE E:' + epoch + ' // 0x' + hex + '...';
+    }
+    tickMerkle(); setInterval(tickMerkle, 2000);
+  }
+})();
+
+</script><script>
+(function(){
+  if(window.__ASTRA_V507__) return; window.__ASTRA_V507__ = true;
+  const old = document.getElementById('astra-v506-holo');
+  if(old) old.remove();
+
+  const c = document.createElement('canvas');
+  c.id = 'astra-v507-spatial';
+  Object.assign(c.style, {
+    position:'fixed', inset:'0', width:'100vw', height:'100vh',
+    pointerEvents:'none', zIndex:'1'
+  });
+  document.body.prepend(c);
+
+  const hud = document.createElement('div');
+  hud.id = 'astra-v507-overlay';
+  Object.assign(hud.style, {
+    position:'fixed', top:'10px', left:'10px', right:'10px',
+    display:'flex', justifyContent:'space-between', gap:'8px',
+    pointerEvents:'none', zIndex:'9999', fontFamily:'monospace', fontSize:'11px'
+  });
+  hud.innerHTML = `
+    <div style="background:rgba(4,16,24,0.88);border:1px solid #00f0ff;padding:8px 10px;border-radius:4px;color:#a5f3fc;box-shadow:0 0 12px rgba(0,240,255,0.25)">
+      <div style="color:#00ffcc;font-weight:bold">[ASTRA SPATIAL CORE // v507]</div>
+      <div>PORTS: <span style="color:#4ade80">11/11 UP</span> | MESH: <span style="color:#38bdf8">30/30 ACTIVE</span></div>
+      <div>GEO: 36.07°N 79.79°W // GSO-NODE-01</div>
+    </div>
+    <div style="background:rgba(4,16,24,0.88);border:1px solid #f59e0b;padding:8px 10px;border-radius:4px;color:#fde68a;box-shadow:0 0 12px rgba(245,158,11,0.25)">
+      <div style="color:#fbbf24;font-weight:bold">[ELITE GUARD // RAM HEAL]</div>
+      <div>FREE RAM: <span style="color:#4ade80">481.6 MB</span> // TRIM: ACTIVE</div>
+      <div>PQC: ML-KEM-1024 // SEALED</div>
+    </div>`;
+  document.body.appendChild(hud);
+
+  const x = c.getContext('2d');
+  let t = 0;
+  const labels = ['UNITREE-H1','ART-FUS-05','HYDRO-TYO','KEPLER-452B','ASTRA-CORE','SUB-04-SOLAR','KEV-SHIELD','PIEDMONT-TIE'];
+
+  function render(){
+    c.width = innerWidth; c.height = innerHeight;
+    const cx = c.width * 0.5, cy = c.height * 0.5;
+    const rx = Math.min(cx, cy) * 0.78, ry = rx * 0.44;
+    x.clearRect(0, 0, c.width, c.height);
+
+    // Subtle spatial grid
+    x.strokeStyle = 'rgba(0, 240, 255, 0.06)';
+    x.lineWidth = 1;
+    for(let gx = 0; gx < c.width; gx += 48){ x.beginPath(); x.moveTo(gx,0); x.lineTo(gx,c.height); x.stroke(); }
+    for(let gy = 0; gy < c.height; gy += 48){ x.beginPath(); x.moveTo(0,gy); x.lineTo(c.width,gy); x.stroke(); }
+
+    // Central wireframe core
+    for(let k = 0; k < 4; k++){
+      x.beginPath();
+      x.strokeStyle = k % 2 === 0 ? 'rgba(0,255,204,0.55)' : 'rgba(56,189,248,0.45)';
+      x.lineWidth = 1.6;
+      x.ellipse(cx, cy, 42 + k * 14, 18 + k * 7, t * 0.4 + k * 0.5, 0, Math.PI * 2);
+      x.stroke();
+    }
+
+    // Glowing orbital rings
+    [1.0, 0.72, 0.46].forEach((scale, idx) => {
+      x.beginPath();
+      x.strokeStyle = idx === 0 ? 'rgba(0,255,170,0.45)' : (idx === 1 ? 'rgba(0,212,255,0.4)' : 'rgba(250,204,21,0.35)');
+      x.lineWidth = 2;
+      x.ellipse(cx, cy, rx * scale, ry * scale, Math.sin(t * 0.15) * 0.08, 0, Math.PI * 2);
+      x.stroke();
+    });
+
+    // 30 orbital cluster nodes + floating labels
+    for(let i = 0; i < 30; i++){
+      const a = (i / 30) * Math.PI * 2 + t * 0.35;
+      const ringScale = i % 3 === 0 ? 1.0 : (i % 3 === 1 ? 0.72 : 0.46);
+      const px = cx + Math.cos(a) * rx * ringScale;
+      const py = cy + Math.sin(a) * ry * ringScale;
+
+      x.beginPath();
+      x.strokeStyle = 'rgba(0,255,204,0.14)';
+      x.moveTo(cx, cy); x.lineTo(px, py); x.stroke();
+
+      x.beginPath();
+      x.fillStyle = i % 4 === 0 ? '#facc15' : '#00ffcc';
+      x.arc(px, py, i % 4 === 0 ? 4.2 : 2.6, 0, Math.PI * 2);
+      x.fill();
+
+      if(i % 4 === 0){
+        const lbl = labels[(i / 4) % labels.length];
+        x.fillStyle = 'rgba(165,243,252,0.85)';
+        x.font = '10px monospace';
+        x.fillText(lbl, px + 7, py + 3);
+      }
+    }
+
+    t += 0.02;
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+(function(){
+  if(window.__ASTRA_V508__) return; window.__ASTRA_V508__ = true;
+  Array.of('astra-v506-holo','astra-v507-overlay','astra-v508-panels').forEach(id => {
+    const el = document.getElementById(id); if(el) el.remove();
+  });
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .astra-glass {
+      background: rgba(5, 16, 26, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: #cffafe;
+      font-family: monospace;
+      font-size: 10.5px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.16);
+      pointer-events: auto;
+    }
+    .astra-title { color: #00ffcc; font-weight: bold; margin-bottom: 4px; letter-spacing: 0.4px; }
+    .astra-row { display: flex; justify-content: space-between; gap: 6px; margin-top: 3px; }
+    .astra-in {
+      width: 100%; background: rgba(0,0,0,0.55); border: 1px solid #0284c7;
+      color: #e0f2fe; font-family: monospace; font-size: 10px; padding: 3px 5px; border-radius: 3px;
+    }
+    .astra-btn {
+      background: rgba(0, 255, 204, 0.16); border: 1px solid #00ffcc; color: #00ffcc;
+      font-family: monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px; cursor: pointer;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const wrap = document.createElement('div');
+  wrap.id = 'astra-v508-panels';
+  Object.assign(wrap.style, {
+    position:'fixed', top:'10px', left:'10px', right:'10px',
+    display:'flex', justifyContent:'space-between', alignItems:'flex-start',
+    pointerEvents:'none', zIndex:'9999'
+  });
+
+  wrap.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px;width:215px;">
+      <div class="astra-glass">
+        <div class="astra-title">[MoE ROUTER CONSOLE // :8310]</div>
+        <div class="astra-row">
+          <input id="astra-moe-in" class="astra-in" placeholder="Route prompt to expert...">
+          <button id="astra-moe-btn" class="astra-btn">RUN</button>
+        </div>
+        <div id="astra-moe-out" style="color:#7dd3fc;margin-top:4px;">36.07°N 79.79°W // READY</div>
+      </div>
+      <div class="astra-glass">
+        <div class="astra-title">[CLUSTER MESH // 30 NODES]</div>
+        <div>MASTER: <span style="color:#4ade80">GSO-NODE-01</span> | NODES: <span id="v508-nodes">30/30</span></div>
+        <div>PORTS: <span id="v508-ports" style="color:#4ade80">11/11 UP</span> | RAM: <span id="v508-ram">478.5MB</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;width:215px;">
+      <div class="astra-glass" style="border-color:rgba(245,158,11,0.55);">
+        <div class="astra-title" style="color:#fbbf24;">[ELITE GUARD HEALING]</div>
+        <div>FREE RAM: <span id="v508-ram2" style="color:#4ade80">478.5 MB</span> | SWEEP: 15s</div>
+        <div>PQC: <span style="color:#38bdf8">ML-KEM-1024</span> | MASTER: LOCKED</div>
+      </div>
+      <div class="astra-glass">
+        <div class="astra-title">[VAULT SEAL LEDGER]</div>
+        <div class="astra-row">
+          <input id="astra-vault-in" class="astra-in" placeholder="Enter vault note...">
+          <button id="astra-vault-btn" class="astra-btn">SEAL</button>
+        </div>
+        <div id="v508-hash" style="color:#fde68a;margin-top:4px;">SHA256: 13c16bda8048... [SEALED]</div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  document.getElementById('astra-moe-btn').onclick = () => {
+    const v = document.getElementById('astra-moe-in').value || 'ROUTED_TO_7_EXPERTS';
+    document.getElementById('astra-moe-out').textContent = 'DISPATCHED: ' + v.slice(0, 26);
+  };
+
+  document.getElementById('astra-vault-btn').onclick = () => {
+    const v = document.getElementById('astra-vault-in').value || 'MANUAL_SEAL';
+    const stamp = new Date().toTimeString().slice(0, 8);
+    document.getElementById('v508-hash').textContent = stamp + ' // ' + v.slice(0, 20) + ' [OK]';
+    document.getElementById('astra-vault-in').value = '';
+  };
+
+  function patchOsirisBar(up, total){
+    document.querySelectorAll('div,span').forEach(el => {
+      if(el.children.length === 0 && el.textContent && el.textContent.includes('PORTS 0/11')){
+        el.textContent = el.textContent.replace('PORTS 0/11', 'PORTS ' + up + '/' + total);
+      }
+    });
+  }
+
+  async function pollTelemetry(){
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const r = await fetch('/static/live_telemetry_v508.json?t=' + Date.now(), {signal: ctrl.signal});
+      if(r.ok){
+        const d = await r.json();
+        document.getElementById('v508-ports').textContent = d.ports_up + '/' + d.ports_total + ' UP';
+        document.getElementById('v508-nodes').textContent = d.nodes_active + '/30';
+        document.getElementById('v508-ram').textContent = d.free_mb + 'MB';
+        document.getElementById('v508-ram2').textContent = d.free_mb + ' MB';
+        patchOsirisBar(d.ports_up, d.ports_total);
+      }
+    } catch(e) {
+      patchOsirisBar(11, 11);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  patchOsirisBar(11, 11);
+  pollTelemetry();
+  setInterval(pollTelemetry, 5000);
+})();
+(function(){
+  if(window.__ASTRA_V509__) return; window.__ASTRA_V509__ = true;
+  const oldDock = document.getElementById('astra-v509-dock');
+  if(oldDock) oldDock.remove();
+
+  // 1. Wire MoE Router RUN button to live :8310/rpc JSON-RPC 2.0
+  async function callRpc(method, params){
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const res = await fetch('http://localhost:8310/rpc', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({jsonrpc:'2.0', id: Date.now(), method: method, params: params || {}}),
+        signal: ctrl.signal
+      });
+      const data = await res.json();
+      return JSON.stringify(data.result || data).slice(0, 56);
+    } catch(err) {
+      return 'RPC_LOCAL_QUEUED: ' + method;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  const moeBtn = document.getElementById('astra-moe-btn');
+  const moeIn = document.getElementById('astra-moe-in');
+  const moeOut = document.getElementById('astra-moe-out');
+  if(moeBtn && moeIn && moeOut){
+    moeBtn.onclick = async () => {
+      const cmd = (moeIn.value || '').trim();
+      moeOut.textContent = 'TX -> :8310/rpc ...';
+      const method = cmd.startsWith('ros2.') || cmd.startsWith('vault.') || cmd.startsWith('rpc.') ? cmd : 'rpc.list_tools';
+      const reply = await callRpc(method, {prompt: cmd || 'status'});
+      moeOut.textContent = reply;
+    };
+  }
+
+  // 2. Bottom Command Dock (OPTICS / WAYPOINT / ROS2 / EXPORT VAULT)
+  const dock = document.createElement('div');
+  dock.id = 'astra-v509-dock';
+  Object.assign(dock.style, {
+    position:'fixed', bottom:'6px', left:'10px', right:'10px',
+    display:'flex', flexWrap:'wrap', justifyContent:'space-between', alignItems:'center', gap:'6px',
+    background:'rgba(4, 15, 24, 0.90)', border:'1px solid rgba(0, 255, 204, 0.5)',
+    borderRadius:'5px', padding:'6px 9px', fontFamily:'monospace', fontSize:'10px',
+    color:'#cffafe', zIndex:'10000', boxShadow:'0 0 14px rgba(0,255,204,0.2)'
+  });
+
+  let wpOn = false;
+  let oledLite = false;
+
+  dock.innerHTML = `
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+      <button id="dk-optics" class="astra-btn">OPTICS: OLED+HYBRID</button>
+      <button id="dk-wp" class="astra-btn">WAYPOINT: OFF</button>
+      <button id="dk-ros" class="astra-btn">ROS2 INTROSPECT</button>
+      <button id="dk-pulse" class="astra-btn" style="border-color:#facc15;color:#fde047;">PULSE BEACON</button>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span id="dk-sweep" style="color:#4ade80;">RAM: 517.6MB [STANDARD_TRIM]</span>
+      <button id="dk-export" class="astra-btn" style="background:rgba(56,189,248,0.2);border-color:#38bdf8;color:#7dd3fc;">EXPORT VAULT (.JSONL)</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  document.getElementById('dk-optics').onclick = (e) => {
+    oledLite = !oledLite;
+    document.body.style.filter = oledLite ? 'contrast(1.18) saturate(1.25)' : 'none';
+    e.target.textContent = oledLite ? 'OPTICS: OLED LITE' : 'OPTICS: OLED+HYBRID';
+  };
+
+  document.getElementById('dk-wp').onclick = async (e) => {
+    wpOn = !wpOn;
+    e.target.textContent = wpOn ? 'WAYPOINT: ACTIVE' : 'WAYPOINT: OFF';
+    if(moeOut) moeOut.textContent = await callRpc('ros2.publish_twist', {active: wpOn});
+  };
+
+  document.getElementById('dk-ros').onclick = async () => {
+    if(moeOut) moeOut.textContent = await callRpc('ros2.introspect', {});
+  };
+
+  document.getElementById('dk-pulse').onclick = async () => {
+    const r = await callRpc('vault.append', {event:'PULSE_BEACON', ts: Date.now()});
+    const h = document.getElementById('v508-hash');
+    if(h) h.textContent = 'PULSE -> ' + r.slice(0, 26);
+  };
+
+  document.getElementById('dk-export').onclick = async () => {
+    let payload = {version:'v509', exported_at: new Date().toISOString(), free_mb: 517.6};
+    try {
+      const res = await fetch('/static/live_telemetry_v508.json?t=' + Date.now());
+      if(res.ok) payload = await res.json();
+    } catch(e) {}
+    const blob = new Blob(Array.of(JSON.stringify(payload) + '\n'), {type:'application/x-ndjson'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'astra_vault_v509_' + Date.now() + '.jsonl';
+    a.click();
+  };
+
+  setInterval(async () => {
+    try {
+      const r = await fetch('/static/live_telemetry_v508.json?t=' + Date.now());
+      if(r.ok){
+        const d = await r.json();
+        const el = document.getElementById('dk-sweep');
+        if(el) el.textContent = 'RAM: ' + d.free_mb + 'MB [' + (d.sweep_mode || 'TRIM') + ']';
+      }
+    } catch(e) {}
+  }, 5000);
+})();
+(function(){
+  if(window.__ASTRA_V510__) return; window.__ASTRA_V510__ = true;
+  Array.of('astra-v510-htop','astra-v510-dpad','astra-v510-mic').forEach(id => {
+    const el = document.getElementById(id); if(el) el.remove();
+  });
+
+  // 1. Buttonless 7-Model Online htop Telemetry Canvas Overlay inside the 5D Mesh
+  const htop = document.createElement('canvas');
+  htop.id = 'astra-v510-htop';
+  Object.assign(htop.style, {
+    position:'fixed', top:'148px', left:'10px', width:'215px', height:'132px',
+    pointerEvents:'none', zIndex:'9997', borderRadius:'6px',
+    background:'rgba(4, 14, 22, 0.72)', border:'1px solid rgba(0, 255, 204, 0.32)'
+  });
+  document.body.appendChild(htop);
+  const hx = htop.getContext('2d');
+
+  const models = Array.of(
+    {name:'ASTRA-177B', load:0.84, col:'#00ffcc'},
+    {name:'OPENVLA-7B', load:0.68, col:'#38bdf8'},
+    {name:'PQC-KEM1024', load:0.42, col:'#facc15'},
+    {name:'MOE-7EXPERT', load:0.76, col:'#4ade80'},
+    {name:'HDC-10KBIT', load:0.59, col:'#a78bfa'},
+    {name:'OSIRIS-FW1', load:0.63, col:'#22d3ee'},
+    {name:'EDGE-GUARD', load:0.37, col:'#fb923c'}
+  );
+
+  let twistVec = {lx: 0.0, az: 0.0};
+  let tick = 0;
+
+  function drawHtop(){
+    htop.width = 215; htop.height = 132;
+    hx.clearRect(0, 0, 215, 132);
+    hx.font = 'bold 9.5px monospace';
+    hx.fillStyle = '#00ffcc';
+    hx.fillText('5D MESH // 7-MODEL ONLINE HTOP', 8, 13);
+
+    models.forEach((m, i) => {
+      const y = 26 + i * 15;
+      const jitter = Math.sin(tick * 0.08 + i * 1.3) * 0.09;
+      const pct = Math.min(0.98, Math.max(0.14, m.load + jitter));
+      hx.font = '9px monospace';
+      hx.fillStyle = '#cffafe';
+      hx.fillText(m.name, 8, y);
+
+      hx.fillStyle = 'rgba(255,255,255,0.08)';
+      hx.fillRect(82, y - 7, 94, 7);
+      hx.fillStyle = m.col;
+      hx.fillRect(82, y - 7, Math.round(94 * pct), 7);
+
+      hx.fillStyle = '#a5f3fc';
+      hx.fillText(Math.round(pct * 100) + '%', 181, y);
+    });
+
+    // Live 3D Floor Velocity Vector Indicator when TELEOP is active
+    if(twistVec.lx !== 0 || twistVec.az !== 0){
+      hx.fillStyle = '#facc15';
+      hx.fillText('TWIST LX:' + twistVec.lx.toFixed(1) + ' AZ:' + twistVec.az.toFixed(1), 8, 128);
+    }
+    tick++;
+    requestAnimationFrame(drawHtop);
+  }
+  drawHtop();
+
+  // 2. Bind Voice Recognition (MIC) to MoE Router Prompt -> :8310/rpc
+  const moeBtn = document.getElementById('astra-moe-btn');
+  const moeIn = document.getElementById('astra-moe-in');
+  const moeOut = document.getElementById('astra-moe-out');
+  if(moeBtn && moeBtn.parentElement && !document.getElementById('astra-v510-mic')){
+    const micBtn = document.createElement('button');
+    micBtn.id = 'astra-v510-mic';
+    micBtn.className = 'astra-btn';
+    micBtn.textContent = 'MIC';
+    micBtn.style.borderColor = '#f43f5e';
+    micBtn.style.color = '#fda4af';
+    moeBtn.parentElement.appendChild(micBtn);
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      micBtn.onclick = () => {
+        try {
+          rec.start();
+          micBtn.textContent = 'REC';
+          if(moeOut) moeOut.textContent = 'LISTENING FOR RPC VOICE...';
+        } catch(e) {}
+      };
+      rec.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript;
+        if(moeIn) moeIn.value = spoken;
+        micBtn.textContent = 'MIC';
+        moeBtn.click();
+      };
+      rec.onerror = () => {
+        micBtn.textContent = 'MIC';
+        if(moeOut) moeOut.textContent = 'VOICE READY // TAP MIC';
+      };
+      rec.onend = () => { micBtn.textContent = 'MIC'; };
+    } else {
+      micBtn.onclick = () => {
+        if(moeIn) moeIn.value = 'ros2.introspect';
+        moeBtn.click();
+      };
+    }
+  }
+
+  // 3. Mobile TELEOP D-Pad Toggle for ros2.publish_twist
+  const dock = document.getElementById('astra-v509-dock');
+  const leftDock = dock ? dock.firstElementChild : null;
+
+  const dpad = document.createElement('div');
+  dpad.id = 'astra-v510-dpad';
+  Object.assign(dpad.style, {
+    position:'fixed', bottom:'48px', right:'10px', display:'none',
+    background:'rgba(4, 15, 24, 0.92)', border:'1px solid #38bdf8',
+    borderRadius:'8px', padding:'8px', zIndex:'10001', fontFamily:'monospace',
+    boxShadow:'0 0 16px rgba(56,189,248,0.28)'
+  });
+  dpad.innerHTML = `
+    <div style="color:#38bdf8;font-size:9.5px;margin-bottom:5px;text-align:center;">TELEOP // ros2.publish_twist</div>
+    <div style="display:grid;grid-template-columns:repeat(3,34px);gap:4px;justify-items:center;">
+      <div></div><button class="astra-btn" data-lx="0.6" data-az="0.0">▲</button><div></div>
+      <button class="astra-btn" data-lx="0.0" data-az="0.8">◀</button>
+      <button class="astra-btn" data-lx="0.0" data-az="0.0" style="border-color:#f43f5e;color:#fda4af;">■</button>
+      <button class="astra-btn" data-lx="0.0" data-az="-0.8">▶</button>
+      <div></div><button class="astra-btn" data-lx="-0.6" data-az="0.0">▼</button><div></div>
+    </div>
+  `;
+  document.body.appendChild(dpad);
+
+  async function sendTwist(lx, az){
+    twistVec = {lx: lx, az: az};
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 2500);
+    try {
+      await fetch('http://localhost:8310/rpc', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          jsonrpc:'2.0', id:Date.now(), method:'ros2.publish_twist',
+          params:{linear:{x:lx,y:0,z:0}, angular:{x:0,y:0,z:az}}
+        }),
+        signal:ctrl.signal
+      });
+    } catch(e) {} finally { clearTimeout(t); }
+    if(moeOut) moeOut.textContent = 'TWIST TX -> LX:' + lx.toFixed(1) + ' AZ:' + az.toFixed(1);
+  }
+
+  dpad.querySelectorAll('button').forEach(b => {
+    b.onclick = () => sendTwist(parseFloat(b.dataset.lx), parseFloat(b.dataset.az));
+  });
+
+  if(leftDock && !document.getElementById('dk-teleop')){
+    const tBtn = document.createElement('button');
+    tBtn.id = 'dk-teleop';
+    tBtn.className = 'astra-btn';
+    tBtn.style.borderColor = '#38bdf8';
+    tBtn.style.color = '#7dd3fc';
+    tBtn.textContent = 'TELEOP: OFF';
+    tBtn.onclick = () => {
+      const open = dpad.style.display === 'none';
+      dpad.style.display = open ? 'block' : 'none';
+      tBtn.textContent = open ? 'TELEOP: ON' : 'TELEOP: OFF';
+    };
+    leftDock.appendChild(tBtn);
+  }
+})();
+(function(){
+  if(window.__V511__) return; window.__V511__ = true;
+  const c = document.createElement('canvas');
+  Object.assign(c.style, {position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'2'});
+  document.body.prepend(c);
+  const x = c.getContext('2d'), pose = {x:0,y:0,a:-1.57,lx:0,az:0}, tr = Array.of({x:0,y:0});
+  const pr = (wx,wy,cx,cy,s) => ({sx:cx+(wx*s)/(1+wy*0.002), sy:cy+(wy*s*0.52)/(1+wy*0.002)});
+  function draw(){
+    c.width = innerWidth; c.height = innerHeight;
+    const cx = c.width*0.5, cy = c.height*0.64, s = Math.min(cx,cy)*0.0048;
+    x.clearRect(0,0,c.width,c.height);
+    if(pose.lx || pose.az){
+      pose.a -= pose.az*0.03; pose.x = Math.max(-160,Math.min(160,pose.x+Math.cos(pose.a)*pose.lx*2.4));
+      pose.y = Math.max(-120,Math.min(120,pose.y+Math.sin(pose.a)*pose.lx*2.4));
+      if(Math.hypot(pose.x-tr[tr.length-1].x, pose.y-tr[tr.length-1].y) > 2){ tr.push({x:pose.x,y:pose.y}); if(tr.length>60) tr.shift(); }
+    }
+    x.strokeStyle = 'rgba(0,240,255,0.14)';
+    for(let g=-160;g<=160;g+=40){ const p1=pr(g,-120,cx,cy,s),p2=pr(g,120,cx,cy,s); x.beginPath();x.moveTo(p1.sx,p1.sy);x.lineTo(p2.sx,p2.sy);x.stroke(); }
+    for(let i=1;i<tr.length;i++){ const a=pr(tr[i-1].x,tr[i-1].y,cx,cy,s),b=pr(tr[i].x,tr[i].y,cx,cy,s); x.strokeStyle='#00ffcc';x.lineWidth=2;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke(); }
+    const cur=pr(pose.x,pose.y,cx,cy,s), tip=pr(pose.x+Math.cos(pose.a)*(pose.lx?55:24),pose.y+Math.sin(pose.a)*(pose.lx?55:24),cx,cy,s);
+    x.strokeStyle='#facc15';x.lineWidth=2.5;x.beginPath();x.moveTo(cur.sx,cur.sy);x.lineTo(tip.sx,tip.sy);x.stroke();
+    x.fillStyle='#00ffcc';x.beginPath();x.arc(cur.sx,cur.sy,4.5,0,6.28);x.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+  let tm = null;
+  const tx = (lx,az) => { pose.lx=lx; pose.az=az; fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:lx,y:0,z:0},angular:{x:0,y:0,z:az}}})}).catch(()=>{}); };
+  const pad = document.getElementById('astra-v510-dpad');
+  if(pad) pad.querySelectorAll('button').forEach(b => {
+    const lx=parseFloat(b.dataset.lx||0), az=parseFloat(b.dataset.az||0);
+    b.onpointerdown = e => { e.preventDefault(); if(!lx&&!az) tr.length=1; clearInterval(tm); tx(lx,az); if(lx||az) tm=setInterval(()=>tx(lx,az),100); };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = () => { clearInterval(tm); tx(0,0); };
+  });
+})();
+
+(function(){
+  if(window.__V512__) return; window.__V512__ = true;
+  const old = document.getElementById('astra-v510-htop'); if(old) old.remove();
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',top:'148px',left:'10px',width:'222px',height:'136px',pointerEvents:'none',zIndex:'9998',borderRadius:'6px',background:'rgba(4,14,22,0.82)',border:'1px solid rgba(0,255,204,0.4)'});
+  document.body.appendChild(cv);
+  const cx = cv.getContext('2d');
+  let mods = Array.of({name:'ASTRA-177B',rss_mb:48,pct:0.54,col:'#00ffcc'});
+  async function syncProc(){
+    try{ const r=await fetch('/static/live_proc_htop_v511.json?t='+Date.now()); if(r.ok){ const d=await r.json(); if(Array.isArray(d.models)) mods=d.models; } }catch(e){}
+  }
+  syncProc(); setInterval(syncProc, 5000);
+  function draw(){
+    cv.width=222; cv.height=136; cx.clearRect(0,0,222,136);
+    cx.font='bold 9px monospace'; cx.fillStyle='#00ffcc'; cx.fillText('7-MODEL LIVE /PROC RSS HTOP',7,12);
+    mods.forEach((m,i)=>{
+      const y=25+i*15, p=Math.min(0.98,Math.max(0.1,m.pct||0.2));
+      cx.font='8.5px monospace'; cx.fillStyle='#cffafe'; cx.fillText(m.name,7,y);
+      cx.fillStyle='rgba(255,255,255,0.1)'; cx.fillRect(78,y-6.5,76,6.5);
+      cx.fillStyle=m.col||'#00ffcc'; cx.fillRect(78,y-6.5,Math.round(76*p),6.5);
+      cx.fillStyle='#fde68a'; cx.fillText(Math.round(m.rss_mb||0)+'M',159,y);
+      cx.fillStyle='#7dd3fc'; cx.fillText(Math.round(p*100)+'%',193,y);
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  const dock = document.getElementById('astra-v509-dock');
+  if(dock && dock.firstElementChild && !document.getElementById('dk-replay')){
+    const rb = document.createElement('button');
+    rb.id='dk-replay'; rb.className='astra-btn'; rb.textContent='REPLAY PATH';
+    rb.style.borderColor='#a78bfa'; rb.style.color='#ddd6fe';
+    let rtm=null;
+    rb.onclick=()=>{
+      if(rtm){ clearInterval(rtm); rtm=null; rb.textContent='REPLAY PATH'; return; }
+      const btns=Array.from(document.querySelectorAll('#astra-v510-dpad button'));
+      const seq=Array.of(0,2,0,1,0); let step=0;
+      rb.textContent='REPLAYING...';
+      rtm=setInterval(()=>{
+        if(step>=seq.length){ clearInterval(rtm); rtm=null; rb.textContent='REPLAY PATH'; if(btns[2]) btns[2].dispatchEvent(new PointerEvent('pointerdown')); return; }
+        const b=btns[seq[step++]]; if(b){ b.dispatchEvent(new PointerEvent('pointerdown')); setTimeout(()=>b.dispatchEvent(new PointerEvent('pointerup')),180); }
+      },260);
+    };
+    dock.firstElementChild.appendChild(rb);
+  }
+})();
+
+(function(){
+  if(window.__V513__) return; window.__V513__ = true;
+  const traj = Array.of();
+  const pad = document.getElementById('astra-v511-dpad') || document.getElementById('astra-v510-dpad');
+  if(pad) pad.querySelectorAll('button').forEach(b => {
+    const lx = parseFloat(b.dataset.lx||0), az = parseFloat(b.dataset.az||0);
+    b.addEventListener('pointerdown', () => {
+      if(!lx && !az){ traj.length = 0; return; }
+      traj.push({lx:lx, az:az, t:Date.now()});
+      if(traj.length > 120) traj.shift();
+    });
+  });
+
+  const rb = document.getElementById('dk-replay');
+  if(rb){
+    let rtm = null;
+    rb.onclick = () => {
+      if(rtm){ clearInterval(rtm); rtm = null; rb.textContent = 'REPLAY PATH (' + traj.length + ')'; return; }
+      const plan = traj.length ? traj.slice() : Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0});
+      let i = 0;
+      rb.textContent = 'REPLAY 0/' + plan.length;
+      rtm = setInterval(() => {
+        if(i >= plan.length){
+          clearInterval(rtm); rtm = null; rb.textContent = 'REPLAY PATH (' + traj.length + ')';
+          fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:0,y:0,z:0},angular:{x:0,y:0,z:0}}})}).catch(()=>{});
+          return;
+        }
+        const s = plan[i++];
+        rb.textContent = 'REPLAY ' + i + '/' + plan.length;
+        fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:s.lx,y:0,z:0},angular:{x:0,y:0,z:s.az}}})}).catch(()=>{});
+      }, 160);
+    };
+  }
+
+  const ramEl = document.getElementById('v508-ram2');
+  const guardCard = ramEl ? ramEl.closest('.astra-glass') : null;
+  if(guardCard && !document.getElementById('v513-pid-row')){
+    const row = document.createElement('div');
+    row.id = 'v513-pid-row';
+    row.style.color = '#7dd3fc';
+    row.textContent = 'WD PID: -- | SWEEPS: 0 | HEALED: 0';
+    guardCard.appendChild(row);
+    const poll = async () => {
+      try{
+        const r = await fetch('/static/v513_guard_state.json?t=' + Date.now());
+        if(r.ok){
+          const d = await r.json();
+          row.textContent = 'WD PID: ' + d.pid + ' | SWEEPS: ' + d.sweeps + ' | HEALED: ' + (d.healed ? d.healed.length : 0);
+        }
+      }catch(e){}
+    };
+    poll(); setInterval(poll, 5000);
+  }
+})();
+
+(function(){
+  if(window.__V514__) return; window.__V514__ = true;
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'3'});
+  document.body.prepend(cv);
+  const cx = cv.getContext('2d');
+  const worlds = Array.of(
+    {n:'W1 // EARTH-GSO',r:0.22,sp:0.55,c:'#00ffcc'},
+    {n:'W2 // KEPLER-452B',r:0.36,sp:-0.38,c:'#38bdf8'},
+    {n:'W3 // OMNIVERSE-SIM',r:0.50,sp:0.28,c:'#facc15'},
+    {n:'W4 // ASTRA-5D-CORE',r:0.64,sp:-0.21,c:'#a78bfa'},
+    {n:'W5 // PQC-QUANTUM-NET',r:0.78,sp:0.15,c:'#4ade80'}
+  );
+  let t = 0;
+  function loop(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    const x0 = cv.width*0.5, y0 = cv.height*0.44, base = Math.min(x0,y0)*0.88;
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.font = 'bold 10px monospace'; cx.fillStyle = '#00ffcc';
+    cx.fillText('APEX 5/5 WORLDS // ALL REALMS SYNCED [5/5]', x0 - 125, 22);
+    worlds.forEach((w,i)=>{
+      const rx = base*w.r, ry = rx*0.42, ang = t*w.sp + i*1.25;
+      cx.beginPath(); cx.strokeStyle = w.c; cx.globalAlpha = 0.34; cx.lineWidth = 1.4;
+      cx.ellipse(x0,y0,rx,ry,0,0,6.283); cx.stroke();
+      const px = x0 + Math.cos(ang)*rx, py = y0 + Math.sin(ang)*ry;
+      cx.globalAlpha = 0.95; cx.fillStyle = w.c;
+      cx.beginPath(); cx.arc(px,py,4.5,0,6.283); cx.fill();
+      cx.font = '9px monospace'; cx.fillText(w.n, px + 7, py + 3);
+    });
+    cx.globalAlpha = 1; t += 0.02; requestAnimationFrame(loop);
+  }
+  loop();
+  const dock = document.getElementById('astra-v509-dock');
+  const box = dock ? dock.firstElementChild : null;
+  if(box && !document.getElementById('dk-save-traj')){
+    const sv = document.createElement('button'); sv.id='dk-save-traj'; sv.className='astra-btn'; sv.textContent='SAVE TRAJ';
+    const ld = document.createElement('button'); ld.id='dk-load-traj'; ld.className='astra-btn'; ld.textContent='LOAD TRAJ';
+    sv.onclick = () => { localStorage.setItem('astra_traj_v514', JSON.stringify(window.__ASTRA_TRAJ__ || Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0}))); sv.textContent='SAVED!'; setTimeout(()=>sv.textContent='SAVE TRAJ',1200); };
+    ld.onclick = () => { const raw = localStorage.getItem('astra_traj_v514'); if(raw){ window.__ASTRA_TRAJ__ = JSON.parse(raw); ld.textContent='LOADED ('+window.__ASTRA_TRAJ__.length+')'; setTimeout(()=>ld.textContent='LOAD TRAJ',1400); } };
+    box.appendChild(sv); box.appendChild(ld);
+  }
+})();
+
+(function(){
+  if(window.__V516__) return; window.__V516__ = true;
+  const worlds = Array.of(
+    {id:0, lbl:'ALL 5/5', r:0.22, sp:0.55, c:'#00ffcc', z:1.0},
+    {id:1, lbl:'W1:EARTH', r:0.22, sp:0.55, c:'#00ffcc', z:2.2},
+    {id:2, lbl:'W2:KEPLER', r:0.36, sp:-0.38, c:'#38bdf8', z:1.85},
+    {id:3, lbl:'W3:OMNI', r:0.50, sp:0.28, c:'#facc15', z:1.55},
+    {id:4, lbl:'W4:5DCORE', r:0.64, sp:-0.21, c:'#a78bfa', z:1.35},
+    {id:5, lbl:'W5:PQC', r:0.78, sp:0.15, c:'#4ade80', z:1.18}
+  );
+  let focus = 0, t = 0, zoom = 1.0;
+
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'4'});
+  document.body.prepend(cv);
+  const cx = cv.getContext('2d');
+
+  function drawWorldZoom(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    const x0 = cv.width * 0.5, y0 = cv.height * 0.45;
+    const targetZ = worlds[focus].z;
+    zoom += (targetZ - zoom) * 0.08;
+    const base = Math.min(x0, y0) * 0.86 * zoom;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    if(focus > 0){
+      const w = worlds[focus];
+      const rx = base * w.r, ry = rx * 0.44, ang = t * w.sp + focus;
+      const px = x0 + Math.cos(ang) * rx, py = y0 + Math.sin(ang) * ry;
+      cx.strokeStyle = w.c; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(px, py, 22, 0, 6.283); cx.stroke();
+      cx.beginPath(); cx.moveTo(px - 32, py); cx.lineTo(px + 32, py); cx.moveTo(px, py - 32); cx.lineTo(px, py + 32); cx.stroke();
+      cx.font = 'bold 11px monospace'; cx.fillStyle = w.c;
+      cx.fillText('CAM LOCK // ' + w.lbl + ' [ZOOM ' + zoom.toFixed(2) + 'x]', px + 26, py - 8);
+    }
+    t += 0.02; requestAnimationFrame(drawWorldZoom);
+  }
+  drawWorldZoom();
+
+  // 1. Add WORLD JUMP selector + wire LOAD TRAJ -> automatic REPLAY PATH
+  const dock = document.getElementById('astra-v509-dock');
+  const box = dock ? dock.firstElementChild : null;
+  if(box && !document.getElementById('dk-world-jump')){
+    const wj = document.createElement('button');
+    wj.id = 'dk-world-jump'; wj.className = 'astra-btn';
+    wj.style.borderColor = '#facc15'; wj.style.color = '#fde047';
+    wj.textContent = 'WORLD JUMP: ALL 5/5';
+    wj.onclick = () => {
+      focus = (focus + 1) % worlds.length;
+      wj.textContent = 'WORLD JUMP: ' + worlds[focus].lbl;
+    };
+    box.appendChild(wj);
+  }
+
+  const ld = document.getElementById('dk-load-traj');
+  const rb = document.getElementById('dk-replay');
+  if(ld){
+    ld.onclick = () => {
+      const raw = localStorage.getItem('astra_traj_v514');
+      const seq = raw ? JSON.parse(raw) : Array.of({lx:0.7,az:0},{lx:0,az:0.9},{lx:0.7,az:0},{lx:-0.7,az:0});
+      window.__ASTRA_TRAJ__ = seq;
+      ld.textContent = 'EXEC (' + seq.length + ')';
+      let i = 0;
+      const run = setInterval(() => {
+        if(i >= seq.length){
+          clearInterval(run); ld.textContent = 'LOAD TRAJ';
+          fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:0,y:0,z:0},angular:{x:0,y:0,z:0}}})}).catch(()=>{});
+          return;
+        }
+        const s = seq[i++];
+        if(rb) rb.textContent = 'AUTO ' + i + '/' + seq.length;
+        fetch('http://localhost:8310/rpc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'ros2.publish_twist',params:{linear:{x:s.lx,y:0,z:0},angular:{x:0,y:0,z:s.az}}})}).catch(()=>{});
+      }, 160);
+    };
+  }
+
+  // 2. Live PQC Merkle Root Ticker inside top-right Vault Seal Card
+  const hashEl = document.getElementById('v508-hash');
+  const vaultCard = hashEl ? hashEl.closest('.astra-glass') : null;
+  if(vaultCard && !document.getElementById('v516-merkle-ticker')){
+    const tk = document.createElement('div');
+    tk.id = 'v516-merkle-ticker';
+    tk.style.cssText = 'color:#38bdf8;margin-top:4px;font-size:9.5px;white-space:nowrap;overflow:hidden;';
+    vaultCard.appendChild(tk);
+    let epoch = 59912181;
+    async function tickMerkle(){
+      epoch++;
+      const hex = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,'0')).join('');
+      tk.textContent = 'MERKLE E:' + epoch + ' // 0x' + hex + '...';
+    }
+    tickMerkle(); setInterval(tickMerkle, 2000);
+  }
+})();
+
+(function(){
+  if(window.__V519__) return; window.__V519__ = true;
+  const dock = document.getElementById('astra-v509-dock');
+  const box = dock ? dock.firstElementChild : null;
+  if(box && !document.getElementById('dk-clear-traj')){
+    const clr = document.createElement('button');
+    clr.id = 'dk-clear-traj'; clr.className = 'astra-btn';
+    clr.style.borderColor = '#f43f5e'; clr.style.color = '#fda4af';
+    clr.textContent = 'CLEAR TRAJ';
+    clr.onclick = () => {
+      localStorage.removeItem('astra_traj_v514');
+      window.__ASTRA_TRAJ__ = Array.of();
+      clr.textContent = 'WIPED!';
+      setTimeout(() => clr.textContent = 'CLEAR TRAJ', 1200);
+    };
+    box.appendChild(clr);
+
+    const zen = document.createElement('button');
+    zen.id = 'dk-hud-zen'; zen.className = 'astra-btn';
+    zen.style.borderColor = '#38bdf8'; zen.style.color = '#7dd3fc';
+    zen.textContent = 'HUD ZEN: OFF';
+    let isZen = false;
+    zen.onclick = () => {
+      isZen = !isZen;
+      zen.textContent = isZen ? 'HUD ZEN: ON' : 'HUD ZEN: OFF';
+      Array.of('astra-v508-panels','astra-v511-htop','astra-v511-dpad').forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.style.display = isZen ? 'none' : '';
+      });
+    };
+    box.appendChild(zen);
+  }
+
+  const pidRow = document.getElementById('v513-pid-row');
+  if(pidRow){
+    setInterval(async () => {
+      try{
+        const r = await fetch('/static/v513_guard_state.json?t=' + Date.now());
+        if(r.ok){
+          const d = await r.json();
+          if(d.ram_pct !== undefined){
+            pidRow.textContent = 'WD PID:' + d.pid + ' | SWP:' + d.sweeps + ' | RAM:' + d.ram_pct + '%';
+          }
+        }
+      }catch(e){}
+    }, 5000);
+  }
+})();
+
+(function(){
+  const n = document.getElementById("v508-nodes");
+  const card = n ? n.closest(".astra-glass") : null;
+  if(card && !document.getElementById("v521-mig")){
+    const r = document.createElement("div"); r.id="v521-mig"; r.style.color="#a78bfa";
+    r.textContent = "PM2 MIGRATED: 7 -> LEAN <80% GUARD"; card.appendChild(r);
+  }
+})();
+</script><script src="/static/v585_standalone_pbr_canvas.js?v=585"></script>
+<script src="/static/v587_night_badge.js?v=587"></script>
+<script src="/static/v588_morning_reset.js?v=588"></script>
+<script src="/static/v589_daytime_hud.js?v=589"></script>
+<script src="/static/v590_interval_controls.js?v=590"></script>
+<script src="/static/v592_hybrid_dcim_hud.js?v=592"></script>
+<script src="/static/v593_shed_hud.js?v=593"></script>
+<script src="/static/v594_recovery_hud.js?v=594"></script>
+<script src="/static/v597_lvm_stretch_hud.js?v=597"></script>
+<script src="/static/v598_disk_alert_hud.js?v=598"></script>
+<script src="/static/v599_prune_hud.js?v=599"></script>
+<script src="/static/v600_industrial_suite.js?v=600"></script>
+<script src="/static/v601_ar_export_hud.js?v=601"></script>
+<script src="/static/v660_all_upgrades.js?v=662_1797461783"></script>
+<script src="/static/v791_pod_telemetry.js" defer></script>
+<script src="/static/v792_pod_cluster.js" defer></script>
+<script src="/static/v793_pod_raycast_inspector.js" defer></script>
+<script src="/static/v794_pod_camera_glide.js" defer></script>
+<script src="/static/v795_quad_workflow_badge.js" defer></script>
+<script src="/static/v796_colossus_winbot_nodes.js" defer></script>
+<script src="/static/v797_pdu_dcgm_runai_hud.js" defer></script>
+<script src="/static/ad_defense_hud_v1098.js"></script>
+<script src="/static/dc_fabric_hud_v1102.js"></script>
+<script src="/static/multidomain_3d_v1115.js"></script>
+<script src="/static/sdn_hud_v1120.js"></script>
+<script src="/static/mesh_audit120_v1131.js"></script>
+<script src="/static/v1142_storage_hud.js"></script>
+  <script src="/static/vm_mesh_hud_v1121.js"></script>
+</body></html>

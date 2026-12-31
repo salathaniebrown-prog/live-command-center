@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/infra_blueprints/libvirt_single_gpu_hooks.sh

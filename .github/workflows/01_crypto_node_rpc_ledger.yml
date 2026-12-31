@@ -1,0 +1,8 @@
+name: Public-Reference-Crypto-Node-and-x402-Settlement
+# Upstream patterns: ethereum/go-ethereum, solana-labs/solana, base-org/node, coinbase/x402
+on: [workflow_dispatch]
+jobs:
+  verify-rpc-and-ledger:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Verify EVM/Solana RPC finality, EIP-1559 gas bounds & SQLite WAL Merkle receipts"

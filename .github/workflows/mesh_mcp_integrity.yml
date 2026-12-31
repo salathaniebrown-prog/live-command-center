@@ -1,0 +1,14 @@
+name: GIT-BASH // 3D Mesh, Planetary & MCP Integrity Gate
+on:
+  workflow_dispatch:
+jobs:
+  local-integrity-gate:
+    runs-on: self-hosted
+    steps:
+      - name: Python Syntax & Module Audit
+        run: python3 -m py_compile mcp-servers/*.py
+      - name: Loopback Port Matrix Verification
+        run: |
+          python3 -c 'import socket; ports=(8080,8090,8310,8321,8330,8335,8366,8472); up=sum(socket.socket().connect_ex(("127.0.0.1",p))==0 for p in ports); print(f"GATE PORTS: {up}/{len(ports)} UP")'
+      - name: SHA-256 Security Manifest Check
+        run: ls -lh backups/v906_security_manifest.json

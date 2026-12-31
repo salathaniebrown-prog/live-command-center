@@ -98,7 +98,7 @@ class EdgeLinuxDaemon:
             print(f"[!] Git sync notice: {e}")
 
         try:
-            subprocess.Popen(["termux-tts-speak", "Jeti edge daemon online. GitHub Linux integration live."], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", "Jeti edge daemon online. GitHub Linux integration live."], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

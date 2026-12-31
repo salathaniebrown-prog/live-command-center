@@ -1,0 +1,12 @@
+name: ASTRA-5REPO-DATACENTER-GATE
+on:
+  push:
+    branches: [ main ]
+jobs:
+  local-datacenter-audit:
+    runs-on: self-hosted
+    steps:
+      - name: AST & Exit-Code Security Gate
+        run: python3 scripts/shell_catcher_guard.py
+      - name: Flash I/O & Port Sentinel Check
+        run: python3 scripts/io_health_guard.py && python3 scripts/port_sentinel.py

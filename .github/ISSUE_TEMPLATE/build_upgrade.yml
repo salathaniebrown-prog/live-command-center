@@ -1,0 +1,20 @@
+name: Sovereign Build / Module Upgrade
+description: Track a new microservice, agent connector, or infrastructure upgrade
+labels: ["build", "upgrade"]
+body:
+  - type: dropdown
+    id: target_repo
+    attributes:
+      label: Target Repository Scope
+      options:
+        - All 3 Repos (GIT-BASH + ASTRA + ALSTRA)
+        - GIT-BASH only
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Architecture & Port Specification
+      placeholder: Specify ports, RPC methods, and SQLite WAL tables...
+    validations:
+      required: true

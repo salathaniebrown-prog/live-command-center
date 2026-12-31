@@ -1,0 +1,38 @@
+{
+  "gen_num": 26,
+  "genome": {
+    "kp_pitch": 0.7016,
+    "kd_pitch": 0.4035,
+    "kp_roll": 0.6417,
+    "kd_roll": 0.5668,
+    "thrust_trim": 0.8111,
+    "thermal_derate": 0.7402
+  },
+  "fitness": 97.084,
+  "mode": "AUTONOMOUS-MUTATE",
+  "pilot_input": {
+    "pitch": 0.0,
+    "roll": 0.0,
+    "thrust": 0.7466,
+    "ts": 1795820413
+  },
+  "pods": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "active_gen": "GEN-3719",
+  "code_path": "/data/data/com.termux/files/home/live-command-center/builds/astra_jet/mutations/bridge_gen_3719.py",
+  "last_hmac": "E08F0EB8921EE1194D6C7996",
+  "updated_ts": 1796243397,
+  "model": "SalathanieAI",
+  "model_role": "PRIMARY_SUPERCOMPUTER",
+  "model_hmac": "D6370B8C0FF459D31E61CF2A",
+  "nasa_jet_sync_ts": 1795372400,
+  "nasa_hazard_score": 0.25,
+  "nasa_events_count": 5,
+  "flying_car_mode": "JET-CRUISE",
+  "flying_car_airborne": true,
+  "flying_car_hmac": "9FCA8B6957AD5121F40D379C"
+}

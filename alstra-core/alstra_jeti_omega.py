@@ -94,7 +94,7 @@ class JetiOmegaEngine:
         # Trigger Android TTS voice output for Jeti confirmation
         speech_text = "Master Trinity convergence finalized. Jeti virtual co-pilot supercomputer established. Universal Omni-Memory is online. Total global sync locked in. Ready to execute with absolute sovereignty."
         try:
-            subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", speech_text], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

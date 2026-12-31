@@ -1,0 +1,64 @@
+name: GIT-BASH // 3D Mesh & MCP Integrity Gate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  ast-and-mesh-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GIT-BASH
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install MCP SDK
+        run: |
+          python -m pip install --upgrade pip
+          pip install mcp fastmcp
+
+      - name: Shell-Catcher & AST Integrity Gate
+        run: |
+          python - << 'PY'
+          import ast, pathlib, py_compile
+          base = pathlib.Path("mcp-servers")
+          for f in sorted(base.glob("*.py")):
+              py_compile.compile(str(f), doraise=True)
+              ast.parse(f.read_text())
+              print("AST_OK:", f.name)
+          PY
+
+      - name: Verify JSON & WebGL HUD Assets
+        run: |
+          python - << 'PY'
+          import json, pathlib
+          base = pathlib.Path("mcp-servers")
+          for j in sorted(base.glob("*.json")):
+              json.loads(j.read_text())
+              print("JSON_OK:", j.name)
+          for asset in ("hud_3d.html", "hud.css", "hud.js", "mesh_supervisor.sh"):
+              p = base / asset
+              assert p.exists() and p.stat().st_size > 0, f"MISSING:{asset}"
+              print("ASSET_OK:", asset)
+          PY
+
+      - name: Smoke-Test Core Modules
+        run: |
+          python - << 'PY'
+          import sys
+          sys.path.insert(0, "mcp-servers")
+          import coding_core, orbit_persist, json_watchdog, telemetry_spine, git_bash_mcp, mesh_3d
+          audit = coding_core.audit_codebase()
+          assert audit["healthy_modules"].split("/")[0] == audit["healthy_modules"].split("/")[1]
+          print("CORE_AUDIT_OK:", audit["healthy_modules"])
+          PY
+
+      - name: Run End-to-End ROC & Mesh Test Suite
+        run: python -m unittest discover -s tests -v

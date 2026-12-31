@@ -10,10 +10,10 @@ subprocess.run(["termux-wake-lock"], check=False)
 
 def broadcast_url(url):
     open(URL_FILE, "w").write(url)
-    subprocess.Popen(["termux-clipboard-set", url])
+    pass # SILENCED: pass # SILENCED: subprocess.Popen(["termux-clipboard-set", url])
     open_cmd = f"termux-open-url '{url}'"
     subprocess.Popen([
-        "termux-notification",
+        pass # SILENCED: pass # SILENCED: "termux-notification",
         "--id", "astra-cf-tunnel",
         "--ongoing",
         "--title", "ASTRA EDGE TUNNEL LIVE",

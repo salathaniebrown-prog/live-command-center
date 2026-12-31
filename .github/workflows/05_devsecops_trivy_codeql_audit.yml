@@ -1,0 +1,8 @@
+name: Public-Reference-Cybersecurity-Trivy-CodeQL-Guard
+# Upstream patterns: aquasecurity/trivy, github/codeql-action, sigstore/cosign, OWASP/nettacker
+on: [workflow_dispatch]
+jobs:
+  security-audit:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/shell_catcher_guard.py && python3 scripts/ast_diff_alert.py --check-only

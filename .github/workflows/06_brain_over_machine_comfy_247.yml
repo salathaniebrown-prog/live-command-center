@@ -1,0 +1,8 @@
+name: Brain-Over-Machine-ComfyUI-247-Resolver
+# Upstream patterns: ComfyUI, ComfyUI-Manager, ComfyUI-Crystools, ComfyUI-Impact-Pack, ComfyUI-GGUF, comfyui_controlnet_aux
+on: [workflow_dispatch, schedule]
+jobs:
+  comfyui-247-self-heal:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/comfy_pc_datacenter_pack.py && python3 scripts/comfy_247_resolver.py

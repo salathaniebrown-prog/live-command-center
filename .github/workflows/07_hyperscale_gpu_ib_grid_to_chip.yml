@@ -1,0 +1,8 @@
+name: Hyperscale-GPU-ColdPlate-InfiniBand-GridToChip
+# Public & Private Main Refs: NVIDIA/nccl, openucx/ucx, sonic-net/sonic-buildimage, openbmc/openbmc, OCP-ORv3
+on: [workflow_dispatch]
+jobs:
+  verify-hyperscale-fabric-and-power:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/hyperscale_ai_center_v1028.py

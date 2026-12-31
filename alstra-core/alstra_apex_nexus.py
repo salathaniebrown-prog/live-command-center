@@ -94,7 +94,7 @@ class ApexNexusEngine:
         gc.collect()
 
         try:
-            subprocess.Popen(["termux-tts-speak", "Alstra apex nexus fully initialized. All systems live and operational."], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", "Alstra apex nexus fully initialized. All systems live and operational."], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

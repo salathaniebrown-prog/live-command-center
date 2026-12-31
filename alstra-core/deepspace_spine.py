@@ -144,7 +144,7 @@ async def ask_jeti(request: dict):
         ai_text = response.text.replace("*", "").strip()
 
         try:
-            subprocess.Popen(["termux-tts-speak", ai_text], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", ai_text], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

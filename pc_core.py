@@ -142,7 +142,7 @@ def run_wf(wf_id):
 
 def trigger_android_alert(msg):
     safe = msg.replace('"', "'")[:140]
-    subprocess.Popen("command -v termux-vibrate >/dev/null && termux-vibrate -d 300; command -v termux-notification >/dev/null && termux-notification -t 'ASTRA HUD ALERT' -c \"" + safe + "\" --id astra-hud", shell=True)
+    pass # SILENCED: pass # SILENCED: subprocess.Popen("command -v termux-vibrate >/dev/null && termux-vibrate -d 300; command -v termux-notification >/dev/null && termux-notification -t 'ASTRA HUD ALERT' -c \"" + safe + "\" --id astra-hud", shell=True)
 
 def check_alerts(load, mem_pct, on_cnt):
     do_heal = False

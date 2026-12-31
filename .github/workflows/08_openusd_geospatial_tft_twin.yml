@@ -1,0 +1,8 @@
+name: OpenUSD-Geospatial-USGS-SimReady-TFT-DigitalTwin
+# Upstream patterns: PixarAnimationStudios/OpenUSD, NVIDIA-Omniverse/SimReady, pytorch-forecasting/TFT, USGS-3DEP
+on: [workflow_dispatch]
+jobs:
+  compose-openusd-and-tft-twin:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/openusd_geospatial_twin_v1030.py

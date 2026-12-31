@@ -90,7 +90,7 @@ class ArtifactAutomationEngine:
         gc.collect()
 
         try:
-            subprocess.Popen(["termux-tts-speak", "Artifact to image automation pipeline online. Super deep reasoning engaged."], stderr=subprocess.DEVNULL)
+            pass # MUTED_TTS: subprocess.Popen(["termux-tts-speak", "Artifact to image automation pipeline online. Super deep reasoning engaged."], stderr=subprocess.DEVNULL)
         except Exception:
             pass
 

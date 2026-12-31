@@ -1,0 +1,14 @@
+{
+  "title": "Chapter 1 Edge OMS. Chapter 2 FIX Gateway",
+  "slug": "chapter_1_edge_oms_chapter_2",
+  "source_type": "inline_text",
+  "chapters": [
+    "Chapter 1 Edge OMS. Chapter 2 FIX Gateway"
+  ],
+  "files": [
+    "app.py",
+    "README.md",
+    "manifest.json"
+  ],
+  "created_ts": 1795309427
+}

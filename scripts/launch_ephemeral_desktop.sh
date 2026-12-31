@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/scripts/launch_ephemeral_desktop.sh

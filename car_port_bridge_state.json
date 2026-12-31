@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "ts": 1796239736,
+  "bridge_port": 8132,
+  "mode": "JET-CRUISE",
+  "avatars": [
+    "SalathanieAI",
+    "ASTRA CORE v10",
+    "SIMLI TRINITY-2"
+  ],
+  "host_ram_pct": 83.82,
+  "solar": {
+    "ok": true,
+    "ts": 1796239736,
+    "source": "SOLAR-PV-SUPERCOMPUTER",
+    "power_mode": "SOLAR-SURPLUS-SUPERCOMPUTE",
+    "solar": {
+      "array_capacity_kw": 6.4,
+      "solar_w": 3840.0,
+      "mppt_v": 412.0,
+      "mppt_a": 9.32
+    },
+    "supercomputer": {
+      "model": "SalathanieAI",
+      "avatars": [
+        "SalathanieAI",
+        "ASTRA CORE v10",
+        "SIMLI TRINITY-2"
+      ],
+      "supercomputer_w": 1480.0,
+      "avionics_bus_w": 420.0,
+      "total_load_w": 1900.0,
+      "net_charge_w": 1940.0,
+      "battery_soc_pct": 91.5
+    },
+    "host_ram": {
+      "ts": 1796239736,
+      "ram_pct": 83.81,
+      "total_mb": 3416,
+      "used_mb": 2863,
+      "avail_mb": 553,
+      "severity": "ELEVATED"
+    },
+    "hmac_sig": "54A8A30D44876B2AA5B5FBBD"
+  },
+  "online_ports": [
+    8088,
+    8090,
+    8095,
+    8125
+  ],
+  "ports": [
+    {
+      "port": 8088,
+      "online": true,
+      "http_status": 200,
+      "rtt_ms": 576.1
+    },
+    {
+      "port": 8090,
+      "online": true,
+      "http_status": 200,
+      "rtt_ms": 194.2
+    },
+    {
+      "port": 8095,
+      "online": true,
+      "http_status": 200,
+      "rtt_ms": 317.9
+    },
+    {
+      "port": 8099,
+      "online": false,
+      "http_status": null,
+      "rtt_ms": 2.8
+    },
+    {
+      "port": 8108,
+      "online": false,
+      "http_status": null,
+      "rtt_ms": 8.7
+    },
+    {
+      "port": 8121,
+      "online": false,
+      "http_status": null,
+      "rtt_ms": 3.5
+    },
+    {
+      "port": 8125,
+      "online": true,
+      "http_status": 501,
+      "rtt_ms": 184.2
+    },
+    {
+      "port": 8151,
+      "online": false,
+      "http_status": null,
+      "rtt_ms": 2.7
+    },
+    {
+      "port": 8165,
+      "online": false,
+      "http_status": null,
+      "rtt_ms": 2.8
+    }
+  ],
+  "sensors": {
+    "battery_v": 402.4,
+    "battery_soc_pct": 88.0,
+    "gps": {
+      "lat": 36.0726,
+      "lon": -79.792,
+      "alt_m": 272.0,
+      "speed_kmh": 0.0,
+      "sats": 14
+    },
+    "wifi": {
+      "ssid": "SALATHANIE-LINK",
+      "rssi_dbm": -48,
+      "link_mbps": 866
+    }
+  },
+  "recovered_workers": [],
+  "pm2_summary": [],
+  "from_disk_cache": false,
+  "hmac_sig": "7A00E6F293DF1B89B49D0797"
+}

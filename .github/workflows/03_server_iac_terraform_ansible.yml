@@ -1,0 +1,8 @@
+name: Public-Reference-Server-IaC-Terraform-Ansible
+# Upstream patterns: hashicorp/terraform, ansible/ansible, hashicorp/vault, caddyserver/caddy
+on: [workflow_dispatch]
+jobs:
+  reconcile-baremetal:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Drift-check bare-metal servers, TLS reverse proxies & Vault/MPC key policies"

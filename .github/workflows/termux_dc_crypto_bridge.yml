@@ -1,0 +1,18 @@
+name: Termux DC Crypto Enclave & IPsec Fabric Workflow
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mcp-servers/plugins_v623/dc_crypto_interconnect_v1101.py'
+      - 'scripts/termux_dc_bridge_workflow.sh'
+
+jobs:
+  termux-fabric-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Termux DC Bridge Script & Telemetry Plugin
+        run: |
+          bash -n scripts/termux_dc_bridge_workflow.sh
+          python3 -m py_compile mcp-servers/plugins_v623/dc_crypto_interconnect_v1101.py
+          grep -q "AES-256-GCM-SHA384" mcp-servers/plugins_v623/dc_crypto_interconnect_v1101.py

@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/projects/GIT-BASH/mcp-servers/egpu_error43_stream_engine.py

@@ -1,0 +1,8 @@
+name: SpringBoot-Micrometer-FastAPI-OTel-Jaeger-Adaptive-Sampling
+# Upstream patterns: micrometer-metrics/tracing, open-telemetry/opentelemetry-python-contrib, jaegertracing/jaeger
+on: [workflow_dispatch]
+jobs:
+  run-polyglot-tracing-and-sampling:
+    runs-on: self-hosted
+    steps:
+      - run: python3 scripts/otel_jaeger_micrometer_v1065.py

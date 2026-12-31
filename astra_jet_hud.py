@@ -1,3 +1,17 @@
+import sys as _top_sys
+_top_sys.path.insert(0, "/data/data/com.termux/files/home/projects/GIT-BASH/scripts")
+from v1123_cluster_forecast_pulse import get_cluster_forecast
+
+import sys as _v1116_sys
+_v1116_sys.path.insert(0, "/data/data/com.termux/files/home/projects/GIT-BASH/scripts")
+from v1099_autonomous_5d_telemetry import run_virtual_auto_audit
+from v1102_ad_nasa_pc_plugin import get_nasa_pc_and_sbc2_payload
+from v1113_worker_pill_api import get_worker_pill_status
+from v1115_ephemeris_grid_merkle import get_ephemeris_grid_payload
+from v1104_ram_550mb_watchdog import start_v1104_ram_watchdog
+from v1107_charging_thermal_guard import start_v1107_charging_guard
+start_v1104_ram_watchdog()
+start_v1107_charging_guard()
 import os
 
 def _alstra_html_ui():
@@ -552,7 +566,7 @@ async function sync(){
   try{applyHudData(await(await fetch('/api/hud')).json());}catch(e){}
 }
 loop();sync();setInterval(sync,2500);
-</script></body></html>"""
+</script><script src="/static/v1099_5d_auto_hud.js"></script><script src="/static/v1100_3d_ring_pulse.js"></script><script src="/static/v1102_ad_nasa_hud.js"></script><script src="/static/v1103_nasa_sbc2_3d_pods.js"></script><script src="/static/v1113_worker_pill_hud.js"></script><script src="/static/v1115_kaband_orbital_arc.js"></script><script src="/static/v1116_nasa_pod_focus.js"></script></body></html>"""
 
 PAGE = HTML.encode("utf-8")
 
@@ -567,14 +581,6 @@ class Server(socketserver.ThreadingTCPServer):
         super().server_bind()
 
 
-class H(http.server.BaseHTTPRequestHandler):
-    def do_HEAD(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(PAGE)))
-        self.end_headers()
-
-    
 def _serve_alstra_ui(handler):
     p = os.path.expanduser("~/live-command-center/pc_ui.html")
     if os.path.exists(p):
@@ -586,7 +592,37 @@ def _serve_alstra_ui(handler):
         return True
     return False
 
+class H(http.server.BaseHTTPRequestHandler):
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(PAGE)))
+        self.end_headers()
+
+    
     def do_GET(self):
+        if self.path in ("/api/v1099/telemetry", "/api/v1102/ad_hardware", "/api/v1113/worker_pill", "/api/v1115/ephemeris_grid", "/api/v1123/cluster_forecast"):
+            import json as _j
+            _fn = {
+                "/api/v1099/telemetry": run_virtual_auto_audit,
+                "/api/v1102/ad_hardware": get_nasa_pc_and_sbc2_payload,
+                "/api/v1113/worker_pill": get_worker_pill_status,
+                "/api/v1115/ephemeris_grid": get_ephemeris_grid_payload,
+                "/api/v1123/cluster_forecast": get_cluster_forecast,
+            }[self.path]
+            self._send(200, "application/json", _j.dumps(_fn()).encode("utf-8"))
+            return
+
+        if self.path.split("?")[0] in ("/", "/index.html", "/hud", "/home-dc"):
+            if _serve_alstra_ui(self):
+                return
+            self._send(200, "text/html; charset=utf-8", _alstra_html_ui().encode("utf-8"))
+            return
+        if self.path.startswith("/static/v1") and self.path.endswith(".js"):
+            _p = os.path.join("/data/data/com.termux/files/home/projects/GIT-BASH/static", os.path.basename(self.path))
+            if os.path.exists(_p):
+                self._send(200, "application/javascript", open(_p, "rb").read())
+                return
         if self.path.split("?")[0] in ("/", "/index.html"):
             self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(_alstra_html_ui()); return
         if self.path in ('/', '/index.html', '/hud'):
@@ -619,9 +655,13 @@ def _serve_alstra_ui(handler):
 
 
 if __name__ == "__main__":
-    while True:
-        try:
-            with Server(("0.0.0.0", 8095), H) as s:
-                s.serve_forever()
-        except Exception:
-            time.sleep(1)
+    import threading
+    def _serve_port(p):
+        while True:
+            try:
+                with Server(("0.0.0.0", p), H) as s:
+                    s.serve_forever()
+            except Exception:
+                time.sleep(1)
+    threading.Thread(target=_serve_port, args=(8321,), daemon=True).start()
+    _serve_port(8095)
