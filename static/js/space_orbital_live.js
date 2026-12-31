@@ -84,3 +84,29 @@
   syncSolar();
   animateSpace();
 })();
+
+(function bindLiveSpaceGpuHud(){
+  async function refreshSpaceGpu(){
+    try {
+      const r = await fetch("/api/space_gpu");
+      const d = await r.json();
+      const pill = document.getElementById("astra-solar-pill");
+      if (!pill) return;
+      const g = d.remote_gpu || {};
+      const t = d.orbital_tle || {};
+      const p = d.power_governor || {};
+      const gpuList = Array.of(...(g.gpus || Array.of()));
+      const gpuTxt = gpuList.length > 0
+        ? gpuList.map((x) => x.name + " " + x.util_pct + "% (" + x.temp_c + "C)").join(" | ")
+        : ("REMOTE GPU (" + (g.host || "127.0.0.1") + ":9400): STANDBY");
+      const satList = Array.of(...(t.satellites || Array.of()));
+      const satTxt = satList.length > 0
+        ? satList.slice(0, 3).map((s) => s.name + " [" + s.norad + "]").join(", ")
+        : "TLE STANDBY";
+      pill.innerHTML += "<br/><span style='color:#00f5d4'>GOV: " + p.mode + " | " + gpuTxt + "</span>" +
+        "<br/><span style='color:#ffd166'>ORBIT (" + t.source + "): " + satTxt + "</span>";
+    } catch (e) {}
+  }
+  setInterval(refreshSpaceGpu, 5000);
+  setTimeout(refreshSpaceGpu, 1200);
+})();
