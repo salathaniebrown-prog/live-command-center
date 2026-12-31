@@ -66,6 +66,20 @@
     }
   ],
   "events": [
+    "[17:43:29] ALERT: HIGH LOAD: 19.14",
+    "[17:43:06] ALERT: HIGH LOAD: 20.13",
+    "[17:42:40] ALERT: HIGH LOAD: 21.41",
+    "[17:42:15] ALERT: HIGH LOAD: 22.56",
+    "[17:41:48] ALERT: HIGH LOAD: 15.64",
+    "[17:41:25] ALERT: HIGH LOAD: 16.05",
+    "[17:41:03] ALERT: HIGH LOAD: 18.12",
+    "[17:40:36] ALERT: HIGH LOAD: 23.1",
+    "[17:40:10] ALERT: HIGH LOAD: 25.79",
+    "[17:39:42] ALERT: HIGH LOAD: 25.78",
+    "[17:39:16] ALERT: HIGH LOAD: 18.81",
+    "[17:38:48] ALERT: HIGH LOAD: 8.31",
+    "[17:38:26] ALERT: HIGH LOAD: 10.11",
+    "[17:38:04] ALERT: HIGH LOAD: 12.22",
     "[17:37:36] ALERT: HIGH LOAD: 16.68",
     "[17:37:13] ALERT: HIGH LOAD: 18.71",
     "[17:36:50] ALERT: HIGH LOAD: 20.54",
@@ -76,21 +90,7 @@
     "[17:34:25] ALERT: HIGH LOAD: 10.27",
     "[17:34:03] ALERT: HIGH LOAD: 11.41",
     "[17:33:41] ALERT: HIGH LOAD: 13.32",
-    "[17:33:19] ALERT: HIGH LOAD: 15.84",
-    "[17:32:55] ALERT: HIGH LOAD: 13.15",
-    "[17:32:32] ALERT: HIGH LOAD: 15.98",
-    "[17:32:09] ALERT: HIGH LOAD: 19.58",
-    "[17:31:47] ALERT: HIGH LOAD: 25.14",
-    "[17:31:22] ALERT: HIGH LOAD: 26.58",
-    "[17:30:54] ALERT: HIGH LOAD: 24.38",
-    "[17:30:23] ALERT: HIGH LOAD: 21.1",
-    "[17:29:48] ALERT: HIGH LOAD: 16.55",
-    "[17:29:19] ALERT: HIGH LOAD: 14.74",
-    "[17:28:54] ALERT: HIGH LOAD: 12.59",
-    "[17:28:30] ALERT: HIGH LOAD: 12.66",
-    "[17:28:00] ALERT: HIGH LOAD: 14.62",
-    "[17:27:31] Full telemetry + auto-heal HUD online",
-    "[17:27:03] ALERT: HIGH LOAD: 12.04"
+    "[17:33:19] ALERT: HIGH LOAD: 15.84"
   ],
   "boots": 571,
   "ports": [
@@ -139,90 +139,6 @@
     "auto_heal": true
   },
   "telemetry": [
-    {
-      "t": "17:20:06",
-      "load": 7.09,
-      "mem": 84.4,
-      "nodes": 1
-    },
-    {
-      "t": "17:20:28",
-      "load": 7.86,
-      "mem": 82.2,
-      "nodes": 1
-    },
-    {
-      "t": "17:20:50",
-      "load": 8.7,
-      "mem": 82.5,
-      "nodes": 1
-    },
-    {
-      "t": "17:21:13",
-      "load": 8.5,
-      "mem": 83.1,
-      "nodes": 1
-    },
-    {
-      "t": "17:21:36",
-      "load": 8.44,
-      "mem": 84.1,
-      "nodes": 1
-    },
-    {
-      "t": "17:21:57",
-      "load": 8.53,
-      "mem": 83.2,
-      "nodes": 1
-    },
-    {
-      "t": "17:22:19",
-      "load": 8.52,
-      "mem": 80.5,
-      "nodes": 1
-    },
-    {
-      "t": "17:22:42",
-      "load": 6.97,
-      "mem": 80.8,
-      "nodes": 1
-    },
-    {
-      "t": "17:23:03",
-      "load": 6.43,
-      "mem": 80.8,
-      "nodes": 1
-    },
-    {
-      "t": "17:23:25",
-      "load": 5.56,
-      "mem": 78.8,
-      "nodes": 1
-    },
-    {
-      "t": "17:23:48",
-      "load": 9.9,
-      "mem": 82.1,
-      "nodes": 1
-    },
-    {
-      "t": "17:24:17",
-      "load": 12.31,
-      "mem": 84.2,
-      "nodes": 1
-    },
-    {
-      "t": "17:25:26",
-      "load": 12.77,
-      "mem": 82.9,
-      "nodes": 1
-    },
-    {
-      "t": "17:25:49",
-      "load": 12.01,
-      "mem": 80.6,
-      "nodes": 1
-    },
     {
       "t": "17:26:11",
       "load": 10.17,
@@ -378,9 +294,93 @@
       "load": 16.68,
       "mem": 80.6,
       "nodes": 1
+    },
+    {
+      "t": "17:38:04",
+      "load": 12.22,
+      "mem": 79.4,
+      "nodes": 1
+    },
+    {
+      "t": "17:38:26",
+      "load": 10.11,
+      "mem": 77.6,
+      "nodes": 1
+    },
+    {
+      "t": "17:38:48",
+      "load": 8.31,
+      "mem": 79.1,
+      "nodes": 1
+    },
+    {
+      "t": "17:39:15",
+      "load": 18.81,
+      "mem": 79.7,
+      "nodes": 1
+    },
+    {
+      "t": "17:39:42",
+      "load": 25.78,
+      "mem": 79.7,
+      "nodes": 1
+    },
+    {
+      "t": "17:40:10",
+      "load": 25.79,
+      "mem": 83.5,
+      "nodes": 1
+    },
+    {
+      "t": "17:40:36",
+      "load": 23.1,
+      "mem": 80.3,
+      "nodes": 1
+    },
+    {
+      "t": "17:41:02",
+      "load": 18.12,
+      "mem": 79.8,
+      "nodes": 1
+    },
+    {
+      "t": "17:41:25",
+      "load": 16.05,
+      "mem": 80.2,
+      "nodes": 1
+    },
+    {
+      "t": "17:41:48",
+      "load": 15.64,
+      "mem": 81.0,
+      "nodes": 1
+    },
+    {
+      "t": "17:42:15",
+      "load": 22.56,
+      "mem": 82.2,
+      "nodes": 1
+    },
+    {
+      "t": "17:42:40",
+      "load": 21.41,
+      "mem": 83.9,
+      "nodes": 1
+    },
+    {
+      "t": "17:43:06",
+      "load": 20.13,
+      "mem": 84.8,
+      "nodes": 1
+    },
+    {
+      "t": "17:43:29",
+      "load": 19.14,
+      "mem": 80.6,
+      "nodes": 1
     }
   ],
   "active_alerts": [
-    "HIGH LOAD: 16.68"
+    "HIGH LOAD: 19.14"
   ]
 }
