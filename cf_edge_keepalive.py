@@ -13,7 +13,7 @@ def broadcast_url(url):
     pass # SILENCED: pass # SILENCED: subprocess.Popen(["termux-clipboard-set", url])
     open_cmd = f"termux-open-url '{url}'"
     subprocess.Popen([
-        pass # SILENCED: pass # SILENCED: "termux-notification",
+        pass  # SILENCED termux-notification,
         "--id", "astra-cf-tunnel",
         "--ongoing",
         "--title", "ASTRA EDGE TUNNEL LIVE",
