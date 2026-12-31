@@ -94,6 +94,7 @@
   }
   render();
 })();
+
 (function(){
   if(window.__ASTRA_V508__) return; window.__ASTRA_V508__ = true;
   Array.of('astra-v506-holo','astra-v507-overlay','astra-v508-panels').forEach(id => {
@@ -214,6 +215,7 @@
   pollTelemetry();
   setInterval(pollTelemetry, 5000);
 })();
+
 (function(){
   if(window.__ASTRA_V509__) return; window.__ASTRA_V509__ = true;
   const oldDock = document.getElementById('astra-v509-dock');
@@ -326,6 +328,7 @@
     } catch(e) {}
   }, 5000);
 })();
+
 (function(){
   if(window.__ASTRA_V510__) return; window.__ASTRA_V510__ = true;
   Array.of('astra-v510-htop','astra-v510-dpad','astra-v510-mic').forEach(id => {
@@ -495,6 +498,7 @@
     leftDock.appendChild(tBtn);
   }
 })();
+
 (function(){
   if(window.__V511__) return; window.__V511__ = true;
   const c = document.createElement('canvas');
@@ -529,6 +533,7 @@
     b.onpointerup = b.onpointerleave = b.onpointercancel = () => { clearInterval(tm); tx(0,0); };
   });
 })();
+
 
 (function(){
   if(window.__V512__) return; window.__V512__ = true;
@@ -575,6 +580,7 @@
     dock.firstElementChild.appendChild(rb);
   }
 })();
+
 
 (function(){
   if(window.__V513__) return; window.__V513__ = true;
@@ -631,6 +637,7 @@
   }
 })();
 
+
 (function(){
   if(window.__V514__) return; window.__V514__ = true;
   const cv = document.createElement('canvas');
@@ -673,6 +680,7 @@
     box.appendChild(sv); box.appendChild(ld);
   }
 })();
+
 
 (function(){
   if(window.__V516__) return; window.__V516__ = true;
@@ -767,6 +775,7 @@
   }
 })();
 
+
 (function(){
   if(window.__V519__) return; window.__V519__ = true;
   const dock = document.getElementById('astra-v509-dock');
@@ -816,11 +825,13 @@
   }
 })();
 
+
 (function(){
-  const n = document.getElementById("v508-nodes");
-  const card = n ? n.closest(".astra-glass") : null;
-  if(card && !document.getElementById("v521-mig")){
-    const r = document.createElement("div"); r.id="v521-mig"; r.style.color="#a78bfa";
-    r.textContent = "PM2 MIGRATED: 7 -> LEAN <80% GUARD"; card.appendChild(r);
-  }
-})();
+  if(window.__V524__) return; window.__V524__ = true;
+
+  // 1. High-Density Starfield, Volumetric Core & Telemetry Callouts
+  const cv = document.createElement('canvas');
+  Object.assign(cv.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'1'});
+  document.body.prepend(cv);
+  const cx = cv.getContext('2d');
+  const stars = Array.from({length:180},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+0.4,s:Math.random()*0.5+0.2}
